@@ -1,4 +1,9 @@
 #!/bin/bash
 
-cd ./docker
-python3 container.py stop ros2
+SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+
+cd ${SCRIPT_DIR}
+docker compose \
+--env-file ../3thrdparties/IsaacLab/docker/.env.base  \
+--env-file ../3thrdparties/IsaacLab/docker/.env.ros2  \
+down

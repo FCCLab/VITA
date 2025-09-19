@@ -1,4 +1,3 @@
 #!/bin/bash
 
-cd ./docker
-python3 container.py enter ros2
+docker exec -it isaac-lab-go2 bash

@@ -1,3 +1,6 @@
 [submodule "3thrdparties/IsaacLab"]
 	path = 3thrdparties/IsaacLab
 	url = https://github.com/isaac-sim/IsaacLab.git
+[submodule "3thrdparties/isaac-go2-ros2"]
+	path = 3thrdparties/isaac-go2-ros2
+	url = https://github.com/tuannv-github/isaac-go2-ros2.git
