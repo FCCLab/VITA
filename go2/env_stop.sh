@@ -1,4 +1,4 @@
 #!/bin/bash
 
-cd ../3thrdparties/IsaacLab/docker
+cd ./docker
 python3 container.py stop ros2
