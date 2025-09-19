@@ -7,3 +7,6 @@
 [submodule "3thrdparties/VITA"]
 	path = 3thrdparties/VITA
 	url = https://github.com/tuannv-github/VITA.git
+[submodule "3thrdparties/vita-ai-docs"]
+	path = 3thrdparties/vita-ai-docs
+	url = https://github.com/tuannv-github/vita-ai-docs.git
