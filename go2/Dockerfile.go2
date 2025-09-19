@@ -7,6 +7,6 @@ FROM isaac-lab-ros2:latest AS go2
 
 RUN apt-get update && apt-get install -y ros-humble-cv-bridge
 
-RUN python -m pip install netifaces
+RUN /workspace/isaaclab/_isaac_sim/python.sh -m pip install netifaces
 
 CMD ["bash"]
