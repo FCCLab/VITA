@@ -4,3 +4,6 @@
 [submodule "3thrdparties/isaac-go2-ros2"]
 	path = 3thrdparties/isaac-go2-ros2
 	url = https://github.com/tuannv-github/isaac-go2-ros2.git
+[submodule "3thrdparties/VITA"]
+	path = 3thrdparties/VITA
+	url = https://github.com/tuannv-github/VITA.git
