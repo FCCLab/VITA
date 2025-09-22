@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  video-chatgpt:
+    build:
+      context: ..
+      dockerfile: video-chatgpt/Dockerfile
+    container_name: video-chatgpt-container
+    runtime: nvidia
+    volumes:
+      # Mount Video-ChatGPT source code
+      - ../3thrdparties/Video-ChatGPT:/workspace/Video-ChatGPT
+      # Mount downloads directory for models
+      - ./downloads:/workspace/downloads
+      # Mount data directory for videos
+      - ./videos:/workspace/videos
+      - ./demo.sh:/workspace/demo.sh
+    working_dir: /workspace/
+    # Expose port for Gradio demo
+    network_mode: host
+    # Keep container running
+    tty: true
+    stdin_open: true
+    # Restart policy
+    restart: unless-stopped
+    command: ["bash", "demo.sh"]
+    # Resource limits (adjust based on your GPU)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

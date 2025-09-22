@@ -13,3 +13,6 @@
 [submodule "3thrdparties/LaViLa"]
 	path = 3thrdparties/LaViLa
 	url = https://github.com/facebookresearch/LaViLa.git
+[submodule "3thrdparties/Video-ChatGPT"]
+	path = 3thrdparties/Video-ChatGPT
+	url = https://github.com/mbzuai-oryx/Video-ChatGPT.git
