@@ -10,3 +10,6 @@
 [submodule "3thrdparties/vita-ai-docs"]
 	path = 3thrdparties/vita-ai-docs
 	url = https://github.com/tuannv-github/vita-ai-docs.git
+[submodule "3thrdparties/LaViLa"]
+	path = 3thrdparties/LaViLa
+	url = https://github.com/facebookresearch/LaViLa.git
