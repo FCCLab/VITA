@@ -16,3 +16,9 @@
 [submodule "3thrdparties/Video-ChatGPT"]
 	path = 3thrdparties/Video-ChatGPT
 	url = https://github.com/mbzuai-oryx/Video-ChatGPT.git
+[submodule "3thrdparties/verl"]
+	path = 3thrdparties/verl
+	url = https://github.com/volcengine/verl
+[submodule "3thrdparties/unitree_ros2"]
+	path = 3thrdparties/unitree_ros2
+	url = https://github.com/unitreerobotics/unitree_ros2.git
