@@ -22,3 +22,6 @@
 [submodule "3thrdparties/unitree_ros2"]
 	path = 3thrdparties/unitree_ros2
 	url = https://github.com/unitreerobotics/unitree_ros2.git
+[submodule "3thrdparties/unitree-go2-mcp-server"]
+	path = 3thrdparties/unitree-go2-mcp-server
+	url = https://github.com/tuannv-github/unitree-go2-mcp-server
