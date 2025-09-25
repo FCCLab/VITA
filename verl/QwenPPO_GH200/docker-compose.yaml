@@ -1,0 +1,29 @@
+services:
+  ppo-training:
+    build:
+      context: ../../
+      dockerfile: verl/QwenPPO_GH200/Dockerfile
+      platforms:
+        - linux/arm64
+    container_name: verl-ppo-training
+    runtime: nvidia
+    volumes:
+      - ./:/workspace/verl/QwenPPO_GH200
+      - ../../3thrdparties/verl:/workspace/3thrdparties/verl
+      - ~/data:/root/data
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 10gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    entrypoint: ["/bin/bash"]
