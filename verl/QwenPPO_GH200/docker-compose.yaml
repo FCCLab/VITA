@@ -1,8 +1,8 @@
 services:
   ppo-training:
     build:
-      context: ../../
-      dockerfile: verl/QwenPPO_GH200/Dockerfile
+      context: .
+      dockerfile: Dockerfile
       platforms:
         - linux/arm64
     container_name: verl-ppo-training
