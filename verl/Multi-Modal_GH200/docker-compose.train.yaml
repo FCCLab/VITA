@@ -1,0 +1,24 @@
+services:
+  multi-modal-training:
+    image: verl:latest
+    container_name: verl-multi-modal-training
+    runtime: nvidia
+    volumes:
+      - ./:/workspace/verl/Multi-Modal_GH200
+      - ~/data:/root/data
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 10gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    entrypoint: ["bash", "-c", "cd /workspace/verl/Multi-Modal_GH200 && bash ./run_qwen2_5_vl-3b.sh"]

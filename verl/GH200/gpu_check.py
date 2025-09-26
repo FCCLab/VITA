@@ -133,6 +133,63 @@ def create_summary_table():
             'cuDNN Enabled': "N/A"
         }
     
+    # xformers info
+    print("- Checking xformers installation...")
+    try:
+        import xformers
+        import xformers.ops
+        
+        xformers_info = {
+            'Version': xformers.__version__,
+        }
+        
+        # Check if xformers has CUDA support
+        try:
+            # Try to create a simple attention operation to test CUDA support
+            import torch
+            if torch.cuda.is_available():
+                # Test memory efficient attention
+                from xformers.ops import memory_efficient_attention
+                xformers_info['CUDA Support'] = "Available"
+                xformers_info['Memory Efficient Attention'] = "Available"
+            else:
+                xformers_info['CUDA Support'] = "No CUDA available"
+                xformers_info['Memory Efficient Attention'] = "N/A"
+        except Exception as e:
+            xformers_info['CUDA Support'] = f"Error: {str(e)}"
+            xformers_info['Memory Efficient Attention'] = f"Error: {str(e)}"
+        
+        # Check specific xformers components
+        try:
+            from xformers.ops import memory_efficient_attention
+            xformers_info['Memory Efficient Attention'] = "Available"
+        except Exception as e:
+            xformers_info['Memory Efficient Attention'] = f"Error: {str(e)}"
+        
+        try:
+            from xformers.ops import scaled_dot_product_attention
+            xformers_info['Scaled Dot Product Attention'] = "Available"
+        except Exception as e:
+            xformers_info['Scaled Dot Product Attention'] = f"Error: {str(e)}"
+        
+        try:
+            from xformers.ops import cutlass
+            xformers_info['CUTLASS Kernels'] = "Available"
+        except Exception as e:
+            xformers_info['CUTLASS Kernels'] = f"Error: {str(e)}"
+            
+        info['xformers'] = xformers_info
+        
+    except ImportError as e:
+        print(f"  Error: xformers not installed: {e}")
+        info['xformers'] = {
+            'Version': "Not installed",
+            'CUDA Support': "N/A",
+            'Memory Efficient Attention': "N/A",
+            'Scaled Dot Product Attention': "N/A",
+            'CUTLASS Kernels': "N/A"
+        }
+    
     # vLLM info
     print("- Checking vLLM installation...")
     try:
@@ -148,6 +205,58 @@ def create_summary_table():
         except Exception as e:
             print(f"  Error importing vLLM engine: {e}")
             vllm_info['Engine Available'] = f"Error: {str(e)}"
+        
+        # Check available attention backends
+        try:
+            from vllm.attention import AttentionBackend
+            backends_to_test = ['FLASH_ATTN', 'XFORMERS', 'TORCH_SDPA', 'FLASHINFER', 'TRITON_ATTN_VLLM_V1']
+            available_backends = []
+            
+            for backend in backends_to_test:
+                try:
+                    # Test backend availability by checking dependencies
+                    backend_available = False
+                    
+                    if backend.startswith('FLASH_ATTN'):
+                        try:
+                            import flash_attn
+                            backend_available = True
+                        except ImportError:
+                            pass
+                    elif backend.startswith('XFORMERS'):
+                        try:
+                            import xformers
+                            backend_available = True
+                        except ImportError:
+                            pass
+                    elif backend.startswith('TORCH_SDPA'):
+                        try:
+                            import torch.nn.functional as F
+                            if hasattr(F, 'scaled_dot_product_attention'):
+                                backend_available = True
+                        except ImportError:
+                            pass
+                    elif backend.startswith('FLASHINFER'):
+                        try:
+                            import flashinfer
+                            backend_available = True
+                        except ImportError:
+                            pass
+                    elif backend.startswith('TRITON_ATTN'):
+                        # TRITON_ATTN is usually available if vLLM is installed
+                        backend_available = True
+                    
+                    if backend_available:
+                        available_backends.append(backend)
+                        
+                except Exception:
+                    pass
+            
+            vllm_info['Available Backends'] = ', '.join(available_backends) if available_backends else "None detected"
+            
+        except Exception as e:
+            print(f"  Error checking attention backends: {e}")
+            vllm_info['Available Backends'] = f"Error: {str(e)}"
             
         info['vLLM'] = vllm_info
         
@@ -155,7 +264,8 @@ def create_summary_table():
         print(f"  Error: vLLM not installed: {e}")
         info['vLLM'] = {
             'Version': "Not installed",
-            'Engine Available': "N/A"
+            'Engine Available': "N/A",
+            'Available Backends': "N/A"
         }
     
     # VERL info
@@ -169,25 +279,32 @@ def create_summary_table():
         
         # Check VERL components
         try:
-            from verl import PPOConfig
-            verl_info['PPO Config Available'] = "Yes"
+            from verl.trainer.config import AlgoConfig
+            verl_info['Algorithm Config Available'] = "Yes"
         except Exception as e:
-            print(f"  Error importing VERL PPO config: {e}")
-            verl_info['PPO Config Available'] = f"Error: {str(e)}"
+            print(f"  Error importing VERL Algorithm config: {e}")
+            verl_info['Algorithm Config Available'] = f"Error: {str(e)}"
         
         try:
-            from verl import PPO
-            verl_info['PPO Available'] = "Yes"
+            from verl.trainer.ppo import core_algos
+            verl_info['PPO Core Algorithms Available'] = "Yes"
         except Exception as e:
-            print(f"  Error importing VERL PPO: {e}")
-            verl_info['PPO Available'] = f"Error: {str(e)}"
+            print(f"  Error importing VERL PPO core algorithms: {e}")
+            verl_info['PPO Core Algorithms Available'] = f"Error: {str(e)}"
         
         try:
-            from verl import RLHFConfig
-            verl_info['RLHF Config Available'] = "Yes"
+            from verl.trainer.config import CheckpointConfig
+            verl_info['Checkpoint Config Available'] = "Yes"
         except Exception as e:
-            print(f"  Error importing VERL RLHF config: {e}")
-            verl_info['RLHF Config Available'] = f"Error: {str(e)}"
+            print(f"  Error importing VERL Checkpoint config: {e}")
+            verl_info['Checkpoint Config Available'] = f"Error: {str(e)}"
+        
+        try:
+            from verl.model_merger.fsdp_model_merger import FSDPModelMerger
+            verl_info['Model Merger Available'] = "Yes"
+        except Exception as e:
+            print(f"  Error importing VERL Model Merger: {e}")
+            verl_info['Model Merger Available'] = f"Error: {str(e)}"
             
         info['VERL'] = verl_info
         
@@ -195,9 +312,10 @@ def create_summary_table():
         print(f"  Error: VERL not installed: {e}")
         info['VERL'] = {
             'Version': "Not installed",
-            'PPO Config Available': "N/A",
-            'PPO Available': "N/A",
-            'RLHF Config Available': "N/A"
+            'Algorithm Config Available': "N/A",
+            'PPO Core Algorithms Available': "N/A",
+            'Checkpoint Config Available': "N/A",
+            'Model Merger Available': "N/A"
         }
     
     # Other packages

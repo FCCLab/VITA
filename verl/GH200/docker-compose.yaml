@@ -1,16 +1,15 @@
 services:
-  ppo-training:
+  verl:
     build:
       context: .
       dockerfile: Dockerfile
       platforms:
         - linux/arm64
-    container_name: verl-ppo-training
-    runtime: nvidia
+    image: verl:latest
     volumes:
-      - ./:/workspace/verl/QwenPPO_GH200
-      - ../../3thrdparties/verl:/workspace/3thrdparties/verl
-      - ~/data:/root/data
+      - ./:/workspace/verl/GH200
+    container_name: verl
+    runtime: nvidia
     working_dir: /workspace
     stdin_open: true
     tty: true

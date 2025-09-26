@@ -1,0 +1,12 @@
+codetiming
+datasets
+hydra-core
+peft
+pyarrow>=19.0.0
+pylatexenc
+torchdata
+wandb
+numpy<2.0.0
+tensordict!=0.9.0,<=0.9.1,>=0.8.0
+mathruler
+qwen-vl-utils

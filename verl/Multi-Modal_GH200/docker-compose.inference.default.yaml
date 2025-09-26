@@ -1,0 +1,28 @@
+services:
+  vllm-inference:
+    image: verl:latest
+    container_name: vllm-inference
+    runtime: nvidia
+    ports:
+      - "20100:8000"
+    command: ["--model", "Qwen/Qwen2.5-VL-3B-Instruct", "--trust-remote-code"]
+    environment:
+      - VLLM_ATTENTION_BACKEND=FLASH_ATTN
+      - VLLM_USE_V1=0
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 10gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,23 @@
+services:
+  verl-merge:
+    image: verl:latest
+    container_name: verl-merge
+    runtime: nvidia
+    working_dir: /workspace/verl/Multi-Modal_GH200
+    entrypoint: ["./vllm_merge.sh"]
+    volumes:
+      - ./:/workspace/verl/Multi-Modal_GH200
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 10gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
