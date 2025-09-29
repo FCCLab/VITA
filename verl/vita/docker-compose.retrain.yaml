@@ -1,0 +1,32 @@
+services:
+  vita:
+    build:
+      context: .
+      dockerfile: Dockerfile.retrain
+      platforms:
+        - linux/arm64
+    image: verl:retrain
+    volumes:
+      - ./models:/root/models
+      - ./datasets:/root/datasets
+      - ~/.ssh:/root/.ssh
+      - ../../3thrdparties/VITA:/workspace/3thrdparties/VITA
+      - ./:/workspace/verl/vita
+    container_name: vita-retrain
+    runtime: nvidia
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    ipc: host
+    shm_size: 10gb
+    ulimits:
+      memlock: -1
+      stack: 67108864
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    entrypoint: ["/bin/bash"]
