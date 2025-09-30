@@ -48,11 +48,11 @@ OUTPUT_DIR=$1
 OUTPUT_DIR_FT=${OUTPUT_DIR}/llava-s3-finetune_task_neg_gh200_simple
 mkdir -p ${OUTPUT_DIR_FT}
 
-# Check if output directory is provided
+# Set default output directory if not provided
 if [ -z "$OUTPUT_DIR" ]; then
-    echo "Error: Please provide output directory as argument"
-    echo "Usage: ./continue_to_train_simple.sh /path/to/output"
-    exit 1
+    datetime=$(date +"%Y%m%d_%H%M%S")
+    OUTPUT_DIR="./output_${datetime}"
+    echo "[strongSwan] 00[DMN] No output directory provided, using default: ${OUTPUT_DIR}"
 fi
 
 echo "Starting VITA training on GH200 (Simple Approach)..."
@@ -64,12 +64,12 @@ echo "Model type: ${MODEL_TYPE}"
 # =============================================================================
 
 # Use the simple training script that works
-torchrun $DISTRIBUTED_ARGS /workspace/verl/vita/simple_stage1_training.py \
+torchrun $DISTRIBUTED_ARGS /workspace/3thrdparties/VITA/vita/train/train.py \
     --deepspeed /workspace/verl/vita/zero3_cpu_offload.json \
     --model_name_or_path /root/models/VITA-1.5 \
     --model_type $MODEL_TYPE \
     --version qwen2p5_instruct \
-    --dataset_use Pretrain_video \
+    --dataset_use llava-instruct-150k \
     --vision_tower /root/models/InternViT-300M-448px \
     --mm_projector_type mlp2x_gelu \
     --audio_encoder /root/models/VITA-1.5/audio-encoder-Qwen2-7B-1107-weight-base-11wh-tunning \
@@ -95,7 +95,7 @@ torchrun $DISTRIBUTED_ARGS /workspace/verl/vita/simple_stage1_training.py \
     --dataloader_num_workers 2 \
     --lazy_preprocess True \
     --report_to none \
-    --resume_from_checkpoint True \
+    --resume_from_checkpoint False \
     2>&1 | tee -a ${OUTPUT_DIR_FT}/log_gh200_simple.txt && echo "Training completed successfully!"
 
 echo "Training finished. Check logs at: ${OUTPUT_DIR_FT}/log_gh200_simple.txt"
