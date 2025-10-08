@@ -38,6 +38,7 @@ class DataArguments:
     min_dynamic_patch: int = 1
     max_dynamic_patch: int = 12
     use_thumbnail: bool = True
+    system_prompt_path: Optional[str] = field(default=None)
 
 
 def preprocess_multimodal(
@@ -530,8 +531,18 @@ def preprocess_qwen2p5_instruct(
     has_audio: bool = False,
     end_tag: bool = True,
     modality: str = "lang",
+    system_prompt: Optional[str] = None,
 ) -> Dict:
     conv = conversation_lib.default_conversation.copy()
+    
+    # Inject system prompt if provided
+    if system_prompt:
+        if hasattr(conv, "system") and isinstance(conv.system, list):
+            for idx in range(len(conv.system)):
+                conv.system[idx] = system_prompt
+        elif hasattr(conv, "system"):
+            conv.system = system_prompt
+    
     roles = {"human": conv.roles[0], "gpt": conv.roles[1]}
 
     # Apply prompt templates
@@ -690,6 +701,7 @@ def preprocess(
     has_audio: bool = False,
     end_tag: bool = True,
     modality: str = "lang",
+    system_prompt: Optional[str] = None,
 ) -> Dict:
     if conversation_lib.default_conversation.sep_style == conversation_lib.SeparatorStyle.PLAIN:
         return preprocess_plain(sources, tokenizer)
@@ -711,6 +723,7 @@ def preprocess(
             has_audio=has_audio,
             end_tag=end_tag,
             modality=modality,
+            system_prompt=system_prompt,
         )
     elif conversation_lib.default_conversation.version == "mixtral_two":
         return preprocess_mixtral_two(
@@ -841,6 +854,13 @@ class LazySupervisedDataset(Dataset):
         self.max_length = MAX_IMAGE_LENGTH
         list_data_dict = []
         self.folder_dict = {}
+        
+        # Load system prompt if provided
+        self.system_prompt = None
+        if data_args.system_prompt_path and os.path.exists(data_args.system_prompt_path):
+            with open(data_args.system_prompt_path, 'r', encoding='utf-8') as f:
+                self.system_prompt = f.read().strip()
+                print(f"Loaded system prompt from {data_args.system_prompt_path}")
         for i in dataset_list:
             print("Chat path: ", i["chat_path"])
             # list_data_dict += json.load(open(i["chat_path"], "r"))
@@ -1031,7 +1051,7 @@ class LazySupervisedDataset(Dataset):
             )
 
             data_dict = preprocess(
-                sources, self.tokenizer, has_image=True, end_tag=end_tag, modality="image"
+                sources, self.tokenizer, has_image=True, end_tag=end_tag, modality="image", system_prompt=self.system_prompt
             )
 
         elif "image" in sources[0] and "audio" in sources[0]:
@@ -1210,6 +1230,7 @@ class LazySupervisedDataset(Dataset):
                 has_audio=True,
                 end_tag=end_tag,
                 modality="image",
+                system_prompt=self.system_prompt,
             )
             data_dict["audio_lengths"] = audio_length
             data_dict["audio_lengths_for_llm"] = audio_for_llm_lens
@@ -1253,6 +1274,7 @@ class LazySupervisedDataset(Dataset):
                 has_audio=False,
                 end_tag=end_tag,
                 modality="video",
+                system_prompt=self.system_prompt,
             )
 
         elif "video" in sources[0] and "audio" in sources[0]:
@@ -1314,6 +1336,7 @@ class LazySupervisedDataset(Dataset):
                 has_audio=True,
                 end_tag=end_tag,
                 modality="video",
+                system_prompt=self.system_prompt,
             )
             data_dict["audio_lengths"] = audio_length
             data_dict["audio_lengths_for_llm"] = audio_for_llm_lens
@@ -1356,6 +1379,7 @@ class LazySupervisedDataset(Dataset):
                 has_audio=True,
                 end_tag=end_tag,
                 modality="lang",
+                system_prompt=self.system_prompt,
             )
             data_dict["audio_lengths"] = audio_length
             data_dict["audio_lengths_for_llm"] = audio_for_llm_lens
@@ -1367,7 +1391,7 @@ class LazySupervisedDataset(Dataset):
                 image_token_num=0,
             )
 
-            data_dict = preprocess(sources, self.tokenizer, has_image=False, modality="lang")
+            data_dict = preprocess(sources, self.tokenizer, has_image=False, modality="lang", system_prompt=self.system_prompt)
 
         if isinstance(i, int):
             if "audio" in self.list_data_dict[i]:
