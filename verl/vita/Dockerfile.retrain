@@ -27,3 +27,6 @@ RUN cd decord/python && pip install .
 
 RUN pip install -U "transformers>=4.46.0" "accelerate>=0.34.0"
 RUN pip install jupyterlab
+
+RUN apt install libaio-dev
+RUN pip install wandb

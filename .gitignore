@@ -4,3 +4,4 @@ go2/.isaac-lab-docker-history
 outputs
 checkpoints
 .ipynb_checkpoints
+wandb
