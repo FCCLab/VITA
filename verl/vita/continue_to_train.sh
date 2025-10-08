@@ -45,18 +45,18 @@ DISTRIBUTED_ARGS="
 
 MODEL_TYPE=qwen2p5_instruct
 OUTPUT_DIR=$1
-OUTPUT_DIR_FT=${OUTPUT_DIR}/llava-s3-finetune_task_neg_gh200_simple
-mkdir -p ${OUTPUT_DIR_FT}
 
 # Set default output directory if not provided
 if [ -z "$OUTPUT_DIR" ]; then
     datetime=$(date +"%Y%m%d_%H%M%S")
-    OUTPUT_DIR="./output_${datetime}"
+    OUTPUT_DIR="./outputs/vita"
     echo "[strongSwan] 00[DMN] No output directory provided, using default: ${OUTPUT_DIR}"
 fi
 
+mkdir -p ${OUTPUT_DIR}
+
 echo "Starting VITA training on GH200 (Simple Approach)..."
-echo "Output directory: ${OUTPUT_DIR_FT}"
+echo "Output directory: ${OUTPUT_DIR}"
 echo "Model type: ${MODEL_TYPE}"
 
 # =============================================================================
@@ -77,13 +77,13 @@ torchrun $DISTRIBUTED_ARGS /workspace/3thrdparties/VITA/vita/train/train.py \
     --freeze_audio_encoder_adapter False \
     --image_aspect_ratio square \
     --bf16 True \
-    --output_dir ${OUTPUT_DIR_FT} \
+    --output_dir ${OUTPUT_DIR} \
     --num_train_epochs 1 \
     --per_device_train_batch_size 1 \
     --per_device_eval_batch_size 1 \
     --gradient_accumulation_steps 4 \
     --save_strategy "steps" \
-    --save_steps 200 \
+    --save_steps 100 \
     --save_total_limit 2 \
     --learning_rate 1e-5 \
     --weight_decay 0. \
@@ -92,10 +92,10 @@ torchrun $DISTRIBUTED_ARGS /workspace/3thrdparties/VITA/vita/train/train.py \
     --logging_steps 1 \
     --tf32 True \
     --gradient_checkpointing True \
-    --dataloader_num_workers 2 \
+    --dataloader_num_workers 1 \
     --lazy_preprocess True \
     --report_to none \
-    --resume_from_checkpoint False \
-    2>&1 | tee -a ${OUTPUT_DIR_FT}/log_gh200_simple.txt && echo "Training completed successfully!"
+    --dataloader_pin_memory False \
+    2>&1 | tee -a ${OUTPUT_DIR}/log_gh200_simple.txt && echo "Training completed successfully!"
 
-echo "Training finished. Check logs at: ${OUTPUT_DIR_FT}/log_gh200_simple.txt"
+echo "Training finished. Check logs at: ${OUTPUT_DIR}/log_gh200_simple.txt"

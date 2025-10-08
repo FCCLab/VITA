@@ -21,17 +21,9 @@ RUN apt-get update && apt-get install -y \
   build-essential cmake ninja-build git \
   pkg-config ffmpeg \
   libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev
-# 1) Clone with submodules
 RUN git clone --recursive https://github.com/dmlc/decord.git
-RUN cd decord
-# 2) Configure & build (CPU only)
-RUN mkdir -p build && cd build
-cmake -DUSE_CUDA=OFF -DUSE_NVIDIA_VIDEO_SDK=OFF -DCMAKE_BUILD_TYPE=Release ..
-RUN make -j"$(nproc)"
-# 3) Put the built shared lib where the Python package can find it
-RUN cd ..
-RUN cp build/libdecord.so python/decord/
-# 4) Install the Python binding
-RUN pip install ./python
+RUN cd decord && mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j"$(nproc)"
+RUN cd decord/python && pip install .
 
 RUN pip install -U "transformers>=4.46.0" "accelerate>=0.34.0"
+RUN pip install jupyterlab

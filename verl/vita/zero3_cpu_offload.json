@@ -23,15 +23,15 @@
         "sub_group_size": 1000000,
         "reduce_bucket_size": 1000000,
         "stage3_prefetch_bucket_size": 1000000,
-        "stage3_param_persistence_threshold": 100,
-        "stage3_max_live_parameters": 1000000,
-        "stage3_max_reuse_distance": 1000000,
-        "stage3_gather_16bit_weights_on_model_save": true
+        "stage3_param_persistence_threshold": 0,
+        "stage3_max_live_parameters": 0,
+        "stage3_max_reuse_distance": 0,
+        "stage3_gather_16bit_weights_on_model_save": false
     },
     "activation_checkpointing": {
         "partition_activations": true,
         "cpu_checkpointing": true,
-        "contiguous_memory_optimization": false,
+        "contiguous_memory_optimization": true,
         "number_checkpoints": 1,
         "synchronize_checkpoint_boundary": false,
         "profile": false
