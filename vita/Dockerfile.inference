@@ -1,0 +1,33 @@
+FROM verl:latest
+
+RUN sudo apt install git-lfs
+
+RUN pip3 install xformers
+RUN pip install "flash-attn>=2.7.1,<=2.8.2" --no-build-isolation
+RUN pip install --no-build-isolation git+https://github.com/NVIDIA/apex.git
+RUN pip install "transformers==4.41.1"
+RUN pip install 'peft<0.7.0'
+
+RUN apt update && apt install -y libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libswresample-dev pkg-config
+RUN pip install opencv-python
+RUN pip install deepspeed
+
+RUN git clone https://github.com/NVIDIA/apex.git && cd apex && pip install -v --disable-pip-version-check --no-cache-dir --no-build-isolation --config-settings '--build-option=--cpp_ext' --config-settings '--build-option=--cuda_ext' ./
+
+RUN pip install nvidia-pyindex nvidia-ml-py
+
+# Install decord
+RUN apt-get update && apt-get install -y \
+  build-essential cmake ninja-build git \
+  pkg-config ffmpeg \
+  libavcodec-dev libavformat-dev libavutil-dev libswscale-dev libavdevice-dev
+RUN git clone --recursive https://github.com/dmlc/decord.git
+RUN cd decord && mkdir -p build && cd build && cmake -DCMAKE_BUILD_TYPE=Release .. && make -j"$(nproc)"
+RUN cd decord/python && pip install .
+
+RUN pip install -U "transformers>=4.46.0" "accelerate>=0.34.0"
+RUN pip install jupyterlab
+
+RUN apt install -y libaio-dev
+RUN pip install wandb
+RUN pip install flask flask-socketio blinker==1.4
