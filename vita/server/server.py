@@ -136,6 +136,20 @@ class VITAServer:
                             text_data = text_response.get("text_data")
                             if text_data:
                                 self.socketio.emit("text_response", {"text": text_data}, to=session_id)
+                        
+                        elif response_type == "tool_result" and session_id:
+                            tool_name = text_response.get("tool_name")
+                            result = text_response.get("result")
+                            self.logger.info(f"🔧 Tool result: {tool_name} -> {result}")
+                            self.socketio.emit("tool_result", {
+                                "tool_name": tool_name,
+                                "result": result
+                            }, to=session_id)
+
+                        elif response_type == "tool_error" and session_id:
+                            error = text_response.get("error")
+                            self.logger.error(f"🔧 Tool error: {error}")
+                            self.socketio.emit("tool_error", {"error": error}, to=session_id)
                 except Empty:
                     pass
                 

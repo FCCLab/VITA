@@ -215,8 +215,8 @@ class StreamingTTS:
                 text=text,
                 prompt_wav_path=self.reference_audio_path,  # Reference audio for consistent voice
                 prompt_text=self.reference_text,  # Reference text matching the audio
-                cfg_value=3.0,  # Balanced guidance for streaming
-                inference_timesteps=100,  # Slower generation for more deliberate speech
+                # cfg_value=3.0,  # Balanced guidance for streaming
+                inference_timesteps=50,  # Slower generation for more deliberate speech
                 # normalize=True,  # Text normalization
                 # denoise=True  # Audio denoising
             )

@@ -9,6 +9,7 @@ import os
 import time
 import logging
 import sys
+import json
 import glob
 import torch
 import re
@@ -17,6 +18,7 @@ from typing import Optional
 from queue import Empty
 from datetime import datetime
 from transformers import TextStreamer
+from enum import Enum
 
 # Ensure the VITA repo is on PYTHONPATH
 sys.path.insert(0, "/workspace/3thrdparties/VITA")
@@ -25,8 +27,15 @@ from vita.model.builder import load_pretrained_model
 from vita.util.mm_utils import get_model_name_from_path
 from vita.conversation import conv_templates, SeparatorStyle
 
-# Import StreamingTTS
+# Import StreamingTTS and Tool system
 from tts import StreamingTTS
+from tool import get_tool_by_name
+
+class TextMode(Enum):
+    """Enum for tool call mode."""
+    TOOL_CALL = "tool_call"
+    SENTENCE = "sentence"
+
 
 class VITATextStreamer(TextStreamer):
     """Custom TextStreamer that streams text and audio directly to output queues."""
@@ -35,6 +44,7 @@ class VITATextStreamer(TextStreamer):
         super().__init__(tokenizer, skip_prompt=skip_prompt, skip_special_tokens=skip_special_tokens)
         self.accumulated_text = ""
         self.sentence_buffer = ""  # Buffer for accumulating sentences
+        self.tool_call_buffer = ""  # Buffer for accumulating tool calls
         self.session_id = session_id
         self.logger = logger or logging.getLogger(__name__)
         self.text_queue = text_queue
@@ -56,48 +66,70 @@ class VITATextStreamer(TextStreamer):
             self.tts_manager = None
         
         print(f"\n🎤 Streaming:")
+
+        self.text_mode = TextMode.SENTENCE
+        self.tool_call_mode_start = "<tool_call>"
+        self.tool_call_mode_end = "</tool_call>"
     
     def put(self, value):
         """Override put method to stream text and send words to TTS."""
         # value is a tensor, so we need to decode it first
-        if value is not None and value.numel() > 0:  # Check if tensor has values
-            # Decode the tensor to text
-            decoded_text = self.tokenizer.decode(value, skip_special_tokens=True)
-            if decoded_text.strip():  # Only add non-empty text
-                self.accumulated_text += decoded_text
-                print(decoded_text, end='', flush=True)  # Stream directly to stdout
-                
-                # Stream text to text output queue
-                if self.session_id:
-                    text_response = {
-                        "type": "text",
-                        "session_id": self.session_id,
-                        "text_data": decoded_text
-                    }
-                    self.text_queue.put(text_response)
+        if value is None or value.numel() == 0:  # Check if tensor has values
+            return
+        
+        # Decode the tensor to text
+        decoded_text = self.tokenizer.decode(value, skip_special_tokens=True)
+        if not decoded_text.strip():  # Only add non-empty text
+            return
+        
+        self.accumulated_text += decoded_text
+        print(decoded_text, end='', flush=True)  # Stream directly to stdout
+        
+        if self.accumulated_text[-len(self.tool_call_mode_start):] == self.tool_call_mode_start:
+            self.tool_call_buffer = ""
+            self.text_mode = TextMode.TOOL_CALL
+            return
+        elif self.accumulated_text[-len(self.tool_call_mode_end):] == self.tool_call_mode_end:
+            self.logger.info(f"******** Tool call buffer:\n=====\n{self.tool_call_buffer}\n======")
+            self._process_tool_call(self.tool_call_buffer)
+            self.text_mode = TextMode.SENTENCE
+            return
 
-                # Send complete sentences to TTS if available
-                if self.tts_manager and self.tts_manager.is_model_loaded() and self.session_id:
-                    self.sentence_buffer += decoded_text
-                    sentences = self._extract_sentences(self.sentence_buffer)
-                    if sentences:
-                        self.logger.info(f"📝 Extracted {len(sentences)} complete sentences from buffer")
-                        for sentence in sentences:
-                            self.tts_manager.add_text(sentence, self.session_id)
-                            print(f" [TTS: {sentence[:20]}...]", end='', flush=True)
-                            self.logger.info(f"🎤 Sent sentence to TTS: '{sentence[:50]}...'")
-    
+        if self.text_mode == TextMode.SENTENCE:
+            if self.session_id:
+                # Stream text to text output queue
+                text_response = {
+                    "type": "text",
+                    "session_id": self.session_id,
+                    "text_data": decoded_text
+                }
+                self.text_queue.put(text_response)
+
+            # Send complete sentences to TTS if available
+            if self.tts_manager and self.tts_manager.is_model_loaded() and self.session_id:
+                self.sentence_buffer += decoded_text
+                sentences = self._extract_sentences(self.sentence_buffer)
+                if sentences:
+                    self.logger.info(f"📝 Extracted {len(sentences)} complete sentences from buffer")
+                    for sentence in sentences:
+                        self.tts_manager.add_text(sentence, self.session_id)
+                        self.logger.info(f" [TTS: {sentence[:20]}...]")
+                        self.logger.info(f"🎤 Sent sentence to TTS: '{sentence[:50]}...'")
+        elif self.text_mode == TextMode.TOOL_CALL:
+            self.tool_call_buffer += decoded_text
+        
     def end(self):
         """Override end method to signal completion."""
+
         # Process any remaining text in sentence buffer
         if self.sentence_buffer.strip() and self.tts_manager and self.tts_manager.is_model_loaded() and self.session_id:
             remaining_text = self.sentence_buffer.strip()
             self.tts_manager.add_text(remaining_text, self.session_id)
-            print(f" [TTS: {remaining_text[:20]}...]", end='', flush=True)
+            self.logger.info(f" [TTS: {remaining_text[:20]}...]")
             self.logger.info(f"🎤 Sent remaining text to TTS: '{remaining_text[:50]}...'")
             self.sentence_buffer = ""
-        
-        print(f"\n✅ Stream complete")
+
+        self.logger.info(f"\n✅ Accumulated text:\n=====\n{self.accumulated_text}\n======")
         return self.accumulated_text
 
     def get_audio_chunk(self, timeout: float = 0.1):
@@ -133,6 +165,33 @@ class VITATextStreamer(TextStreamer):
             self.sentence_buffer = text[idx:].strip()
             return cleaned_sentences
         return []
+
+    def _process_tool_call(self, tool_call_buffer):
+        """Process the tool call buffer."""
+        try:
+            json_data = json.loads(tool_call_buffer)
+        except Exception as e:
+            self.logger.error(f"❌ Error processing tool call: {e}")
+            return
+
+        server = json_data.get("server")
+        tool_name = json_data.get("name")
+        args = json_data.get("arguments")
+
+        try:
+            tool = get_tool_by_name(tool_name)
+        except Exception as e:
+            self.logger.error(f"❌ Error executing tool: {e}")
+            return
+
+        try:
+            result = tool.execute(server, **args)
+        except Exception as e:
+            self.logger.error(f"❌ Error executing tool: {e}")
+            return
+
+        self.logger.info(f"******** Tool result:\n=====\n{result}\n======")
+        return
 
 class VITAModelManager:
     """Responsible for loading the model and serving inference utilities."""
