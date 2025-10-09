@@ -1,0 +1,15 @@
+# numpy
+# pillow
+# tqdm
+# Jinja2
+# ninja
+# accelerate
+# deepspeed
+
+flask
+markupsafe
+blinker
+flask_socketio
+# timm
+# setuptools
+huggingface_hub

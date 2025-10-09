@@ -1,0 +1,33 @@
+services:
+  vita-web-demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vita-web-demo
+    network_mode: host
+    volumes:
+      - ../../3thrdparties/VITA:/workspace/3thrdparties/VITA
+      - ./:/workspace/verl/vita_run/
+      - ../vita/:/workspace/verl/vita/
+      - ./vllm_file/__init__.py:/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/__init__.py
+      - ./vllm_file/qwen2.py:/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/qwen2.py
+      - ./vllm_file/whale.py:/usr/local/lib/python3.12/dist-packages/vllm/model_executor/models/whale.py
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONDONTWRITEBYTECODE=1
+      - CUDA_HOME=/usr/local/cuda
+      - VLLM_USE_TRITON_FLASH_ATTN=0
+      - VLLM_ATTENTION_BACKEND=XFORMERS
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    working_dir: /workspace
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    entrypoint: ["/bin/bash"]
