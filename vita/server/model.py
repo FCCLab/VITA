@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import os
 import time
-import logging
 import sys
 import json
 import glob
@@ -27,6 +26,9 @@ from vita.model.builder import load_pretrained_model
 from vita.util.mm_utils import get_model_name_from_path
 from vita.conversation import conv_templates, SeparatorStyle
 
+# Import common logger and other systems
+from logger import get_logger
+
 # Import StreamingTTS and Tool system
 from tts import StreamingTTS
 from tool import get_tool_by_name
@@ -40,23 +42,20 @@ class TextMode(Enum):
 class VITATextStreamer(TextStreamer):
     """Custom TextStreamer that streams text and audio directly to output queues."""
     
-    def __init__(self, tokenizer, text_queue, audio_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False, logger=None):
+    def __init__(self, tokenizer, text_queue, audio_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False):
         super().__init__(tokenizer, skip_prompt=skip_prompt, skip_special_tokens=skip_special_tokens)
         self.accumulated_text = ""
         self.sentence_buffer = ""  # Buffer for accumulating sentences
         self.tool_call_buffer = ""  # Buffer for accumulating tool calls
         self.session_id = session_id
-        self.logger = logger or logging.getLogger(__name__)
+        self.logger = get_logger('streamer')
         self.text_queue = text_queue
         self.audio_queue = audio_queue
         
         # Create and initialize StreamingTTS with external audio output queue
         self.tts_manager = StreamingTTS(
             audio_output_queue=self.audio_queue,
-            session_id=self.session_id,
-            log_dir=log_dir,
-            debug=debug,
-            logger=self.logger
+            session_id=self.session_id
         )
         if self.tts_manager.is_model_loaded():
             self.tts_manager.start_streaming()
@@ -109,12 +108,20 @@ class VITATextStreamer(TextStreamer):
             if self.tts_manager and self.tts_manager.is_model_loaded() and self.session_id:
                 self.sentence_buffer += decoded_text
                 sentences = self._extract_sentences(self.sentence_buffer)
-                if sentences:
-                    self.logger.info(f"📝 Extracted {len(sentences)} complete sentences from buffer")
-                    for sentence in sentences:
-                        self.tts_manager.add_text(sentence, self.session_id)
-                        self.logger.info(f" [TTS: {sentence[:20]}...]")
-                        self.logger.info(f"🎤 Sent sentence to TTS: '{sentence[:50]}...'")
+                if not sentences:
+                    return
+
+                # self.logger.info(f"📝 Extracted {len(sentences)} complete sentences from buffer")
+                for sentence in sentences:
+                    # Remove all instances of "</s>" from the sentence and keep allowed characters only
+                    sentence = sentence.replace("</s>", "")
+                    sentence = ''.join(c for c in sentence if c.isalnum() or c in ".!? ',;()")
+                    if len(sentence) == 0:
+                        continue
+
+                    self.tts_manager.add_text(sentence, self.session_id)
+                    self.logger.info(f" [TTS: {sentence[:20]}...]")
+                    # self.logger.info(f"🎤 Sent sentence to TTS: '{sentence[:50]}...'")
         elif self.text_mode == TextMode.TOOL_CALL:
             self.tool_call_buffer += decoded_text
         
@@ -124,10 +131,24 @@ class VITATextStreamer(TextStreamer):
         # Process any remaining text in sentence buffer
         if self.sentence_buffer.strip() and self.tts_manager and self.tts_manager.is_model_loaded() and self.session_id:
             remaining_text = self.sentence_buffer.strip()
-            self.tts_manager.add_text(remaining_text, self.session_id)
+            # Clean up the remaining text
+            remaining_text = remaining_text.replace("</s>", "")
+            remaining_text = ''.join(c for c in remaining_text if c.isalnum() or c in ".!? ',;()")
+            if remaining_text:
+                self.tts_manager.add_text(remaining_text, self.session_id)
             self.logger.info(f" [TTS: {remaining_text[:20]}...]")
-            self.logger.info(f"🎤 Sent remaining text to TTS: '{remaining_text[:50]}...'")
+            # self.logger.info(f"🎤 Sent remaining text to TTS: '{remaining_text[:50]}...'")
             self.sentence_buffer = ""
+
+        # Send text completion signal
+        if self.session_id:
+            completion_response = {
+                "type": "text",
+                "session_id": self.session_id,
+                "text_data": None  # None signals completion
+            }
+            self.text_queue.put(completion_response)
+            # self.logger.info(f"📝 Sent text completion signal for session {self.session_id}")
 
         self.logger.info(f"\n✅ Accumulated text:\n=====\n{self.accumulated_text}\n======")
         return self.accumulated_text
@@ -205,7 +226,7 @@ class VITAModelManager:
         self.stop_event = stop_event
         self.log_dir = log_dir or './logs'
         self.debug = debug
-        self.logger = self._setup_logging(self.log_dir, self.debug)
+        self.logger = get_logger('model')
         
         # Model components
         self.tokenizer = None
@@ -215,30 +236,6 @@ class VITAModelManager:
         self.streamer = None
         
         self._load()
-
-    def _setup_logging(self, log_dir: str, debug: bool = False) -> logging.Logger:
-        """Set up logging for model manager process."""
-        os.makedirs(log_dir, exist_ok=True)
-        
-        logger = logging.getLogger('vita_model')
-        logger.setLevel(logging.DEBUG if debug else logging.INFO)
-        
-        # Remove existing handlers
-        for handler in logger.handlers[:]:
-            logger.removeHandler(handler)
-        
-        # File handler
-        log_file = os.path.join(log_dir, 'vita_model.log')
-        file_handler = logging.FileHandler(log_file)
-        file_handler.setLevel(logging.DEBUG if debug else logging.INFO)
-        
-        # Formatter
-        formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-        file_handler.setFormatter(formatter)
-        
-        logger.addHandler(file_handler)
-        
-        return logger
 
     def _load(self) -> None:
         """Load the VITA model checkpoint similar to the notebook."""
@@ -291,10 +288,7 @@ class VITAModelManager:
             audio_queue=self.audio_output_queue,
             session_id=None,  # Will be set per request
             skip_prompt=True,
-            skip_special_tokens=True,
-            log_dir=self.log_dir,
-            debug=self.debug,
-            logger=self.logger
+            skip_special_tokens=True
         )
         self.logger.info("✅ VITA Text Streamer initialized")
         
@@ -335,7 +329,7 @@ class VITAModelManager:
 
     def process_multimodal(self, text: str = None, images: list = None, audio: str = None, session_id: str = None) -> str:
         """Process multimodal input and generate streaming text and audio response."""
-        self.logger.info(f"📝 Processing multimodal input for session {session_id}:")
+        # self.logger.info(f"📝 Processing multimodal input for session {session_id}:")
         self.logger.info(f"   Text:\n---\n{text}\n---")
         self.logger.info(f"   Images:\n---\n{images}\n---")
         self.logger.info(f"   Audio:\n---\n{audio}\n---")
@@ -371,13 +365,13 @@ class VITAModelManager:
             processed_audio = None
             if audio is not None:
                 processed_audio = self._process_audio_file(audio)
-                self.logger.info(f"🎵 Processed audio: {audio}")
+                # self.logger.info(f"🎵 Processed audio: {audio}")
 
             # Tokenize
             input_ids = self.tokenizer.encode(prompt, return_tensors="pt").to(self.model.device)
             
             # Generate response using TextStreamer
-            self.logger.info(f"🔍 Debug: input_ids.shape={input_ids.shape}")
+            # self.logger.info(f"🔍 Debug: input_ids.shape={input_ids.shape}")
             
             # Reset sentence buffer for new session
             self.streamer.sentence_buffer = ""
@@ -403,8 +397,7 @@ class VITAModelManager:
                 )
             
             # Decode full response for logging and conversation
-            full_response = self.tokenizer.decode(output_ids[0][input_ids.shape[1]:], skip_special_tokens=True)
-            full_response = full_response.replace("☜", "").replace("☞", "").replace("☟", "")
+            full_response = self.tokenizer.decode(output_ids[0], skip_special_tokens=True)
 
             # Add response to conversation
             conv.messages[-1][1] = full_response
@@ -492,12 +485,12 @@ class VITAModelManager:
         """
         # TODO: Plug in your ASR/LLM/TTS pipeline here.
         # For now, return None to skip emitting audio back.
-        self.logger.info(f"🎵 Processing audio: {len(audio_bytes)} bytes at {sample_rate}Hz")
+        # self.logger.info(f"🎵 Processing audio: {len(audio_bytes)} bytes at {sample_rate}Hz")
         return None
 
     def _process_requests(self):
         """Main processing loop for handling requests from listener."""
-        self.logger.info("🔄 Model manager starting request processing loop...")
+        # self.logger.info("🔄 Model manager starting request processing loop...")
         
         while not self.stop_event.is_set():
             try:
@@ -506,7 +499,7 @@ class VITAModelManager:
                 if not request:
                     continue
                 
-                self.logger.info(f"📨 Received request from server: {request.get('type', 'unknown')} for session {request.get('session_id', 'unknown')}")
+                # self.logger.info(f"📨 Received request from server: {request.get('type', 'unknown')} for session {request.get('session_id', 'unknown')}")
                     
                 request_type = request.get("type")
                 session_id = request.get("session_id")
@@ -521,7 +514,7 @@ class VITAModelManager:
                     # Text and audio are now streamed directly by VITATextStreamer
                     response_text = self.process_multimodal(text_input, images, audio, session_id)
                     
-                    self.logger.info(f"✅ Multimodal processing complete for session {session_id}")
+                    # self.logger.info(f"✅ Multimodal processing complete for session {session_id}")
                     
                     
                 elif request_type == "reset_state":

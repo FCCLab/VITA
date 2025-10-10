@@ -3,68 +3,15 @@ Tool system for VITA server.
 Handles tool calls detected in text streams.
 """
 
-import logging
 import os
 from typing import Dict, Any
 from abc import ABC, abstractmethod
 
-
-def _setup_tool_logger():
-    """Setup logger for tool system."""
-    # Setup logger
-    logger = logging.getLogger("vita_tool")
-    logger.setLevel(logging.INFO)
-    
-    # Remove existing handlers to avoid duplicates
-    for handler in logger.handlers[:]:
-        logger.removeHandler(handler)
-    
-    try:
-        # Try different log file locations
-        log_locations = [
-            "./logs/vita_tool.log",  # Current directory
-            "/tmp/vita_tool.log",  # Temp directory
-            os.path.expanduser("~/vita_tool.log")  # Home directory
-        ]
-        
-        file_handler = None
-        for log_file in log_locations:
-            try:
-                file_handler = logging.FileHandler(log_file)
-                logger.info(f"Using log file: {log_file}")
-                break
-            except (PermissionError, OSError):
-                continue
-        
-        if file_handler is None:
-            raise PermissionError("Could not create log file in any location")
-        file_handler.setLevel(logging.INFO)
-        
-        # Create formatter
-        formatter = logging.Formatter(
-            '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-        )
-        file_handler.setFormatter(formatter)
-        
-        # Add handler to logger
-        logger.addHandler(file_handler)
-        
-    except (PermissionError, OSError) as e:
-        # Fallback to console logging if file logging fails
-        console_handler = logging.StreamHandler()
-        console_handler.setLevel(logging.INFO)
-        formatter = logging.Formatter(
-            '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
-        )
-        console_handler.setFormatter(formatter)
-        logger.addHandler(console_handler)
-        logger.warning(f"Could not create log file, using console logging: {e}")
-    
-    return logger
+from logger import get_logger
 
 
 # Global tool logger
-TOOL_LOGGER = _setup_tool_logger()
+TOOL_LOGGER = get_logger('tool')
 
 
 class Tool(ABC):
