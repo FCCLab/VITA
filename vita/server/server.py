@@ -837,7 +837,12 @@ class VITAServer:
                 
                 # Initialize VAD buffer if needed
                 if session_id not in self.vad_buffers:
-                    self.vad_buffers[session_id] = {'chunks': [], 'total_duration': 0}
+                    self.vad_buffers[session_id] = {
+                        'chunks': [], 
+                        'total_duration': 0,
+                        'last_speech_end': 0,  # Track when speech last ended
+                        'processed': False  # Track if we've already sent to model
+                    }
                 
                 # Add to VAD buffer
                 self.vad_buffers[session_id]['chunks'].append(audio_bytes)
@@ -852,38 +857,46 @@ class VITAServer:
                 vad_result = self.vad.detect_speech(combined_audio, audio_sample_rate)
                 
                 if vad_result['has_speech']:
-                    # self.logger.info(f"🎤 Speech detected in {session_id}: {vad_result['speech_timestamps']}")
+                    # Get the last speech segment end time
+                    last_segment = vad_result['speech_timestamps'][-1]
+                    speech_end_time = last_segment['end']
                     
-                    # Process each speech segment
-                    for speech_timestamp in vad_result['speech_timestamps']:
-                        # Convert time (seconds) to byte indices
-                        # Each sample is 2 bytes (int16), so: bytes = samples * 2 = (time * sample_rate) * 2
-                        start_sample = int(speech_timestamp['start'] * audio_sample_rate)
-                        end_sample = int(speech_timestamp['end'] * audio_sample_rate)
-                        start_byte = start_sample * 2  # 2 bytes per int16 sample
+                    # Update last speech end time
+                    self.vad_buffers[session_id]['last_speech_end'] = speech_end_time
+                    
+                    # Check if speech has ended (silence after speech)
+                    silence_duration = self.vad_buffers[session_id]['total_duration'] - speech_end_time
+                    
+                    # If we have > 0.5s of silence after speech AND haven't processed yet
+                    if silence_duration > 0.5 and not self.vad_buffers[session_id]['processed']:
+                        self.logger.info(f"🎤 Speech complete in {session_id}: {silence_duration:.2f}s silence detected")
+                        
+                        # Extract the complete speech (all segments combined)
+                        start_sample = int(vad_result['speech_timestamps'][0]['start'] * audio_sample_rate)
+                        end_sample = int(last_segment['end'] * audio_sample_rate)
+                        start_byte = start_sample * 2
                         end_byte = end_sample * 2
                         
-                        self.logger.info(f"🎤 Speech segment in {session_id}: {speech_timestamp['start']:.2f}s-{speech_timestamp['end']:.2f}s (bytes {start_byte}-{end_byte})")
+                        complete_speech = combined_audio[start_byte:end_byte]
                         
-                        # Extract speech segment from audio bytes
-                        audio = combined_audio[start_byte:end_byte]
-                    
-                        # Save speech to file
-                        self._save_vad_speech_to_file(session_id, audio, audio_sample_rate)
-                    
-                        # Send to model for processing
-                        multimodal_data = self._collect_multimodal_data(session_id, None, audio, audio_sample_rate)
+                        # Save complete speech to file
+                        self._save_vad_speech_to_file(session_id, complete_speech, audio_sample_rate)
+                        
+                        # Send complete speech to model (ONCE)
+                        multimodal_data = self._collect_multimodal_data(session_id, None, complete_speech, audio_sample_rate)
                         self.model_input_queue.put(multimodal_data)
-                    
-                    # Clear VAD buffer after processing all segments
-                    self.vad_buffers[session_id] = {'chunks': [], 'total_duration': 0}
-                    
-                    emit("audio_stream_received", {
-                        "status": "speech_detected",
-                        "session_id": session_id,
-                        "segments": len(vad_result['speech_timestamps'])
-                    })
-                    self.logger.info(f"✅ Processed {len(vad_result['speech_timestamps'])} speech segment(s) for {session_id}")
+                        
+                        # Mark as processed
+                        self.vad_buffers[session_id]['processed'] = True
+                        
+                        emit("audio_stream_received", {
+                            "status": "speech_complete",
+                            "session_id": session_id,
+                            "duration": speech_end_time
+                        })
+                        self.logger.info(f"✅ Complete speech sent to model for {session_id} ({speech_end_time:.2f}s)")
+                    else:
+                        emit("audio_stream_received", {"status": "speech_ongoing", "session_id": session_id})
                 else:
                     emit("audio_stream_received", {"status": "buffering", "session_id": session_id})
                     

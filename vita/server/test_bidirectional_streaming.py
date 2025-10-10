@@ -5,7 +5,8 @@ Focused test client for VITA server streaming functionality.
 TEST CASES:
 - Test Case 1: Stream text input ("Who are you?") → Output: text, audio
 - Test Case 2: Stream audio input → Output: text, audio
-- Test Case 3: Stream audio + image input → Output: text, audio
+- Test Case 3: Stream text input (robot control) → Output: text, audio, tool
+- Test Case 4: Stream audio input (robot control) → Output: text, audio, tool
 
 All test cases use a simple 10-second inactivity timeout to detect completion.
 
@@ -14,6 +15,7 @@ Usage:
   python3 test_bidirectional_streaming.py --case 1  # Run Test Case 1 only
   python3 test_bidirectional_streaming.py -c 2      # Run Test Case 2 only (short form)
   python3 test_bidirectional_streaming.py --case 3  # Run Test Case 3 only
+  python3 test_bidirectional_streaming.py -c 4      # Run Test Case 4 only
 """
 
 import socketio
@@ -439,6 +441,63 @@ def test_case_3_audio_image_input_text_audio_output():
     save_received_audio("test_case_3_audio_response.wav")
 
 
+def test_case_4_audio_input_robot_control_output_text_audio_tools():
+    """Test Case 4: Stream audio input (robot control) → Output: text, audio, tools"""
+    print("\n🧪 Test Case 4: Audio Input (Robot Control) → Text + Audio + Tools Output")
+    print("=" * 60)
+    
+    clear_received_data()
+    
+    # Stream audio input
+    print("🎵 Streaming audio input...")
+    audio_data, audio_sample_rate = load_asset_audio("luvvoice-let-jump-forward.wav")
+    if audio_data is None:
+        print("❌ Could not load asset audio, using generated audio")
+        return
+    
+    # Stream audio in chunks
+    chunk_size = len(audio_data) // 4
+    print(f"   Audio: {len(audio_data)} samples at {audio_sample_rate} Hz")
+    
+    for i in range(4):
+        start_idx = i * chunk_size
+        end_idx = start_idx + chunk_size if i < 3 else len(audio_data)
+        chunk = audio_data[start_idx:end_idx]
+        
+        sio.emit('audio_stream', {
+            'audio': chunk,
+            'audio_sample_rate': audio_sample_rate
+        })
+        time.sleep(0.4)
+        print(f"   Sent audio chunk {i+1}/4: {len(chunk)} samples")
+
+    # Wait for text and audio responses using flag-based waiting
+    success = wait_for_responses(inactivity_timeout=10)
+    
+    # Display results
+    print("\n📊 Test Case 4 Results:")
+    print(f"   Text chunks received: {len(received_data['text_chunks'])}")
+    print(f"   Complete text: {len(received_data['complete_text'])} characters")
+    print(f"   Audio chunks received: {len(received_data['audio_chunks'])}")
+    print(f"   Complete audio: {len(received_data['complete_audio'])} samples")
+    print(f"   Robot commands received: {len(received_data.get('tool_results', []))}")
+    print(f"   Test completed successfully: {success}")
+    
+    if received_data['complete_text']:
+        print(f"   Text response: '{received_data['complete_text'][:100]}...'")
+    
+    if received_data.get('tool_results'):
+        print(f"   Robot commands:")
+        for tool_result in received_data['tool_results']:
+            tool_name = tool_result.get('tool_name', 'unknown')
+            message = tool_result.get('message', 'N/A')
+            print(f"      • {tool_name}: {message}")
+    
+    # Save results
+    save_received_text("test_case_4_text_response.txt")
+    save_received_audio("test_case_4_audio_response.wav")
+
+
 # ============================================================================
 # Main Functions
 # ============================================================================
@@ -447,7 +506,7 @@ def main(test_case=None):
     """Run focused test cases.
     
     Args:
-        test_case (int, optional): Specific test case to run (1, 2, or 3).
+        test_case (int, optional): Specific test case to run (1, 2, 3, or 4).
                                   If None, runs all test cases.
     """
     try:
@@ -474,18 +533,26 @@ def main(test_case=None):
             print("\n" + "-"*60)
             time.sleep(1)
             
-            # Test Case 3: Audio + Image Input → Text + Audio Output
+            # Test Case 3: Text Input (Robot Control) → Text + Audio + Tools Output
             test_case_3_audio_image_input_text_audio_output()
             
+            # Wait between test cases
+            print("\n" + "-"*60)
+            time.sleep(1)
+            
+            # Test Case 4: Audio Input (Robot Control) → Text + Audio + Tools Output
+            test_case_4_audio_input_robot_control_output_text_audio_tools()
+            
             print("\n" + "="*80)
-            print("✅ All 3 test cases completed successfully!")
+            print("✅ All 4 test cases completed successfully!")
             print("="*80)
             
             # Display final summary
             print("\n📊 Final Summary:")
             print("   Test Case 1: Text Input → Text + Audio Output")
             print("   Test Case 2: Audio Input → Text + Audio Output") 
-            print("   Test Case 3: Audio + Image Input → Text + Audio Output")
+            print("   Test Case 3: Text Input (Robot Control) → Text + Audio + Tools Output")
+            print("   Test Case 4: Audio Input (Robot Control) → Text + Audio + Tools Output")
             print("\n💾 All responses saved to individual files:")
             print("   - test_case_1_text_response.txt")
             print("   - test_case_1_audio_response.wav")
@@ -493,6 +560,8 @@ def main(test_case=None):
             print("   - test_case_2_audio_response.wav")
             print("   - test_case_3_text_response.txt")
             print("   - test_case_3_audio_response.wav")
+            print("   - test_case_4_text_response.txt")
+            print("   - test_case_4_audio_response.wav")
             
         else:
             # Run specific test case
@@ -527,8 +596,17 @@ def main(test_case=None):
                 print("   - test_case_3_text_response.txt")
                 print("   - test_case_3_audio_response.wav")
                 
+            elif test_case == 4:
+                test_case_4_audio_input_robot_control_output_text_audio_tools()
+                print("\n" + "="*80)
+                print("✅ Test Case 4 completed successfully!")
+                print("="*80)
+                print("\n💾 Responses saved to:")
+                print("   - test_case_4_text_response.txt")
+                print("   - test_case_4_audio_response.wav")
+                
             else:
-                print(f"❌ Invalid test case: {test_case}. Must be 1, 2, or 3.")
+                print(f"❌ Invalid test case: {test_case}. Must be 1, 2, 3, or 4.")
                 return
         
     except Exception as e:
@@ -552,14 +630,15 @@ Examples:
   python3 test_bidirectional_streaming.py --case 1  # Run Test Case 1 only
   python3 test_bidirectional_streaming.py -c 2      # Run Test Case 2 only (short form)
   python3 test_bidirectional_streaming.py --case 3  # Run Test Case 3 only
+  python3 test_bidirectional_streaming.py -c 4      # Run Test Case 4 only (short form)
         """
     )
     
     parser.add_argument(
         '--case', '-c',
         type=int, 
-        choices=[1, 2, 3],
-        help='Run specific test case (1, 2, or 3). If not specified, runs all test cases.'
+        choices=[1, 2, 3, 4],
+        help='Run specific test case (1, 2, 3, or 4). If not specified, runs all test cases.'
     )
     
     args = parser.parse_args()
