@@ -146,6 +146,8 @@ def main():
     model_to_listener_text_queue = manager.Queue()
     # model -> listener (audio responses)
     model_to_listener_audio_queue = manager.Queue()
+    # model -> listener (tool results)
+    model_to_listener_tool_queue = manager.Queue()
     
     # Create stop events for graceful shutdown
     listener_stop_event = manager.Event()
@@ -158,7 +160,7 @@ def main():
     logger.info("🧠 Starting VITA Model Manager process...")
     model_proc = multiprocessing.Process(
         target=model_process,
-        args=(args.model_path, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, model_stop_event, args.log_dir, args.debug),
+        args=(args.model_path, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, model_to_listener_tool_queue, model_stop_event, args.log_dir, args.debug),
         name="VITAModelManager"
     )
     model_proc.start()
@@ -168,7 +170,7 @@ def main():
     logger.info("👂 Starting VITA Server process...")
     server_proc = multiprocessing.Process(
         target=server_process,
-        args=(args, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, listener_stop_event, args.host, args.port, args.debug, args.log_dir),
+        args=(args, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, model_to_listener_tool_queue, listener_stop_event, args.host, args.port, args.debug, args.log_dir),
         name="VITAServer"
     )
     server_proc.start()

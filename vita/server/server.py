@@ -109,11 +109,12 @@ class VADProcessor:
 class VITAServer:
     """Main server class that runs as a separate process."""
 
-    def __init__(self, args, model_input_queue, model_text_output_queue, model_audio_output_queue, stop_event, log_dir=None):
+    def __init__(self, args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, log_dir=None):
         self.args = args
         self.model_input_queue = model_input_queue  # Queue to send processed data to model
         self.model_text_output_queue = model_text_output_queue  # Queue to receive text responses from model
         self.model_audio_output_queue = model_audio_output_queue  # Queue to receive audio chunks from model
+        self.model_tool_output_queue = model_tool_output_queue  # Queue to receive tool results from model
         self.stop_event = stop_event
         self.app = None
         self.socketio = None
@@ -307,12 +308,42 @@ class VITAServer:
                     
             except Exception as e:
                 self.logger.error(f"❌ Error processing audio response: {e}")
+    
+    def _process_tool_responses(self):
+        """Process tool commands from model manager in a separate thread."""
+        while not self.stop_event.is_set():
+            try:
+                tool_message = self.model_tool_output_queue.get(timeout=0.1)
+                if tool_message:
+                    session_id = tool_message.get("session_id")
+                    message_type = tool_message.get("type")
+                    
+                    if message_type == "robot_command" and session_id:
+                        # Send robot command to client
+                        command = tool_message.get("command")
+                        tool_name = tool_message.get("tool_name")
+                        server = tool_message.get("server")
+                        message = tool_message.get("message")
+                        
+                        self.logger.info(f"🤖 Robot command for {session_id}: {message}")
+                        self.socketio.emit("robot_command", {
+                            "session_id": session_id,
+                            "tool_name": tool_name,
+                            "server": server,
+                            "command": command,
+                            "message": message
+                        })
+                        
+            except Empty:
+                continue
+            except Exception as e:
+                self.logger.error(f"❌ Error processing tool message: {e}")
 
     def run(self, host: str, port: int, debug: bool = False) -> None:
         self.logger.info(f"🌐 Starting server on {host}:{port}")
         import threading
         
-        # Start separate threads for text and audio processing
+        # Start separate threads for text, audio, and tool processing
         text_thread = threading.Thread(target=self._process_text_responses, name="TextResponseThread")
         text_thread.daemon = True
         text_thread.start()
@@ -322,6 +353,11 @@ class VITAServer:
         audio_thread.daemon = True
         audio_thread.start()
         self.logger.info("🔄 Audio response processing thread started")
+        
+        tool_thread = threading.Thread(target=self._process_tool_responses, name="ToolResponseThread")
+        tool_thread.daemon = True
+        tool_thread.start()
+        self.logger.info("🔄 Tool response processing thread started")
         
         self.socketio.run(self.app, host=host, port=port, debug=debug, allow_unsafe_werkzeug=True)
     
@@ -777,6 +813,13 @@ class VITAServer:
                 audio_data = payload.get("audio")
                 audio_sample_rate = int(payload.get("audio_sample_rate", 16000))
 
+                # Check for completion signal (None)
+                if audio_data is None:
+                    self.logger.info(f"🎵 Audio stream completion signal for {session_id}")
+                    # Just acknowledge, no processing needed
+                    emit("audio_stream_received", {"status": "completed", "session_id": session_id})
+                    return
+
                 # Convert audio data to bytes
                 if isinstance(audio_data, (bytes, bytearray)):
                     audio_bytes = audio_data
@@ -903,8 +946,8 @@ class VITAServer:
 
 
 
-def server_process(args, model_input_queue, model_text_output_queue, model_audio_output_queue, stop_event, host, port, debug, log_dir=None):
-    server = VITAServer(args, model_input_queue, model_text_output_queue, model_audio_output_queue, stop_event, log_dir)
+def server_process(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, host, port, debug, log_dir=None):
+    server = VITAServer(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, log_dir)
     server.run(host, port, debug)
 
 

@@ -43,7 +43,7 @@ class TextMode(Enum):
 class VITATextStreamer(TextStreamer):
     """Custom TextStreamer that streams text and audio directly to output queues."""
     
-    def __init__(self, tokenizer, text_queue, audio_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False):
+    def __init__(self, tokenizer, text_queue, audio_queue, tool_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False):
         super().__init__(tokenizer, skip_prompt=skip_prompt, skip_special_tokens=skip_special_tokens)
         self.accumulated_text = ""
         self.sentence_buffer = ""  # Buffer for accumulating sentences
@@ -52,6 +52,7 @@ class VITATextStreamer(TextStreamer):
         self.logger = get_logger('streamer')
         self.text_queue = text_queue
         self.audio_queue = audio_queue
+        self.tool_queue = tool_queue
         
         # Create and initialize StreamingTTS with external audio output queue
         self.tts_manager = StreamingTTS(
@@ -187,11 +188,11 @@ class VITATextStreamer(TextStreamer):
         return []
 
     def _process_tool_call(self, tool_call_buffer):
-        """Process the tool call buffer."""
+        """Process the tool call buffer and execute tool with queue access."""
         try:
             json_data = json.loads(tool_call_buffer)
         except Exception as e:
-            self.logger.error(f"❌ Error processing tool call: {e}")
+            self.logger.error(f"❌ Error parsing tool call JSON: {e}")
             return
 
         server = json_data.get("server")
@@ -201,27 +202,32 @@ class VITATextStreamer(TextStreamer):
         try:
             tool = get_tool_by_name(tool_name)
         except Exception as e:
-            self.logger.error(f"❌ Error executing tool: {e}")
+            self.logger.error(f"❌ Error getting tool '{tool_name}': {e}")
             return
 
         try:
-            result = tool.execute(server, **args)
+            # Pass the tool queue to the tool so it can send commands
+            result = tool.execute(
+                server=server,
+                session_id=self.session_id,
+                tool_queue=self.tool_queue,
+                **args
+            )
+            self.logger.info(f"✅ Tool '{tool_name}' executed successfully")
+            
         except Exception as e:
-            self.logger.error(f"❌ Error executing tool: {e}")
-            return
-
-        self.logger.info(f"******** Tool result:\n=====\n{result}\n======")
-        return
+            self.logger.error(f"❌ Error executing tool '{tool_name}': {e}")
 
 class VITAModelManager:
     """Responsible for loading the model and serving inference utilities."""
 
-    def __init__(self, model_path: str, input_queue, text_output_queue, audio_output_queue, stop_event, log_dir=None, debug=False):
+    def __init__(self, model_path: str, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir=None, debug=False):
         self._model_path = model_path
         self._loaded = False
         self.input_queue = input_queue  # Queue to receive processed data from listener
         self.text_output_queue = text_output_queue  # Queue to send text outputs back to listener
         self.audio_output_queue = audio_output_queue  # Queue to send audio chunks back to listener
+        self.tool_output_queue = tool_output_queue  # Queue to send tool results back to listener
         self.stop_event = stop_event
         self.log_dir = log_dir or './logs'
         self.debug = debug
@@ -292,6 +298,7 @@ class VITAModelManager:
             tokenizer=self.tokenizer,
             text_queue=self.text_output_queue,
             audio_queue=self.audio_output_queue,
+            tool_queue=self.tool_output_queue,
             session_id=None,  # Will be set per request
             skip_prompt=True,
             skip_special_tokens=True
@@ -348,9 +355,9 @@ class VITAModelManager:
             while len(conv.system) < 3:
                 conv.system.append("")
             
-            conv.system[0] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
-            conv.system[1] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
-            conv.system[2] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
+            conv.system[0] = "\n-You are a helpful assistant. Follow the request of the user.\n-You have the ability to see the images and hear the audio."
+            conv.system[1] = "\n-You are a helpful assistant. Follow the request of the user.\n-You have the ability to see the images and hear the audio."
+            conv.system[2] = "\n-You are a helpful assistant. Follow the request of the user.\n-You have the ability to see the images and hear the audio."
             
             # Build user message with multimodal tokens (following video_audio_demo.py pattern)
             user_text = text if text is not None else ""
@@ -659,7 +666,7 @@ class VITAModelManager:
         pass
 
 
-def model_process(model_path, input_queue, text_output_queue, audio_output_queue, stop_event, log_dir=None, debug=False):
+def model_process(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir=None, debug=False):
     """Process function for VITAModelManager."""
-    model_manager = VITAModelManager(model_path, input_queue, text_output_queue, audio_output_queue, stop_event, log_dir, debug)
+    model_manager = VITAModelManager(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir, debug)
     model_manager.run()

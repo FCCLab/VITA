@@ -24,6 +24,7 @@ import wave
 import io
 import os
 import argparse
+import json
 from datetime import datetime
 from PIL import Image
 
@@ -37,7 +38,8 @@ received_data = {
     'audio_chunks': [],
     'complete_audio': [],
     'image_chunks': [],
-    'complete_images': []
+    'complete_images': [],
+    'tool_results': []
 }
 
 # Track last data received time for timeout
@@ -115,14 +117,31 @@ def image_response_stream(data):
         received_data['image_chunks'].append(image_data)
         received_data['complete_images'].append(image_data)
 
-# Tool responses
+# Tool/Robot command responses
 @sio.event
-def tool_result(data):
-    print(f"🔧 Tool result: {data}")
-
-@sio.event
-def tool_error(data):
-    print(f"❌ Tool error: {data}")
+def robot_command(data):
+    """Handle robot commands from tools via Socket.IO."""
+    print("\n" + "="*60)
+    print("🤖 ROBOT COMMAND RECEIVED")
+    print("="*60)
+    print(f"Session ID: {data.get('session_id', 'unknown')}")
+    print(f"Tool: {data.get('tool_name', 'unknown')}")
+    print(f"Server: {data.get('server', 'unknown')}")
+    print(f"Message: {data.get('message', 'N/A')}")
+    
+    cmd = data.get('command', {})
+    if cmd:
+        print(f"Command Details:")
+        print(f"  Left Stick: x={cmd.get('lx', 0):.2f}, y={cmd.get('ly', 0):.2f}")
+        print(f"  Right Stick: x={cmd.get('rx', 0):.2f}, y={cmd.get('ry', 0):.2f}")
+        print(f"  Keys: {cmd.get('keys', 0)}")
+        print(f"  Rate: {cmd.get('rate', 10)} Hz")
+        print(f"  Times: {cmd.get('times', 1)}")
+    print("="*60 + "\n")
+    
+    # Store command
+    received_data['tool_results'].append(data)
+    last_data_time['timestamp'] = time.time()
 
 @sio.event
 def error(data):
@@ -371,70 +390,23 @@ def test_case_2_audio_input_text_audio_output():
     save_received_audio("test_case_2_audio_response.wav")
 
 def test_case_3_audio_image_input_text_audio_output():
-    """Test Case 3: Stream audio + image input → Output: text, audio"""
-    print("\n🧪 Test Case 3: Audio + Image Input → Text + Audio Output")
+    """Test Case 3: Stream text input (robot control) → Output: text, audio, tools"""
+    print("\n🧪 Test Case 3: Text Input (Robot Control) → Text + Audio + Tools Output")
     print("=" * 60)
     
     clear_received_data()
     
-    # Stream audio input
-    print("🎵 Streaming audio input...")
-    audio_data, audio_sample_rate = load_asset_audio("luvvoice-describe-what-you-see.mp3")
-    if audio_data is None:
-        print("❌ Could not load asset audio, using generated audio")
-        audio_data = generate_test_audio(duration=0.8, audio_sample_rate=16000)
-        audio_sample_rate = 16000
-    
-    # Stream audio in chunks
-    chunk_size = len(audio_data) // 3
-    for i in range(3):
-        start_idx = i * chunk_size
-        end_idx = start_idx + chunk_size if i < 2 else len(audio_data)
-        chunk = audio_data[start_idx:end_idx]
-        
-        sio.emit('audio_stream', {
-            'audio': chunk,
-            'audio_sample_rate': audio_sample_rate
-        })
-        time.sleep(0.3)
-        print(f"   Sent audio chunk {i+1}/3: {len(chunk)} samples")
-    
-    # Send audio completion signal
-    sio.emit('audio_stream', {
-        'audio': None,
-        'audio_sample_rate': audio_sample_rate
+    # Stream text input for robot control (expecting text + audio + tool invocation)
+    print("🤖 Streaming text input (robot control command)...")
+    text_command = "Let jump forward"
+
+    sio.emit('text_stream', {
+        'text': text_command
     })
-    time.sleep(0.5)
     
-    # Stream image input
-    print("🖼️ Streaming image input...")
-    image_data = load_asset_image("dog-sofa.png")
-    if image_data is None:
-        print("❌ Could not load asset image, using generated image")
-        image_data = generate_test_image(width=100, height=100)
-    
-    # Stream image in chunks
-    chunk_size = len(image_data) // 3
-    print(f"   Image: {len(image_data)} characters (base64)")
-    
-    for i in range(3):
-        start_idx = i * chunk_size
-        end_idx = start_idx + chunk_size if i < 2 else len(image_data)
-        chunk = image_data[start_idx:end_idx]
-        
-        sio.emit('image_stream', {
-            'image': chunk,
-            'format': 'base64'
-        })
-        time.sleep(0.3)
-        print(f"   Sent image chunk {i+1}/3: {len(chunk)} characters")
-    
-    # Send image completion signal
-    sio.emit('image_stream', {
-        'image': None,
-        'format': 'base64'
-    })
-    print("✅ Audio and image input streaming complete")
+    # Send text completion signal
+    sio.emit('text_stream_complete', {})
+    print("✅ Text input streaming complete")
     
     # Wait for text and audio responses using flag-based waiting
     success = wait_for_responses(inactivity_timeout=10)
@@ -445,10 +417,22 @@ def test_case_3_audio_image_input_text_audio_output():
     print(f"   Complete text: {len(received_data['complete_text'])} characters")
     print(f"   Audio chunks received: {len(received_data['audio_chunks'])}")
     print(f"   Complete audio: {len(received_data['complete_audio'])} samples")
+    print(f"   Tool results received: {len(received_data.get('tool_results', []))}")
+    print(f"   Tool errors received: {len(received_data.get('tool_errors', []))}")
     print(f"   Test completed successfully: {success}")
     
     if received_data['complete_text']:
         print(f"   Text response: '{received_data['complete_text'][:100]}...'")
+    
+    if received_data.get('tool_results'):
+        print(f"   Tool results:")
+        for tool_result in received_data['tool_results']:
+            print(f"      • {tool_result.get('tool_name', 'unknown')}: {tool_result.get('result', 'N/A')}")
+    
+    if received_data.get('tool_errors'):
+        print(f"   Tool errors:")
+        for tool_error in received_data['tool_errors']:
+            print(f"      • Error: {tool_error.get('error', 'N/A')}")
     
     # Save results
     save_received_text("test_case_3_text_response.txt")

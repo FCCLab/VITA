@@ -23,8 +23,15 @@ class Tool(ABC):
         self.logger = TOOL_LOGGER
     
     @abstractmethod
-    def execute(self, server: str, **kwargs) -> Any:
-        """Execute the tool with given server and parameters."""
+    def execute(self, server: str, session_id: str, tool_queue, **kwargs) -> Any:
+        """Execute the tool with given server, session_id, tool_queue and parameters.
+        
+        Args:
+            server: Target server name
+            session_id: Current session ID
+            tool_queue: Queue to send tool commands/results
+            **kwargs: Additional tool-specific arguments
+        """
         pass
 
 
@@ -37,9 +44,9 @@ class CalculatorTool(Tool):
             description="Perform basic mathematical calculations"
         )
     
-    def execute(self, server: str, **kwargs) -> Any:
+    def execute(self, server: str, session_id: str, tool_queue, **kwargs) -> Any:
         """Execute calculator operation."""
-        self.logger.info(f"Calculator tool executing on server: {server}")
+        self.logger.info(f"Calculator tool executing on server: {server}, session: {session_id}")
         self.logger.info(f"Calculator arguments: {kwargs}")
         
         try:
@@ -72,9 +79,9 @@ class WeatherTool(Tool):
             description="Get weather information for a location"
         )
     
-    def execute(self, server: str, **kwargs) -> Any:
+    def execute(self, server: str, session_id: str, tool_queue, **kwargs) -> Any:
         """Execute weather query."""
-        self.logger.info(f"Weather tool executing on server: {server}")
+        self.logger.info(f"Weather tool executing on server: {server}, session: {session_id}")
         self.logger.info(f"Weather arguments: {kwargs}")
         
         try:
@@ -102,7 +109,7 @@ class WeatherTool(Tool):
 
 
 class WirelessControllerTool(Tool):
-    """Wireless controller tool for robot control."""
+    """Wireless controller tool for robot control via Socket.IO."""
     
     def __init__(self):
         super().__init__(
@@ -110,9 +117,9 @@ class WirelessControllerTool(Tool):
             description="Control robot movement using wireless controller"
         )
     
-    def execute(self, server: str, **kwargs) -> Any:
-        """Execute wireless controller command."""
-        self.logger.info(f"WirelessController tool executing on server: {server}")
+    def execute(self, server: str, session_id: str, tool_queue, **kwargs) -> Any:
+        """Execute wireless controller command and send to queue."""
+        self.logger.info(f"WirelessController tool executing on server: {server}, session: {session_id}")
         self.logger.info(f"WirelessController arguments: {kwargs}")
         
         try:
@@ -133,10 +140,12 @@ class WirelessControllerTool(Tool):
                     self.logger.error(f"WirelessController: Invalid {axis} value: {value}")
                     return {"error": f"{axis} must be between -1.0 and 1.0, got {value}"}
             
-            # Mock controller command execution
-            command_result = {
-                "status": "success",
+            # Create command data
+            command_data = {
+                "type": "robot_command",
+                "session_id": session_id,
                 "server": server,
+                "tool_name": "wirelesscontroller",
                 "command": {
                     "lx": lx,
                     "ly": ly,
@@ -146,11 +155,14 @@ class WirelessControllerTool(Tool):
                     "rate": rate,
                     "times": times
                 },
-                "message": f"Robot control command executed on {server}: move({lx:.2f}, {ly:.2f}), rotate({rx:.2f}, {ry:.2f}), keys={keys}, rate={rate}Hz, repeat={times} times"
+                "message": f"Robot control command: move({lx:.2f}, {ly:.2f}), rotate({rx:.2f}, {ry:.2f}), keys={keys}, rate={rate}Hz, repeat={times} times"
             }
             
-            self.logger.info(f"WirelessController command executed successfully: {command_result}")
-            return command_result
+            # Send command to the tool queue
+            tool_queue.put(command_data)
+            self.logger.info(f"✅ WirelessController command sent to queue for session {session_id}")
+            
+            return command_data
             
         except Exception as e:
             self.logger.error(f"WirelessController error: {e}")
