@@ -23,8 +23,9 @@ from enum import Enum
 sys.path.insert(0, "/workspace/3thrdparties/VITA")
 
 from vita.model.builder import load_pretrained_model
-from vita.util.mm_utils import get_model_name_from_path
+from vita.util.mm_utils import get_model_name_from_path, tokenizer_image_audio_token
 from vita.conversation import conv_templates, SeparatorStyle
+from vita.constants import IMAGE_TOKEN_INDEX, AUDIO_TOKEN_INDEX
 
 # Import common logger and other systems
 from logger import get_logger
@@ -75,6 +76,10 @@ class VITATextStreamer(TextStreamer):
         # value is a tensor, so we need to decode it first
         if value is None or value.numel() == 0:  # Check if tensor has values
             return
+        
+        # Handle both 1D and 2D tensors (squeeze to 1D if needed)
+        if value.dim() > 1:
+            value = value.squeeze(0)  # Remove batch dimension if present
         
         # Decode the tensor to text
         decoded_text = self.tokenizer.decode(value, skip_special_tokens=True)
@@ -140,15 +145,9 @@ class VITATextStreamer(TextStreamer):
             # self.logger.info(f"🎤 Sent remaining text to TTS: '{remaining_text[:50]}...'")
             self.sentence_buffer = ""
 
-        # Send text completion signal
-        if self.session_id:
-            completion_response = {
-                "type": "text",
-                "session_id": self.session_id,
-                "text_data": None  # None signals completion
-            }
-            self.text_queue.put(completion_response)
-            # self.logger.info(f"📝 Sent text completion signal for session {self.session_id}")
+        # Text generation complete - server will detect via timeout
+        # No completion signal sent to allow client-side timeout detection
+        self.logger.info(f"📝 Text generation complete for session {self.session_id}")
 
         self.logger.info(f"\n✅ Accumulated text:\n=====\n{self.accumulated_text}\n======")
         return self.accumulated_text
@@ -232,6 +231,7 @@ class VITAModelManager:
         self.tokenizer = None
         self.model = None
         self.image_processor = None
+        self.audio_processor = None
         self.conv = None
         self.streamer = None
         
@@ -267,6 +267,12 @@ class VITAModelManager:
         # Set model to eval mode
         self.model.eval()
         self.logger.info("✅ Model set to eval mode")
+        
+        # Get audio processor from audio encoder
+        audio_encoder = self.model.get_audio_encoder()
+        audio_encoder.to(dtype=torch.float16)
+        self.audio_processor = audio_encoder.audio_processor
+        self.logger.info("✅ Audio processor initialized")
         
         # Initialize conversation template
         self.conv = conv_templates["mixtral_two"].copy()
@@ -331,8 +337,8 @@ class VITAModelManager:
         """Process multimodal input and generate streaming text and audio response."""
         # self.logger.info(f"📝 Processing multimodal input for session {session_id}:")
         self.logger.info(f"   Text:\n---\n{text}\n---")
-        self.logger.info(f"   Images:\n---\n{images}\n---")
-        self.logger.info(f"   Audio:\n---\n{audio}\n---")
+        self.logger.info(f"   N Images:\n---\n{len(images) if images else 0}\n---")
+        self.logger.info(f"   Audio Samples:\n---\n{len(audio) if audio else 0}\n---")
         
         try:
             # Create a fresh conversation template for each request
@@ -342,33 +348,73 @@ class VITAModelManager:
             while len(conv.system) < 3:
                 conv.system.append("")
             
-            conv.system[0] = ""
-            conv.system[1] = ""
-            conv.system[2] = ""
+            conv.system[0] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
+            conv.system[1] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
+            conv.system[2] = "\n-You are a helpful assistant. Follow the reqeust of the user\n-You have the ability to see the image and hear the audio."
             
-            # Add user message (handle None text)
+            # Build user message with multimodal tokens (following video_audio_demo.py pattern)
             user_text = text if text is not None else ""
+            
+            # Add image tokens at the beginning if images are provided
+            if images is not None and len(images) > 0:
+                user_text = "<image>" * len(images) + "\n" + user_text
+            
+            # Add audio token at the END if audio is provided (following reference pattern)
+            if audio is not None:
+                user_text = user_text + "<audio>"
+            
             conv.append_message(conv.roles[0], user_text)
             conv.append_message(conv.roles[1], None)
             
-            # Get prompt
-            prompt = conv.get_prompt("lang")
-            self.logger.info(f"🔤 Generated prompt:\n---\n{prompt}\n---")
+            # Determine modality for prompt generation (based on visual content only)
+            # Note: modality in VITA is about visual content (lang/image/video), not audio
+            if images is not None and len(images) > 0:
+                modality = "video"  # Use "video" for image+audio or just images
+            else:
+                modality = "lang"  # Use "lang" for text-only or audio-only
             
-            # Process images if provided
-            processed_images = None
+            # Get prompt
+            prompt = conv.get_prompt(modality)
+            self.logger.info(f"🔤 Generated prompt ({modality}):\n---\n{prompt}\n---")
+            
+            # Process images if provided (following video_audio_demo.py pattern)
             if images is not None and len(images) > 0:
                 processed_images = self._process_images(images)
                 self.logger.info(f"🖼️ Processed {len(processed_images)} images")
+            else:
+                # Create dummy image tensor when no images (following reference)
+                processed_images = torch.zeros((1, 3, 448, 448)).to(dtype=self.model.dtype, device="cuda")
+                self.logger.info(f"🖼️ Using dummy image (no image input provided)")
             
-            # Process audio if provided
-            processed_audio = None
+            # Process audio if provided (following video_audio_demo.py pattern)
+            # ALWAYS create audio dict (dummy or real)
             if audio is not None:
-                processed_audio = self._process_audio_file(audio)
-                # self.logger.info(f"🎵 Processed audio: {audio}")
+                # Real audio processing
+                processed_audio = self._process_audio(audio)
+                self.logger.info(f"🎵 Processed real audio input")
+            else:
+                # Create dummy audio (following reference: video_audio_demo.py:202-212)
+                dummy_audio = torch.zeros(1, 400, 80)
+                dummy_length = torch.tensor([400])
+                dummy_llm_lens = torch.tensor([60])
+                processed_audio = {
+                    "audios": dummy_audio.half().cuda(),
+                    "lengths": dummy_length.half().cuda(),
+                    "lengths_for_llm": dummy_llm_lens.cuda()
+                }
+                self.logger.info(f"🎵 Using dummy audio (no audio input provided)")
 
-            # Tokenize
-            input_ids = self.tokenizer.encode(prompt, return_tensors="pt").to(self.model.device)
+            # Tokenize using tokenizer_image_audio_token for multimodal inputs
+            if audio is not None or (images is not None and len(images) > 0):
+                input_ids = tokenizer_image_audio_token(
+                    prompt, 
+                    self.tokenizer, 
+                    IMAGE_TOKEN_INDEX, 
+                    AUDIO_TOKEN_INDEX,
+                    return_tensors="pt"
+                ).unsqueeze(0).to(self.model.device)
+            else:
+                input_ids = self.tokenizer.encode(prompt, return_tensors="pt").to(self.model.device)
             
             # Generate response using TextStreamer
             # self.logger.info(f"🔍 Debug: input_ids.shape={input_ids.shape}")
@@ -462,31 +508,92 @@ class VITAModelManager:
                 self.logger.error(f"❌ Image file not found: {image_path}")
         return processed_images
     
-    def _process_audio_file(self, audio_path: str):
-        """Process audio file and return processed audio."""
-        if os.path.exists(audio_path):
-            try:
-                # Load audio file
-                import torchaudio
-                audio, sample_rate = torchaudio.load(audio_path)
-                self.logger.info(f"🎵 Loaded audio: {audio_path}, sample_rate: {sample_rate}")
-                return audio
-            except Exception as e:
-                self.logger.error(f"❌ Error processing audio {audio_path}: {e}")
-                return None
-        else:
-            self.logger.error(f"❌ Audio file not found: {audio_path}")
-            return None
-
-    def process_audio(self, audio_bytes: bytes, sample_rate: int) -> Optional[bytes]:
-        """Run end-to-end processing: ASR -> LLM -> TTS. Return PCM bytes or None.
-
-        This is intentionally minimal for now; integrate your pipeline later.
+    def _process_audio(self, audio_input):
         """
-        # TODO: Plug in your ASR/LLM/TTS pipeline here.
-        # For now, return None to skip emitting audio back.
-        # self.logger.info(f"🎵 Processing audio: {len(audio_bytes)} bytes at {sample_rate}Hz")
-        return None
+        Process audio input using audio_processor and return processed audio dict.
+        
+        Args:
+            audio_input: Can be either:
+                - str: path to audio file
+                - bytes: raw audio data (int16 PCM, assumed 16kHz)
+                - tuple: (audio_bytes, audio_sample_rate) - will save as temp file
+                
+        Returns:
+            dict: processed audio dict with keys: 'audios', 'lengths', 'lengths_for_llm'
+        """
+        try:
+            import tempfile
+            import torch
+            
+            # Convert input to audio file path
+            audio_path = None
+            temp_file = None
+            
+            if isinstance(audio_input, str):
+                # Already a file path
+                if os.path.exists(audio_input):
+                    audio_path = audio_input
+                else:
+                    self.logger.error(f"❌ Audio file not found: {audio_input}")
+                    return None
+                    
+            elif isinstance(audio_input, (bytes, bytearray)) or \
+                 (isinstance(audio_input, tuple) and len(audio_input) == 2):
+                # Save bytes to temporary WAV file for audio_processor
+                import soundfile as sf
+                import numpy as np
+                
+                if isinstance(audio_input, tuple):
+                    audio_bytes, audio_sample_rate = audio_input
+                else:
+                    audio_bytes = audio_input
+                    audio_sample_rate = 16000  # Assume 16kHz for raw bytes
+                
+                # Convert bytes to audio array
+                audio_int16 = np.frombuffer(audio_bytes, dtype=np.int16)
+                audio_float = audio_int16.astype(np.float32) / 32768.0
+                
+                # Save to temporary file
+                temp_file = tempfile.NamedTemporaryFile(suffix='.wav', delete=False)
+                sf.write(temp_file.name, audio_float, audio_sample_rate)
+                audio_path = temp_file.name
+                temp_file.close()
+                self.logger.info(f"🎵 Saved audio bytes to temp file: {audio_path}")
+            else:
+                self.logger.error(f"❌ Unsupported audio input type: {type(audio_input)}")
+                return None
+            
+            # Process audio using audio_processor
+            audio, audio_for_llm_lens = self.audio_processor.process(audio_path)
+            audio_length = audio.shape[0]
+            
+            # Prepare audio dict as expected by model
+            audio = torch.unsqueeze(audio, dim=0)
+            audio_length = torch.unsqueeze(torch.tensor(audio_length), dim=0)
+            audio_for_llm_lens = torch.unsqueeze(torch.tensor(audio_for_llm_lens), dim=0)
+            
+            audios = {
+                "audios": audio.half().cuda(),
+                "lengths": audio_length.half().cuda(),
+                "lengths_for_llm": audio_for_llm_lens.cuda()
+            }
+            
+            self.logger.info(f"🎵 Processed audio: shape={audio.shape}, length={audio_length.item()}, llm_lens={audio_for_llm_lens.item()}")
+            
+            # Clean up temp file if created
+            if temp_file is not None:
+                try:
+                    os.unlink(audio_path)
+                except:
+                    pass
+            
+            return audios
+                
+        except Exception as e:
+            self.logger.error(f"❌ Error processing audio: {e}")
+            import traceback
+            self.logger.error(f"❌ Traceback: {traceback.format_exc()}")
+            return None
 
     def _process_requests(self):
         """Main processing loop for handling requests from listener."""
@@ -507,15 +614,18 @@ class VITAModelManager:
                 if request_type == "multimodal":
                     # Extract multimodal input - all can be None
                     text_input = request.get("text")  # Can be None
-                    images = request.get("images")    # Can be None
-                    audio = request.get("audio")      # Can be None
+                    images_input = request.get("images")    # Can be None
+                    audio_bytes = request.get("audio")      # Can be None
+                    audio_sample_rate = request.get("audio_sample_rate", 16000)  # Default to 16kHz
+                    
+                    # Prepare audio input (tuple format: (bytes, audio_sample_rate) if audio exists)
+                    audio_input = (audio_bytes, audio_sample_rate) if audio_bytes is not None else None
                     
                     # Process multimodal input and generate response
                     # Text and audio are now streamed directly by VITATextStreamer
-                    response_text = self.process_multimodal(text_input, images, audio, session_id)
+                    response_text = self.process_multimodal(text_input, images_input, audio_input, session_id)
                     
                     # self.logger.info(f"✅ Multimodal processing complete for session {session_id}")
-                    
                     
                 elif request_type == "reset_state":
                     self.reset_state()

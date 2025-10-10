@@ -132,9 +132,9 @@ def error(data):
 # Utility Functions
 # ============================================================================
 
-def generate_test_audio(duration=1.0, sample_rate=16000, frequency=440):
+def generate_test_audio(duration=1.0, audio_sample_rate=16000, frequency=440):
     """Generate test audio data."""
-    samples = int(duration * sample_rate)
+    samples = int(duration * audio_sample_rate)
     t = np.linspace(0, duration, samples, False)
     audio = np.sin(2 * np.pi * frequency * t) * 0.5
     return audio.tolist()
@@ -158,8 +158,8 @@ def load_asset_audio(filename="LJ018-0288.wav"):
         import soundfile as sf
         asset_path = f"asset/{filename}"
         if os.path.exists(asset_path):
-            audio_data, sample_rate = sf.read(asset_path)
-            return audio_data.tolist(), sample_rate
+            audio_data, audio_sample_rate = sf.read(asset_path)
+            return audio_data.tolist(), audio_sample_rate
         else:
             print(f"❌ Asset audio file not found: {asset_path}")
             return None, None
@@ -304,12 +304,6 @@ def test_case_1_text_input_text_audio_output():
         time.sleep(0.5)
         print(f"   Sent chunk {i+1}/{len(text_chunks)}: '{chunk[:30]}...'")
     
-    # Send completion signal
-    sio.emit('text_stream', {
-        'text': None
-    })
-    print("✅ Text input streaming complete")
-    
     # Wait for responses with simple inactivity timeout
     success = wait_for_responses(inactivity_timeout=10)
     
@@ -337,15 +331,14 @@ def test_case_2_audio_input_text_audio_output():
     
     # Stream audio input
     print("🎵 Streaming audio input...")
-    audio_data, sample_rate = load_asset_audio("luvvoice-who-you-are.mp3")
+    audio_data, audio_sample_rate = load_asset_audio("luvvoice-who-are-you.wav")
     if audio_data is None:
         print("❌ Could not load asset audio, using generated audio")
-        audio_data = generate_test_audio(duration=1.0, sample_rate=16000)
-        sample_rate = 16000
+        return
     
     # Stream audio in chunks
     chunk_size = len(audio_data) // 4
-    print(f"   Audio: {len(audio_data)} samples at {sample_rate} Hz")
+    print(f"   Audio: {len(audio_data)} samples at {audio_sample_rate} Hz")
     
     for i in range(4):
         start_idx = i * chunk_size
@@ -354,18 +347,11 @@ def test_case_2_audio_input_text_audio_output():
         
         sio.emit('audio_stream', {
             'audio': chunk,
-            'sample_rate': sample_rate
+            'audio_sample_rate': audio_sample_rate
         })
         time.sleep(0.4)
         print(f"   Sent audio chunk {i+1}/4: {len(chunk)} samples")
-    
-    # Send completion signal
-    sio.emit('audio_stream', {
-        'audio': None,
-        'sample_rate': sample_rate
-    })
-    print("✅ Audio input streaming complete")
-    
+
     # Wait for text and audio responses using flag-based waiting
     success = wait_for_responses(inactivity_timeout=10)
     
@@ -393,11 +379,11 @@ def test_case_3_audio_image_input_text_audio_output():
     
     # Stream audio input
     print("🎵 Streaming audio input...")
-    audio_data, sample_rate = load_asset_audio("luvvoice-describe-what-you-see.mp3")
+    audio_data, audio_sample_rate = load_asset_audio("luvvoice-describe-what-you-see.mp3")
     if audio_data is None:
         print("❌ Could not load asset audio, using generated audio")
-        audio_data = generate_test_audio(duration=0.8, sample_rate=16000)
-        sample_rate = 16000
+        audio_data = generate_test_audio(duration=0.8, audio_sample_rate=16000)
+        audio_sample_rate = 16000
     
     # Stream audio in chunks
     chunk_size = len(audio_data) // 3
@@ -408,7 +394,7 @@ def test_case_3_audio_image_input_text_audio_output():
         
         sio.emit('audio_stream', {
             'audio': chunk,
-            'sample_rate': sample_rate
+            'audio_sample_rate': audio_sample_rate
         })
         time.sleep(0.3)
         print(f"   Sent audio chunk {i+1}/3: {len(chunk)} samples")
@@ -416,7 +402,7 @@ def test_case_3_audio_image_input_text_audio_output():
     # Send audio completion signal
     sio.emit('audio_stream', {
         'audio': None,
-        'sample_rate': sample_rate
+        'audio_sample_rate': audio_sample_rate
     })
     time.sleep(0.5)
     

@@ -197,7 +197,7 @@ class StreamingTTS:
                 # Send each audio chunk immediately for real-time playback
                 audio_data = {
                     "audio_chunk": audio_chunk,  # Raw audio chunk for immediate playback
-                    "sample_rate": 24000,
+                    "audio_sample_rate": 24000,
                     "timestamp": time.time()
                 }
                 
@@ -210,28 +210,15 @@ class StreamingTTS:
                 audio_output_queue.put(audio_response)
                 chunk_count += 1
             
-            # Send completion signal (None)
-            completion_response = {
-                "type": "audio",
-                "session_id": session_id,
-                "audio_data": None
-            }
-            audio_output_queue.put(completion_response)
-            
-            # Log completion
+            # Audio generation complete - no completion signal sent
+            # Client will detect completion via inactivity timeout
             total_time = time.time() - generation_start
             logger.info(f"✅ Audio generation complete {session_id}: Generated {chunk_count} audio chunks in {total_time:.2f}s ({chunk_count/total_time:.1f} chunks/s)")
             
         except Exception as e:
             logger.error(f"❌ Error generating audio for session {session_id}: {e}", exc_info=True)
-            # Send error completion signal
-            error_response = {
-                "type": "audio",
-                "session_id": session_id,
-                "audio_data": None,
-                "error": str(e)
-            }
-            audio_output_queue.put(error_response)
+            # Error occurred - no completion signal sent
+            # Client will detect completion via timeout or lack of data
     
     def is_model_loaded(self) -> bool:
         """Check if the TTS model is loaded."""

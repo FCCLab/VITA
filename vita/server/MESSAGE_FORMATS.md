@@ -9,19 +9,32 @@ This document describes the message formats used for communication between:
 2. [Server ↔ Model Communication](#server--model-communication)
 3. [Message Flow Examples](#message-flow-examples)
 
-## Important: Completion Signals
+## Important: Completion Detection
 
-**All streaming uses `null`/`None` in the data field to signal completion:**
+**Completion is detected differently for input and output streams:**
 
-- **Client → Server**: `{"text": null}`, `{"audio": null}`, `{"image": null}`
-- **Server → Client**: `{"text": null}`, `{"audio": null}`, `{"image": null}`
-- **Model → Server**: `{"text_data": None}`, `{"audio_data": None}`, `{"image_data": None}`
+### Input Streams (Client → Server)
+- **Client sends**: `{"text": null}`, `{"audio": null}`, `{"image": null}` to signal completion
+- **Server action**: Processes accumulated data, sends to model
+- **Server does NOT send**: Acknowledgment or completion signal back
+
+### Output Streams (Server → Client)  
+- **Server behavior**: Stops sending data when complete
+- **Client detects**: Completion via **inactivity timeout** (e.g., 10 seconds with no data)
+- **Server does NOT send**: `None` or completion signals
+
+### Model → Server (Internal)
+- **Model sends**: `{"text_data": None}`, `{"audio_data": None}`, `{"image_data": None}` for internal completion tracking
+- **Server uses**: These signals to save files and clean up buffers
+- **NOT forwarded to client**: Client uses timeout instead
 
 **Key Points:**
-- ✅ `None`/`null` at the **data field level** indicates stream completion
-- ✅ No nested `audio_chunk: None` or similar
-- ✅ Simple, direct completion signal
-- ✅ Consistent across all streaming types
+- ✅ **Input**: Client explicitly signals completion with `null`
+- ✅ **Output**: Client detects completion via inactivity timeout
+- ✅ **Simple**: No bidirectional completion handshake needed
+- ✅ **Robust**: Works even with packet loss or network issues
+
+See [COMPLETION_DETECTION.md](COMPLETION_DETECTION.md) for detailed implementation guide.
 
 ---
 

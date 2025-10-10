@@ -18,6 +18,94 @@ from flask_socketio import SocketIO, emit, disconnect
 from logger import get_logger
 
 
+class VADProcessor:
+    """Voice Activity Detection processor using Silero VAD."""
+    
+    def __init__(self):
+        self.logger = get_logger('vad')
+        self.model = None
+        self.utils = None
+        self._load_vad()
+        
+    def _load_vad(self):
+        """Load Silero VAD model."""
+        try:
+            import torch
+            torch.set_num_threads(1)
+            
+            # Load Silero VAD model
+            self.model, self.utils = torch.hub.load(
+                repo_or_dir='snakers4/silero-vad',
+                model='silero_vad',
+                force_reload=False,
+                trust_repo=True
+            )
+            
+            self.logger.info("✅ Silero VAD model loaded successfully")
+        except Exception as e:
+            self.logger.error(f"❌ Failed to load Silero VAD: {e}")
+            self.model = None
+    
+    def detect_speech(self, audio_bytes, audio_audio_sample_rate=16000):
+        """
+        Detect speech in audio bytes.
+        
+        Args:
+            audio_bytes: Audio data as bytes (int16 PCM)
+            audio_audio_sample_rate: Sample rate of the audio
+            
+        Returns:
+            dict with 'has_speech' (bool) and 'speech_timestamps' (list)
+        """
+        if self.model is None:
+            return {'has_speech': True, 'speech_timestamps': []}
+        
+        try:
+            import torch
+            import numpy as np
+            import torchaudio
+            
+            # Convert bytes to numpy array
+            audio_int16 = np.frombuffer(audio_bytes, dtype=np.int16)
+            
+            # Convert int16 to float32 (-1.0 to 1.0)
+            audio_float = audio_int16.astype(np.float32) / 32768.0
+            
+            # Convert to torch tensor
+            audio_tensor = torch.from_numpy(audio_float).unsqueeze(0)  # Add channel dimension
+            
+            # Silero VAD only supports 8kHz and 16kHz (or multiples of 16kHz)
+            # Resample if needed
+            target_audio_sample_rate = 16000
+            if audio_audio_sample_rate != target_audio_sample_rate:
+                resampler = torchaudio.transforms.Resample(audio_audio_sample_rate, target_audio_sample_rate)
+                audio_tensor = resampler(audio_tensor)
+                self.logger.info(f"🔄 Resampled audio from {audio_audio_sample_rate}Hz to {target_audio_sample_rate}Hz for VAD")
+            
+            # Remove channel dimension for VAD
+            audio_tensor = audio_tensor.squeeze(0)
+            
+            # Get speech timestamps
+            get_speech_timestamps = self.utils[0]
+            speech_timestamps = get_speech_timestamps(
+                audio_tensor,
+                self.model,
+                sampling_rate=target_audio_sample_rate,
+                return_seconds=True
+            )
+            
+            has_speech = len(speech_timestamps) > 0
+            
+            return {
+                'has_speech': has_speech,
+                'speech_timestamps': speech_timestamps
+            }
+            
+        except Exception as e:
+            self.logger.error(f"❌ VAD detection error: {e}")
+            return {'has_speech': True, 'speech_timestamps': []}
+
+
 class VITAServer:
     """Main server class that runs as a separate process."""
 
@@ -45,6 +133,12 @@ class VITAServer:
         self.response_text_streams = {}  # session_id -> accumulated response text
         self.response_audio_streams = {}  # session_id -> list of response audio chunks
         self.response_image_streams = {}  # session_id -> list of response images
+        
+        # VAD processor
+        self.vad = VADProcessor()
+        
+        # VAD audio buffers for speech detection
+        self.vad_buffers = {}  # session_id -> {'chunks': [], 'total_duration': 0}
         
         self.logger.info("-" * 20)
         self.logger.info("🚀 VITAServer process starting...")
@@ -75,15 +169,15 @@ class VITAServer:
         self._register_socket_handlers()
         self.logger.info("✅ Flask app and SocketIO setup complete")
 
-    def _process_audio_input(self, audio_bytes: bytes, sample_rate: int, session_id: str) -> dict:
+    def _process_audio_input(self, audio_bytes: bytes, audio_sample_rate: int, session_id: str) -> dict:
         """Process audio input from Flask and prepare for model queue."""
-            # self.logger.info(f"🎵 Processing audio input: {len(audio_bytes)} bytes at {sample_rate}Hz for session {session_id}")
+            # self.logger.info(f"🎵 Processing audio input: {len(audio_bytes)} bytes at {audio_sample_rate}Hz for session {session_id}")
         processed_audio = audio_bytes  # Placeholder for actual processing
         return {
             "type": "audio",
             "session_id": session_id,
             "audio_data": processed_audio,
-            "sample_rate": sample_rate,
+            "audio_sample_rate": audio_sample_rate,
             "timestamp": time.time(),
         }
 
@@ -94,6 +188,10 @@ class VITAServer:
 
     def _process_text_responses(self):
         """Process text responses from model manager in a separate thread."""
+        # Track last activity time for each session
+        text_last_activity = {}  # session_id -> timestamp
+        inactivity_timeout = 10.0  # 10 seconds
+        
         while not self.stop_event.is_set():
             try:
                 text_response = self.model_text_output_queue.get(timeout=0.1)
@@ -103,6 +201,10 @@ class VITAServer:
                     
                     if response_type == "text" and session_id:
                         text_data = text_response.get("text_data")
+                        
+                        # Update last activity time for this session
+                        text_last_activity[session_id] = time.time()
+                        
                         if text_data is not None:
                             # Handle streaming text response
                             self._handle_streaming_text_response(session_id, text_data, False)
@@ -137,12 +239,35 @@ class VITAServer:
                         self._handle_streaming_image_response(session_id, image_data, False)
                         
             except Empty:
-                pass
+                # Check for inactive sessions and save their text
+                current_time = time.time()
+                sessions_to_cleanup = []
+                
+                for session_id, last_time in list(text_last_activity.items()):
+                    if current_time - last_time > inactivity_timeout:
+                        # Session has been inactive for 10+ seconds
+                        if session_id in self.response_text_streams:
+                            complete_text = self.response_text_streams[session_id]
+                            if complete_text:
+                                self.logger.info(f"⏱️ Text inactivity timeout for {session_id} ({len(complete_text)} chars)")
+                                self._save_text_to_file(session_id, complete_text)
+                                del self.response_text_streams[session_id]
+                        
+                        sessions_to_cleanup.append(session_id)
+                
+                # Clean up tracked sessions
+                for session_id in sessions_to_cleanup:
+                    del text_last_activity[session_id]
+                    
             except Exception as e:
                 self.logger.error(f"❌ Error processing text response: {e}")
     
     def _process_audio_responses(self):
         """Process audio responses from model manager in a separate thread."""
+        # Track last activity time for each session
+        audio_last_activity = {}  # session_id -> timestamp
+        inactivity_timeout = 10.0  # 10 seconds
+        
         while not self.stop_event.is_set():
             try:
                 audio_response = self.model_audio_output_queue.get(timeout=0.1)
@@ -152,11 +277,34 @@ class VITAServer:
                     
                     if response_type == "audio" and session_id:
                         audio_data = audio_response.get("audio_data")
+                        
+                        # Update last activity time for this session
+                        audio_last_activity[session_id] = time.time()
+                        
                         # Handle streaming audio response (including None for completion)
                         self._handle_streaming_audio_response(session_id, audio_data, False)
                         
             except Empty:
-                pass
+                # Check for inactive sessions and save their audio
+                current_time = time.time()
+                sessions_to_cleanup = []
+                
+                for session_id, last_time in list(audio_last_activity.items()):
+                    if current_time - last_time > inactivity_timeout:
+                        # Session has been inactive for 10+ seconds
+                        if session_id in self.response_audio_streams:
+                            audio_chunks = self.response_audio_streams[session_id]
+                            if audio_chunks:
+                                self.logger.info(f"⏱️ Audio inactivity timeout for {session_id} ({len(audio_chunks)} chunks)")
+                                self._save_audio_to_file(session_id, audio_chunks)
+                                del self.response_audio_streams[session_id]
+                        
+                        sessions_to_cleanup.append(session_id)
+                
+                # Clean up tracked sessions
+                for session_id in sessions_to_cleanup:
+                    del audio_last_activity[session_id]
+                    
             except Exception as e:
                 self.logger.error(f"❌ Error processing audio response: {e}")
 
@@ -176,6 +324,41 @@ class VITAServer:
         self.logger.info("🔄 Audio response processing thread started")
         
         self.socketio.run(self.app, host=host, port=port, debug=debug, allow_unsafe_werkzeug=True)
+    
+    def _save_vad_speech_to_file(self, session_id: str, audio_bytes: bytes, audio_sample_rate: int):
+        """Save detected speech to a file in logs/server directory."""
+        try:
+            import numpy as np
+            import soundfile as sf
+            from datetime import datetime
+            
+            # Convert bytes to numpy array
+            audio_int16 = np.frombuffer(audio_bytes, dtype=np.int16)
+            audio_float = audio_int16.astype(np.float32) / 32768.0
+            
+            # Create server directory
+            server_dir = "logs/server"
+            try:
+                os.makedirs(server_dir, exist_ok=True)
+            except PermissionError:
+                server_dir = "server"
+                os.makedirs(server_dir, exist_ok=True)
+                self.logger.warning(f"⚠️ Could not create logs/server, using {server_dir} instead")
+            
+            # Generate filename: timestamp_speech_sessionid.wav
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            filename = f"{timestamp}_speech_{session_id}.wav"
+            filepath = os.path.join(server_dir, filename)
+            
+            # Save audio file
+            sf.write(filepath, audio_float, audio_sample_rate, format="WAV", subtype="FLOAT")
+            self.logger.info(f"💾 Speech saved to {filepath} ({len(audio_float)} samples)")
+            
+            return filename
+            
+        except Exception as e:
+            self.logger.error(f"❌ Error saving speech for session {session_id}: {e}")
+            return None
     
     def _save_audio_to_file(self, session_id: str, audio_chunks: list):
         """Save collected audio chunks to a file in logs/server directory."""
@@ -306,7 +489,7 @@ class VITAServer:
         except Exception as e:
             self.logger.error(f"❌ Error saving images for session {session_id}: {e}")
 
-    def _collect_multimodal_data(self, session_id: str, text: str = None, audio: bytes = None, sample_rate: int = None):
+    def _collect_multimodal_data(self, session_id: str, text: str = None, audio: bytes = None, audio_sample_rate: int = None):
         """Collect all available multimodal data for a session and create a multimodal request."""
         try:
             # Get any existing text from text streams
@@ -318,7 +501,7 @@ class VITAServer:
                 audio_chunks = self.audio_streams[session_id]
                 if audio_chunks:
                     audio = b''.join([chunk["audio"] for chunk in audio_chunks])
-                    sample_rate = audio_chunks[0]["sample_rate"]
+                    audio_sample_rate = audio_chunks[0]["audio_sample_rate"]
             
             # Get any existing images from image streams
             images = None
@@ -334,7 +517,7 @@ class VITAServer:
                 "text": text,
                 "images": images,
                 "audio": audio,
-                "sample_rate": sample_rate,
+                "audio_sample_rate": audio_sample_rate,
                 "timestamp": time.time(),
             }
             
@@ -353,7 +536,7 @@ class VITAServer:
                 "text": text,
                 "images": None,
                 "audio": audio,
-                "sample_rate": sample_rate,
+                "audio_sample_rate": audio_sample_rate,
                 "timestamp": time.time(),
             }
 
@@ -410,74 +593,38 @@ class VITAServer:
             # Initialize response text stream buffer if needed
             if session_id not in self.response_text_streams:
                 self.response_text_streams[session_id] = ""
+
+            # Accumulate text
+            self.response_text_streams[session_id] += text_chunk
             
-            if text_chunk is None:
-                # Completion signal - send None and cleanup
-                complete_text = self.response_text_streams[session_id]
-                self.logger.info(f"📝 Text response stream complete for {session_id}: '{complete_text[:100]}...'")
-                
-                # Save complete text to file
-                self._save_text_to_file(session_id, complete_text)
-                
-                self.socketio.emit("text_response_stream", {
-                    "text": None,
-                    "session_id": session_id
-                }, to=session_id)
-                
-                # Clear buffer
-                del self.response_text_streams[session_id]
-            else:
-                # Accumulate text
-                self.response_text_streams[session_id] += text_chunk
-                
-                # Send streaming chunk
-                self.socketio.emit("text_response_stream", {
-                    "text": text_chunk,
-                    "session_id": session_id
-                }, to=session_id)
-                
+            # Send streaming chunk
+            self.socketio.emit("text_response_stream", {
+                "text": text_chunk,
+                "session_id": session_id
+            }, to=session_id)
+            
         except Exception as e:
             self.logger.error(f"❌ Error handling streaming text response: {e}")
 
     def _handle_streaming_audio_response(self, session_id: str, audio_data: dict, is_complete: bool):
         """Handle streaming audio response from model."""
         try:
-            # Check for completion signal (audio_data is None)
-            if audio_data is None:
-                # Completion signal - send None and cleanup
-                audio_chunks = self.response_audio_streams.get(session_id, [])
-                self.logger.info(f"🎵 Audio response stream complete for {session_id}: {len(audio_chunks)} chunks")
-                
-                # Save complete audio to file
-                if audio_chunks:
-                    self._save_audio_to_file(session_id, audio_chunks)
-                
-                self.socketio.emit("audio_response_stream", {
-                    "audio": None,
-                    "session_id": session_id,
-                    "sample_rate": 24000
-                }, to=session_id)
-                
-                # Clear buffer
-                if session_id in self.response_audio_streams:
-                    del self.response_audio_streams[session_id]
-            else:
-                # Initialize response audio stream buffer if needed
-                if session_id not in self.response_audio_streams:
-                    self.response_audio_streams[session_id] = []
-                
-                # Add audio chunk to buffer
-                audio_chunk = audio_data.get("audio_chunk")
-                self.response_audio_streams[session_id].append(audio_chunk)
-                
-                # Send streaming chunk
-                audio_chunk_serializable = audio_chunk.tolist() if hasattr(audio_chunk, 'tolist') else audio_chunk
-                
-                self.socketio.emit("audio_response_stream", {
-                    "audio": audio_chunk_serializable,
-                    "session_id": session_id,
-                    "sample_rate": audio_data.get("sample_rate", 24000)
-                }, to=session_id)
+            # Initialize response audio stream buffer if needed
+            if session_id not in self.response_audio_streams:
+                self.response_audio_streams[session_id] = []
+            
+            # Add audio chunk to buffer
+            audio_chunk = audio_data.get("audio_chunk")
+            self.response_audio_streams[session_id].append(audio_chunk)
+            
+            # Send streaming chunk
+            audio_chunk_serializable = audio_chunk.tolist() if hasattr(audio_chunk, 'tolist') else audio_chunk
+            
+            self.socketio.emit("audio_response_stream", {
+                "audio": audio_chunk_serializable,
+                "session_id": session_id,
+                "audio_sample_rate": audio_data.get("audio_sample_rate", 24000)
+            }, to=session_id)
                 
         except Exception as e:
             self.logger.error(f"❌ Error handling streaming audio response: {e}")
@@ -485,37 +632,18 @@ class VITAServer:
     def _handle_streaming_image_response(self, session_id: str, image_data: str, is_complete: bool):
         """Handle streaming image response from model."""
         try:
-            # Check for completion signal (image_data is None)
-            if image_data is None:
-                # Completion signal - send None and cleanup
-                images = self.response_image_streams.get(session_id, [])
-                self.logger.info(f"🖼️ Image response stream complete for {session_id}: {len(images)} images")
-                
-                # Save complete images to file
-                if images:
-                    self._save_images_to_file(session_id, images)
-                
-                self.socketio.emit("image_response_stream", {
-                    "image": None,
-                    "session_id": session_id
-                }, to=session_id)
-                
-                # Clear buffer
-                if session_id in self.response_image_streams:
-                    del self.response_image_streams[session_id]
-            else:
-                # Initialize response image stream buffer if needed
-                if session_id not in self.response_image_streams:
-                    self.response_image_streams[session_id] = []
-                
-                # Add image to buffer
-                self.response_image_streams[session_id].append(image_data)
-                
-                # Send streaming chunk
-                self.socketio.emit("image_response_stream", {
-                    "image": image_data,
-                    "session_id": session_id
-                }, to=session_id)
+            # Initialize response image stream buffer if needed
+            if session_id not in self.response_image_streams:
+                self.response_image_streams[session_id] = []
+            
+            # Add image to buffer
+            self.response_image_streams[session_id].append(image_data)
+            
+            # Send streaming chunk
+            self.socketio.emit("image_response_stream", {
+                "image": image_data,
+                "session_id": session_id
+            }, to=session_id)
                 
         except Exception as e:
             self.logger.error(f"❌ Error handling streaming image response: {e}")
@@ -589,8 +717,8 @@ class VITAServer:
             try:
                 payload = data if isinstance(data, dict) else json.loads(data)
                 audio_bytes = bytes(payload["audio"]) if not isinstance(payload["audio"], (bytes, bytearray)) else payload["audio"]
-                sample_rate = int(payload.get("sample_rate", 16000))
-                processed_data = self._process_audio_input(audio_bytes, sample_rate, request.sid)
+                audio_sample_rate = int(payload.get("audio_sample_rate", 16000))
+                processed_data = self._process_audio_input(audio_bytes, audio_sample_rate, request.sid)
                 self.model_input_queue.put(processed_data)
                 emit("audio_received", {"status": "processing", "session_id": request.sid})
             except Exception as e:
@@ -621,84 +749,100 @@ class VITAServer:
                 # Initialize text stream buffer if needed
                 if session_id not in self.text_streams:
                     self.text_streams[session_id] = ""
+                                
+                # Accumulate text
+                self.text_streams[session_id] += text_chunk
+                emit("text_stream_received", {"status": "buffered", "session_id": session_id})
+
+                self.logger.info(f"📝 Text stream complete for {session_id}: '{self.text_streams[session_id]}...'")
+
+                # Collect all available multimodal data for this session
+                multimodal_data = self._collect_multimodal_data(session_id, self.text_streams[session_id])
+                # Send multimodal request to model
+                self.model_input_queue.put(multimodal_data)
+
+                del self.text_streams[session_id]
                 
-                # Check if this is a completion signal (text is None)
-                if text_chunk is None:
-                    # Process complete text stream
-                    complete_text = self.text_streams[session_id]
-                    self.logger.info(f"📝 Text stream complete for {session_id}: '{complete_text[:100]}...'")
-                    
-                    # Collect all available multimodal data for this session
-                    multimodal_data = self._collect_multimodal_data(session_id, complete_text)
-                    
-                    # Send multimodal request to model
-                    self.model_input_queue.put(multimodal_data)
-                    
-                    # Clear text buffer
-                    del self.text_streams[session_id]
-                    
-                    # Send completion signal back to client
-                    emit("text_stream", {"text": None, "session_id": session_id})
-                else:
-                    # Accumulate text
-                    self.text_streams[session_id] += text_chunk
-                    emit("text_stream_received", {"status": "buffered", "session_id": session_id})
-                    
             except Exception as e:
                 self.logger.error(f"❌ Text stream error: {e}")
                 emit("error", {"message": f"text stream error: {e}"})
 
         @self.socketio.on("audio_stream")
         def handle_audio_stream(data: Any):
-            """Handle streaming audio input from client."""
+            """Handle streaming audio input from client with VAD."""
             try:
                 session_id = request.sid
                 payload = data if isinstance(data, dict) else json.loads(data)
                 
                 audio_data = payload.get("audio")
-                sample_rate = int(payload.get("sample_rate", 16000))
-                
-                # Check if this is a completion signal (audio is None)
-                if audio_data is None:
-                    # Process complete audio stream
-                    audio_chunks = self.audio_streams.get(session_id, [])
-                    self.logger.info(f"🎵 Audio stream complete for {session_id}: {len(audio_chunks)} chunks")
-                    
-                    if audio_chunks:
-                        # Combine all audio chunks
-                        combined_audio = b''.join([chunk["audio"] for chunk in audio_chunks])
-                        
-                        # Collect all available multimodal data for this session (including audio)
-                        multimodal_data = self._collect_multimodal_data(session_id, None, combined_audio, sample_rate)
-                        
-                        # Send multimodal request to model
-                        self.model_input_queue.put(multimodal_data)
-                        
-                        # Clear buffer
-                        del self.audio_streams[session_id]
-                        
-                        # Send None message to signal completion
-                        emit("audio_stream", {"audio": None, "session_id": session_id, "sample_rate": sample_rate})
-                    else:
-                        emit("audio_stream_received", {"status": "buffered", "session_id": session_id})
+                audio_sample_rate = int(payload.get("audio_sample_rate", 16000))
+
+                # Convert audio data to bytes
+                if isinstance(audio_data, (bytes, bytearray)):
+                    audio_bytes = audio_data
+                elif isinstance(audio_data, list):
+                    # Convert list of floats to int16 PCM bytes
+                    import numpy as np
+                    audio_array = np.array(audio_data, dtype=np.float32)
+                    # Scale float (-1.0 to 1.0) to int16 (-32768 to 32767)
+                    audio_int16 = (audio_array * 32767).astype(np.int16)
+                    audio_bytes = audio_int16.tobytes()
                 else:
-                    # Convert audio data to bytes
-                    audio_bytes = bytes(audio_data) if not isinstance(audio_data, (bytes, bytearray)) else audio_data
+                    audio_bytes = bytes(audio_data)
+                
+                self.logger.info(f"🎵 Audio chunk for {session_id}: {len(audio_bytes)} bytes")
+                
+                # Initialize VAD buffer if needed
+                if session_id not in self.vad_buffers:
+                    self.vad_buffers[session_id] = {'chunks': [], 'total_duration': 0}
+                
+                # Add to VAD buffer
+                self.vad_buffers[session_id]['chunks'].append(audio_bytes)
+                
+                # Calculate duration (assuming int16 samples)
+                num_samples = len(audio_bytes) // 2  # 2 bytes per int16 sample
+                duration_sec = num_samples / audio_sample_rate
+                self.vad_buffers[session_id]['total_duration'] += duration_sec
+                
+                # Run VAD on accumulated buffer
+                combined_audio = b''.join(self.vad_buffers[session_id]['chunks'])
+                vad_result = self.vad.detect_speech(combined_audio, audio_sample_rate)
+                
+                if vad_result['has_speech']:
+                    # self.logger.info(f"🎤 Speech detected in {session_id}: {vad_result['speech_timestamps']}")
                     
-                    self.logger.info(f"🎵 Audio stream chunk for {session_id}: {len(audio_bytes)} bytes")
+                    # Process each speech segment
+                    for speech_timestamp in vad_result['speech_timestamps']:
+                        # Convert time (seconds) to byte indices
+                        # Each sample is 2 bytes (int16), so: bytes = samples * 2 = (time * sample_rate) * 2
+                        start_sample = int(speech_timestamp['start'] * audio_sample_rate)
+                        end_sample = int(speech_timestamp['end'] * audio_sample_rate)
+                        start_byte = start_sample * 2  # 2 bytes per int16 sample
+                        end_byte = end_sample * 2
+                        
+                        self.logger.info(f"🎤 Speech segment in {session_id}: {speech_timestamp['start']:.2f}s-{speech_timestamp['end']:.2f}s (bytes {start_byte}-{end_byte})")
+                        
+                        # Extract speech segment from audio bytes
+                        audio = combined_audio[start_byte:end_byte]
                     
-                    # Initialize audio stream buffer if needed
-                    if session_id not in self.audio_streams:
-                        self.audio_streams[session_id] = []
+                        # Save speech to file
+                        self._save_vad_speech_to_file(session_id, audio, audio_sample_rate)
                     
-                    # Add audio chunk to buffer
-                    self.audio_streams[session_id].append({
-                        "audio": audio_bytes,
-                        "sample_rate": sample_rate,
-                        "timestamp": time.time()
+                        # Send to model for processing
+                        multimodal_data = self._collect_multimodal_data(session_id, None, audio, audio_sample_rate)
+                        self.model_input_queue.put(multimodal_data)
+                    
+                    # Clear VAD buffer after processing all segments
+                    self.vad_buffers[session_id] = {'chunks': [], 'total_duration': 0}
+                    
+                    emit("audio_stream_received", {
+                        "status": "speech_detected",
+                        "session_id": session_id,
+                        "segments": len(vad_result['speech_timestamps'])
                     })
-                    
-                    emit("audio_stream_received", {"status": "buffered", "session_id": session_id})
+                    self.logger.info(f"✅ Processed {len(vad_result['speech_timestamps'])} speech segment(s) for {session_id}")
+                else:
+                    emit("audio_stream_received", {"status": "buffering", "session_id": session_id})
                     
             except Exception as e:
                 self.logger.error(f"❌ Audio stream error: {e}")
@@ -734,8 +878,7 @@ class VITAServer:
                         # Clear buffer
                         del self.image_streams[session_id]
                         
-                        # Send None message to signal completion
-                        emit("image_stream", {"image": None, "session_id": session_id})
+                        # No completion signal sent - client uses timeout to detect completion
                     else:
                         emit("image_stream_received", {"status": "buffered", "session_id": session_id})
                 else:
