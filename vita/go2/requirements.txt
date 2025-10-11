@@ -4,15 +4,21 @@
 python-socketio>=5.14.1
 websocket-client>=1.9.0
 
-# For audio playback (example_audioplayer.py)
+# For audio playback and recording
 simpleaudio>=1.0.4
 pydub>=0.25.0
+pyaudio>=0.2.11
 
 # For data processing
 numpy>=1.24.0
 Pillow>=9.0.0
 
-# Note: For MP3 audio playback, you also need ffmpeg installed as a system package:
+# Note: System dependencies required:
+# 
+# 1. For MP3 audio playback (ffmpeg):
 #   Ubuntu/Debian: sudo apt-get install ffmpeg
 #   macOS: brew install ffmpeg
-
+#
+# 2. For PyAudio (PortAudio):
+#   Ubuntu/Debian: sudo apt-get install portaudio19-dev
+#   macOS: brew install portaudio
