@@ -27,7 +27,7 @@ def get_args():
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(description='VITA Server - Multimodal AI Assistant')
     parser.add_argument('--model_path', help='Path to VITA model', default='/workspace/vita/outputs/vita1.5')
-    parser.add_argument('--host', help='Server host', default='127.0.0.1')
+    parser.add_argument('--host', help='Server host', default='0.0.0.0')
     parser.add_argument('--port', type=int, help='Server port', default=8081)
     parser.add_argument('--max_users', type=int, help='Maximum concurrent users', default=1)
     parser.add_argument('--timeout', type=int, help='User session timeout (seconds)', default=600)
