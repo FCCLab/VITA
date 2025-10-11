@@ -1,0 +1,18 @@
+# Requirements for VITA Go2 client
+
+# For Socket.IO client (main.py)
+python-socketio>=5.14.1
+websocket-client>=1.9.0
+
+# For audio playback (example_audioplayer.py)
+simpleaudio>=1.0.4
+pydub>=0.25.0
+
+# For data processing
+numpy>=1.24.0
+Pillow>=9.0.0
+
+# Note: For MP3 audio playback, you also need ffmpeg installed as a system package:
+#   Ubuntu/Debian: sudo apt-get install ffmpeg
+#   macOS: brew install ffmpeg
+

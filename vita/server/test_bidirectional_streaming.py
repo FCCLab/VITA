@@ -11,11 +11,15 @@ TEST CASES:
 All test cases use a simple 10-second inactivity timeout to detect completion.
 
 Usage:
-  python3 test_bidirectional_streaming.py           # Run all test cases
-  python3 test_bidirectional_streaming.py --case 1  # Run Test Case 1 only
-  python3 test_bidirectional_streaming.py -c 2      # Run Test Case 2 only (short form)
-  python3 test_bidirectional_streaming.py --case 3  # Run Test Case 3 only
-  python3 test_bidirectional_streaming.py -c 4      # Run Test Case 4 only
+  python3 test_bidirectional_streaming.py                        # Run all test cases (default: localhost:8081)
+  python3 test_bidirectional_streaming.py --case 1               # Run Test Case 1 only
+  python3 test_bidirectional_streaming.py -c 2                   # Run Test Case 2 only (short form)
+  python3 test_bidirectional_streaming.py --case 3               # Run Test Case 3 only
+  python3 test_bidirectional_streaming.py -c 4                   # Run Test Case 4 only
+  python3 test_bidirectional_streaming.py --server 192.168.1.10  # Connect to remote server
+  python3 test_bidirectional_streaming.py -s 192.168.1.10        # Connect to remote server (short form)
+  python3 test_bidirectional_streaming.py --port 8080            # Use custom port
+  python3 test_bidirectional_streaming.py -s 10.0.0.5 -p 9000 --case 1  # Custom server, port, and test case
 """
 
 import socketio
@@ -502,16 +506,19 @@ def test_case_4_audio_input_robot_control_output_text_audio_tools():
 # Main Functions
 # ============================================================================
 
-def main(test_case=None):
+def main(test_case=None, server='127.0.0.1', port=8081):
     """Run focused test cases.
     
     Args:
         test_case (int, optional): Specific test case to run (1, 2, 3, or 4).
                                   If None, runs all test cases.
+        server (str, optional): Server hostname or IP address. Defaults to '127.0.0.1'.
+        port (int, optional): Server port number. Defaults to 8081.
     """
     try:
-        print("🔌 Connecting to VITA server...")
-        sio.connect('http://127.0.0.1:8081')
+        server_url = f'http://{server}:{port}'
+        print(f"🔌 Connecting to VITA server at {server_url}...")
+        sio.connect(server_url)
         
         if test_case is None:
             # Run all test cases
@@ -631,6 +638,8 @@ Examples:
   python3 test_bidirectional_streaming.py -c 2      # Run Test Case 2 only (short form)
   python3 test_bidirectional_streaming.py --case 3  # Run Test Case 3 only
   python3 test_bidirectional_streaming.py -c 4      # Run Test Case 4 only (short form)
+  python3 test_bidirectional_streaming.py --server 192.168.1.100 --port 8080  # Connect to remote server
+  python3 test_bidirectional_streaming.py -s 192.168.1.100 -p 8080           # Connect to remote server (short form)
         """
     )
     
@@ -641,11 +650,25 @@ Examples:
         help='Run specific test case (1, 2, 3, or 4). If not specified, runs all test cases.'
     )
     
+    parser.add_argument(
+        '--server', '-s',
+        type=str,
+        default='127.0.0.1',
+        help='Server hostname or IP address (default: 127.0.0.1)'
+    )
+    
+    parser.add_argument(
+        '--port', '-p',
+        type=int,
+        default=8081,
+        help='Server port number (default: 8081)'
+    )
+    
     args = parser.parse_args()
     
     if args.case:
         print(f"Running Test Case {args.case}...")
-        main(test_case=args.case)
+        main(test_case=args.case, server=args.server, port=args.port)
     else:
         print("Running all focused test cases...")
-        main()
+        main(server=args.server, port=args.port)
