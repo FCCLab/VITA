@@ -207,8 +207,13 @@ class StreamingTTS:
                     "session_id": session_id,
                     "audio_data": audio_data
                 }
-                audio_output_queue.put(audio_response)
-                chunk_count += 1
+                try:
+                    audio_output_queue.put(audio_response)
+                    chunk_count += 1
+                except (EOFError, BrokenPipeError, ConnectionResetError) as e:
+                    logger.warning(f"⚠️ Queue connection broken for session {session_id}: {e}")
+                    logger.info(f"🛑 Stopping audio generation for session {session_id} due to broken connection")
+                    break
             
             # Audio generation complete - no completion signal sent
             # Client will detect completion via inactivity timeout

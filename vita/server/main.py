@@ -33,6 +33,7 @@ def get_args():
     parser.add_argument('--timeout', type=int, help='User session timeout (seconds)', default=600)
     parser.add_argument('--debug', action='store_true', help='Enable debug mode')
     parser.add_argument('--log_dir', help='Directory for log files', default='./logs')
+    parser.add_argument('--no_restart', action='store_true', help='Disable auto-restart functionality')
     return parser.parse_args()
 
 
@@ -65,6 +66,139 @@ def setup_logging(log_dir: str, debug: bool = False) -> logging.Logger:
     logger.addHandler(console_handler)
     
     return logger
+
+
+class ProcessMonitor:
+    """Monitors and manages process lifecycle with auto-restart capability."""
+    
+    def __init__(self, logger):
+        self.logger = logger
+        self.processes = {}
+        self.stop_events = {}
+        self.restart_counts = {}
+        self.max_restarts = -1  # -1 means unlimited restarts
+        self.restart_delay = 0  # No delay between restart attempts
+        self.should_restart = True
+        
+    def add_process(self, name, process, stop_event, restartable=True):
+        """Add a process to monitor."""
+        self.processes[name] = {
+            'process': process,
+            'stop_event': stop_event,
+            'restartable': restartable,
+            'original_args': None  # Will be set by the caller
+        }
+        self.stop_events[name] = stop_event
+        self.restart_counts[name] = 0
+        self.logger.info(f"📋 Added process '{name}' to monitor (PID: {process.pid})")
+        
+    def set_process_args(self, name, args):
+        """Set the arguments needed to restart a process."""
+        if name in self.processes:
+            self.processes[name]['original_args'] = args
+            
+    def check_processes(self):
+        """Check if any processes have died and restart them if needed."""
+        dead_processes = []
+        
+        for name, proc_info in self.processes.items():
+            process = proc_info['process']
+            if not process.is_alive():
+                dead_processes.append(name)
+                
+        for name in dead_processes:
+            self._handle_dead_process(name)
+            
+        return len(dead_processes) == 0  # Return True if all processes are alive
+        
+    def _handle_dead_process(self, name):
+        """Handle a dead process - restart if possible."""
+        proc_info = self.processes[name]
+        process = proc_info['process']
+        restartable = proc_info['restartable']
+        original_args = proc_info['original_args']
+        
+        self.logger.error(f"❌ Process '{name}' died unexpectedly (PID: {process.pid})")
+        
+        if not restartable:
+            self.logger.error(f"❌ Process '{name}' is not restartable - shutting down all processes")
+            self.should_restart = False
+            return
+            
+        if original_args is None:
+            self.logger.error(f"❌ No restart arguments available for '{name}' - shutting down all processes")
+            self.should_restart = False
+            return
+            
+        restart_count = self.restart_counts[name]
+        if self.max_restarts > 0 and restart_count >= self.max_restarts:
+            self.logger.error(f"❌ Process '{name}' exceeded maximum restart attempts ({self.max_restarts}) - shutting down all processes")
+            self.should_restart = False
+            return
+            
+        # Increment restart count
+        self.restart_counts[name] += 1
+        restart_count = self.restart_counts[name]
+        
+        if self.max_restarts > 0:
+            self.logger.warning(f"🔄 Restarting process '{name}' (attempt {restart_count}/{self.max_restarts})")
+        else:
+            self.logger.warning(f"🔄 Restarting process '{name}' (attempt {restart_count}/unlimited)")
+        
+        # No delay - restart immediately
+        
+        # Create new process with original arguments
+        new_process = multiprocessing.Process(
+            target=original_args['target'],
+            args=original_args['args'],
+            name=original_args.get('name', name)
+        )
+        
+        # Start the new process
+        new_process.start()
+        
+        # Update the process info
+        self.processes[name]['process'] = new_process
+        
+        self.logger.info(f"✅ Process '{name}' restarted successfully (new PID: {new_process.pid})")
+        
+    def stop_all_processes(self):
+        """Stop all monitored processes."""
+        self.should_restart = False
+        self.logger.info("🧹 Stopping all monitored processes...")
+        
+        # Signal all processes to stop
+        for stop_event in self.stop_events.values():
+            stop_event.set()
+        
+        # Wait for processes to finish gracefully
+        for name, proc_info in self.processes.items():
+            process = proc_info['process']
+            if process.is_alive():
+                self.logger.info(f"⏳ Waiting for process '{name}' to stop...")
+                process.join(timeout=5)
+                if process.is_alive():
+                    self.logger.warning(f"⚠️ Force terminating process '{name}' (PID: {process.pid})")
+                    process.terminate()
+                    process.join(timeout=2)
+                    if process.is_alive():
+                        process.kill()
+                        self.logger.warning(f"🔪 Force killed process '{name}' (PID: {process.pid})")
+        
+        self.logger.info("✅ All processes stopped")
+        
+    def get_status(self):
+        """Get status of all monitored processes."""
+        status = {}
+        for name, proc_info in self.processes.items():
+            process = proc_info['process']
+            status[name] = {
+                'pid': process.pid,
+                'alive': process.is_alive(),
+                'restart_count': self.restart_counts[name],
+                'restartable': proc_info['restartable']
+            }
+        return status
 
 
 def cleanup_processes(processes, stop_events, logger):
@@ -127,6 +261,7 @@ def main():
     logger.info(f"   Timeout: {args.timeout}s")
     logger.info(f"   Debug: {args.debug}")
     logger.info(f"   Log Dir: {args.log_dir}")
+    logger.info(f"   Auto-restart: {'Disabled' if args.no_restart else 'Unlimited (no delay)'}")
     
     # Validate model path
     if not os.path.exists(args.model_path):
@@ -153,8 +288,12 @@ def main():
     listener_stop_event = manager.Event()
     model_stop_event = manager.Event()
     
-    # Create processes
-    processes = []
+    # Create process monitor with unlimited restarts and no delay
+    monitor = ProcessMonitor(logger)
+    
+    if args.no_restart:
+        monitor.max_restarts = 0
+        logger.info("🚫 Auto-restart disabled by user")
     
     # Start model manager process
     logger.info("🧠 Starting VITA Model Manager process...")
@@ -164,7 +303,14 @@ def main():
         name="VITAModelManager"
     )
     model_proc.start()
-    processes.append(model_proc)
+    
+    # Add model process to monitor with restart capability
+    monitor.add_process("VITAModelManager", model_proc, model_stop_event, restartable=True)
+    monitor.set_process_args("VITAModelManager", {
+        'target': model_process,
+        'args': (args.model_path, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, model_to_listener_tool_queue, model_stop_event, args.log_dir, args.debug),
+        'name': "VITAModelManager"
+    })
     
     # Start server process
     logger.info("👂 Starting VITA Server process...")
@@ -174,12 +320,19 @@ def main():
         name="VITAServer"
     )
     server_proc.start()
-    processes.append(server_proc)
+    
+    # Add server process to monitor with restart capability
+    monitor.add_process("VITAServer", server_proc, listener_stop_event, restartable=True)
+    monitor.set_process_args("VITAServer", {
+        'target': server_process,
+        'args': (args, listener_to_model_queue, model_to_listener_text_queue, model_to_listener_audio_queue, model_to_listener_tool_queue, listener_stop_event, args.host, args.port, args.debug, args.log_dir),
+        'name': "VITAServer"
+    })
     
     # Set up signal handlers for graceful shutdown
     def signal_handler(signum, frame):
         logger.info(f"\n🛑 Received signal {signum}, shutting down...")
-        cleanup_processes(processes, [listener_stop_event, model_stop_event], logger)
+        monitor.stop_all_processes()
         sys.exit(0)
     
     signal.signal(signal.SIGINT, signal_handler)
@@ -187,26 +340,41 @@ def main():
     
     logger.info(f"🌐 VITA Server started on {args.host}:{args.port}")
     logger.info("📊 Process status:")
-    for proc in processes:
-        logger.info(f"   {proc.name} (PID: {proc.pid}) - {'Running' if proc.is_alive() else 'Stopped'}")
+    status = monitor.get_status()
+    for name, info in status.items():
+        logger.info(f"   {name} (PID: {info['pid']}) - {'Running' if info['alive'] else 'Stopped'} - Restarts: {info['restart_count']}")
+    
+    if monitor.max_restarts == 0:
+        logger.info("🚫 Auto-restart disabled")
+    else:
+        logger.info("🔄 Auto-restart enabled - processes will be restarted immediately if they die unexpectedly")
+        logger.info("📋 Unlimited restarts with no delay")
     
     try:
-        # Wait for processes
-        while True:
+        # Main monitoring loop
+        while monitor.should_restart:
             time.sleep(1)
-            # Check if any process died
-            for proc in processes:
-                if not proc.is_alive():
-                    logger.error(f"❌ Process {proc.name} died unexpectedly")
-                    cleanup_processes(processes, [listener_stop_event, model_stop_event], logger)
-                    sys.exit(1)
+            
+            # Check if any processes have died
+            all_alive = monitor.check_processes()
+            
+            if not all_alive and not monitor.should_restart:
+                logger.error("❌ Critical process failure - shutting down")
+                break
+                
+            # Log status every 60 seconds
+            if int(time.time()) % 60 == 0:
+                status = monitor.get_status()
+                logger.info("📊 Process status update:")
+                for name, info in status.items():
+                    logger.info(f"   {name} (PID: {info['pid']}) - {'Running' if info['alive'] else 'Stopped'} - Restarts: {info['restart_count']}")
                     
     except KeyboardInterrupt:
         logger.info("\n🛑 Server stopped by user")
     except Exception as e:
         logger.error(f"❌ Server error: {e}")
     finally:
-        cleanup_processes(processes, [listener_stop_event, model_stop_event], logger)
+        monitor.stop_all_processes()
 
 if __name__ == "__main__":
     main()

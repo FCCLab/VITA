@@ -43,7 +43,9 @@ class VADProcessor:
             
             self.logger.info("✅ Silero VAD model loaded successfully")
         except Exception as e:
+            import traceback
             self.logger.error(f"❌ Failed to load Silero VAD: {e}")
+            self.logger.error(f"📋 VAD loading traceback: {traceback.format_exc()}")
             self.model = None
     
     def detect_speech(self, audio_bytes, audio_audio_sample_rate=16000):
@@ -55,10 +57,10 @@ class VADProcessor:
             audio_audio_sample_rate: Sample rate of the audio
             
         Returns:
-            dict with 'has_speech' (bool) and 'speech_timestamps' (list)
+            list of speech timestamps, empty list if no speech detected
         """
         if self.model is None:
-            return {'has_speech': True, 'speech_timestamps': []}
+            return []  # Return empty list when VAD model is not available
         
         try:
             import torch
@@ -94,16 +96,13 @@ class VADProcessor:
                 return_seconds=True
             )
             
-            has_speech = len(speech_timestamps) > 0
-            
-            return {
-                'has_speech': has_speech,
-                'speech_timestamps': speech_timestamps
-            }
+            return speech_timestamps
             
         except Exception as e:
+            import traceback
             self.logger.error(f"❌ VAD detection error: {e}")
-            return {'has_speech': True, 'speech_timestamps': []}
+            self.logger.error(f"📋 VAD detection traceback: {traceback.format_exc()}")
+            return []  # Return empty list instead of dictionary
 
 
 class VITAServer:
@@ -139,7 +138,11 @@ class VITAServer:
         self.vad = VADProcessor()
         
         # VAD audio buffers for speech detection
-        self.vad_buffers = {}  # session_id -> {'chunks': [], 'total_duration': 0}
+        self.vad_buffers = {}  # session_id -> {'audio_data': b'', 'total_duration': 0}
+        
+        # Thread safety for VAD buffer operations
+        import threading
+        self.vad_buffer_lock = threading.Lock()
         
         self.logger.info("-" * 20)
         self.logger.info("🚀 VITAServer process starting...")
@@ -189,6 +192,10 @@ class VITAServer:
 
     def _process_text_responses(self):
         """Process text responses from model manager in a separate thread."""
+        import threading
+        thread_name = threading.current_thread().name
+        self.logger.info(f"🔄 {thread_name} started processing text responses")
+        
         # Track last activity time for each session
         text_last_activity = {}  # session_id -> timestamp
         inactivity_timeout = 10.0  # 10 seconds
@@ -261,10 +268,18 @@ class VITAServer:
                     del text_last_activity[session_id]
                     
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Error processing text response: {e}")
+                self.logger.error(f"📋 Text response traceback: {traceback.format_exc()}")
+        
+        self.logger.info(f"🛑 {thread_name} stopped processing text responses")
     
     def _process_audio_responses(self):
         """Process audio responses from model manager in a separate thread."""
+        import threading
+        thread_name = threading.current_thread().name
+        self.logger.info(f"🔄 {thread_name} started processing audio responses")
+        
         # Track last activity time for each session
         audio_last_activity = {}  # session_id -> timestamp
         inactivity_timeout = 10.0  # 10 seconds
@@ -307,10 +322,18 @@ class VITAServer:
                     del audio_last_activity[session_id]
                     
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Error processing audio response: {e}")
+                self.logger.error(f"📋 Audio response traceback: {traceback.format_exc()}")
+        
+        self.logger.info(f"🛑 {thread_name} stopped processing audio responses")
     
     def _process_tool_responses(self):
         """Process tool commands from model manager in a separate thread."""
+        import threading
+        thread_name = threading.current_thread().name
+        self.logger.info(f"🔄 {thread_name} started processing tool responses")
+        
         while not self.stop_event.is_set():
             try:
                 tool_message = self.model_tool_output_queue.get(timeout=0.1)
@@ -337,29 +360,197 @@ class VITAServer:
             except Empty:
                 continue
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Error processing tool message: {e}")
+                self.logger.error(f"📋 Tool response traceback: {traceback.format_exc()}")
+        
+        self.logger.info(f"🛑 {thread_name} stopped processing tool responses")
 
     def run(self, host: str, port: int, debug: bool = False) -> None:
         self.logger.info(f"🌐 Starting server on {host}:{port}")
         import threading
+        import signal
+        
+        # Set up signal handlers for graceful shutdown
+        def signal_handler(signum, frame):
+            signal_name = signal.Signals(signum).name
+            self.logger.info(f"⚠️ Received signal {signal_name} ({signum}), initiating graceful shutdown...")
+            self._shutdown_server()
+            exit(0)
+        
+        # Register signal handlers for common termination signals
+        signal.signal(signal.SIGTERM, signal_handler)  # Termination signal
+        signal.signal(signal.SIGINT, signal_handler)   # Interrupt signal (Ctrl+C)
+        self.logger.info("✅ Signal handlers registered for graceful shutdown")
         
         # Start separate threads for text, audio, and tool processing
-        text_thread = threading.Thread(target=self._process_text_responses, name="TextResponseThread")
-        text_thread.daemon = True
-        text_thread.start()
+        self.text_thread = threading.Thread(target=self._process_text_responses, name="TextResponseThread")
+        self.text_thread.daemon = True
+        self.text_thread.start()
         self.logger.info("🔄 Text response processing thread started")
         
-        audio_thread = threading.Thread(target=self._process_audio_responses, name="AudioResponseThread")
-        audio_thread.daemon = True
-        audio_thread.start()
+        self.audio_thread = threading.Thread(target=self._process_audio_responses, name="AudioResponseThread")
+        self.audio_thread.daemon = True
+        self.audio_thread.start()
         self.logger.info("🔄 Audio response processing thread started")
         
-        tool_thread = threading.Thread(target=self._process_tool_responses, name="ToolResponseThread")
-        tool_thread.daemon = True
-        tool_thread.start()
+        self.tool_thread = threading.Thread(target=self._process_tool_responses, name="ToolResponseThread")
+        self.tool_thread.daemon = True
+        self.tool_thread.start()
         self.logger.info("🔄 Tool response processing thread started")
         
-        self.socketio.run(self.app, host=host, port=port, debug=debug, allow_unsafe_werkzeug=True)
+        # Start SocketIO server in a dedicated thread
+        self.socketio_thread = threading.Thread(
+            target=self._run_socketio_server, 
+            args=(host, port, debug), 
+            name="SocketIOServerThread"
+        )
+        self.socketio_thread.daemon = True
+        self.socketio_thread.start()
+        self.logger.info("🔄 SocketIO server thread started")
+        
+        self.logger.info("🚀 All threads started, main thread now monitoring...")
+        self.logger.info("=" * 50)
+        self.logger.info("🎯 VITA Server is now running and accepting connections")
+        self.logger.info("=" * 50)
+        
+        # Main thread monitoring loop
+        self._monitor_threads()
+    
+    def _run_socketio_server(self, host: str, port: int, debug: bool):
+        """Run SocketIO server in a dedicated thread."""
+        try:
+            self.logger.info(f"🌐 SocketIO server starting on {host}:{port}")
+            self.socketio.run(self.app, host=host, port=port, debug=debug, allow_unsafe_werkzeug=True)
+        except Exception as e:
+            import traceback
+            self.logger.error(f"❌ SocketIO server error: {e}")
+            self.logger.error(f"📋 SocketIO server traceback: {traceback.format_exc()}")
+    
+    def _monitor_threads(self):
+        """Main thread monitoring loop for all worker threads."""
+        import time
+        
+        try:
+            while not self.stop_event.is_set():
+                time.sleep(5)  # Check every 5 seconds
+                
+                # Check if any critical thread has died
+                threads_status = {
+                    'text_thread': self.text_thread.is_alive(),
+                    'audio_thread': self.audio_thread.is_alive(), 
+                    'tool_thread': self.tool_thread.is_alive(),
+                    'socketio_thread': self.socketio_thread.is_alive()
+                }
+                
+                dead_threads = [name for name, alive in threads_status.items() if not alive]
+                
+                if dead_threads:
+                    self.logger.error(f"❌ Critical threads died: {dead_threads}")
+                    self.logger.error("🛑 Initiating server shutdown due to thread failure")
+                    
+                    # Log detailed thread information
+                    for name, thread in [('text_thread', self.text_thread), ('audio_thread', self.audio_thread), 
+                                       ('tool_thread', self.tool_thread), ('socketio_thread', self.socketio_thread)]:
+                        if hasattr(thread, 'ident'):
+                            self.logger.error(f"📋 Thread {name}: ID={thread.ident}, Alive={thread.is_alive()}")
+                    
+                    break
+                
+                # Log thread status every 60 seconds
+                if int(time.time()) % 60 == 0:
+                    self.logger.info("📊 Thread status check:")
+                    for name, alive in threads_status.items():
+                        status = "Running" if alive else "Dead"
+                        self.logger.info(f"   {name}: {status}")
+                        
+        except KeyboardInterrupt:
+            self.logger.info("⚠️ Server shutdown requested via KeyboardInterrupt")
+        except Exception as e:
+            import traceback
+            self.logger.error(f"❌ Monitor thread error: {e}")
+            self.logger.error(f"📋 Monitor traceback: {traceback.format_exc()}")
+        finally:
+            self.logger.info("🛑 Server shutdown initiated")
+            self._shutdown_server()
+    
+    def _shutdown_server(self):
+        """Handle server shutdown and cleanup."""
+        import traceback
+        self.logger.info("🧹 Starting server shutdown cleanup...")
+        self.logger.info(f"📋 Shutdown reason: {traceback.format_exc() if traceback.format_exc().strip() else 'Normal shutdown'}")
+        
+        # Log active sessions before cleanup
+        active_sessions = {
+            'text_streams': len(self.text_streams),
+            'audio_streams': len(self.audio_streams), 
+            'image_streams': len(self.image_streams),
+            'text_sessions': len(self.text_sessions),
+            'audio_sessions': len(self.audio_sessions),
+            'image_sessions': len(self.image_sessions),
+            'response_text_streams': len(self.response_text_streams),
+            'response_audio_streams': len(self.response_audio_streams),
+            'response_image_streams': len(self.response_image_streams),
+            'vad_buffers': len(self.vad_buffers)
+        }
+        
+        self.logger.info(f"📊 Active sessions at shutdown: {active_sessions}")
+        
+        # Clean up all session buffers
+        all_sessions = set()
+        all_sessions.update(self.text_streams.keys())
+        all_sessions.update(self.audio_streams.keys())
+        all_sessions.update(self.image_streams.keys())
+        all_sessions.update(self.text_sessions.keys())
+        all_sessions.update(self.audio_sessions.keys())
+        all_sessions.update(self.image_sessions.keys())
+        all_sessions.update(self.response_text_streams.keys())
+        all_sessions.update(self.response_audio_streams.keys())
+        all_sessions.update(self.response_image_streams.keys())
+        all_sessions.update(self.vad_buffers.keys())
+        
+        if all_sessions:
+            self.logger.info(f"🧹 Cleaning up {len(all_sessions)} active sessions: {list(all_sessions)}")
+            for session_id in all_sessions:
+                self._cleanup_session_buffers(session_id)
+        else:
+            self.logger.info("🧹 No active sessions to clean up")
+        
+        # Signal stop event
+        if hasattr(self, 'stop_event') and self.stop_event:
+            self.stop_event.set()
+            self.logger.info("🛑 Stop event signaled to background threads")
+        
+        # Wait for threads to finish gracefully
+        threads_to_join = []
+        if hasattr(self, 'text_thread'):
+            threads_to_join.append(('text_thread', self.text_thread))
+        if hasattr(self, 'audio_thread'):
+            threads_to_join.append(('audio_thread', self.audio_thread))
+        if hasattr(self, 'tool_thread'):
+            threads_to_join.append(('tool_thread', self.tool_thread))
+        if hasattr(self, 'socketio_thread'):
+            threads_to_join.append(('socketio_thread', self.socketio_thread))
+        
+        for thread_name, thread in threads_to_join:
+            if thread.is_alive():
+                self.logger.info(f"⏳ Waiting for {thread_name} to finish...")
+                thread.join(timeout=5)
+                if thread.is_alive():
+                    self.logger.warning(f"⚠️ {thread_name} did not finish gracefully")
+        
+        self.logger.info("✅ Server shutdown cleanup completed")
+        self.logger.info("=" * 50)
+        self.logger.info("🏁 VITA Server shutdown complete")
+        self.logger.info("=" * 50)
+        
+        # Force flush any remaining log messages
+        import sys
+        if hasattr(self.logger, 'handlers'):
+            for handler in self.logger.handlers:
+                handler.flush()
+        sys.stdout.flush()
+        sys.stderr.flush()
     
     def _save_vad_speech_to_file(self, session_id: str, audio_bytes: bytes, audio_sample_rate: int):
         """Save detected speech to a file in logs/server directory."""
@@ -800,7 +991,9 @@ class VITAServer:
                 del self.text_streams[session_id]
                 
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Text stream error: {e}")
+                self.logger.error(f"📋 Text stream traceback: {traceback.format_exc()}")
                 emit("error", {"message": f"text stream error: {e}"})
 
         @self.socketio.on("audio_stream")
@@ -835,73 +1028,125 @@ class VITAServer:
                 
                 self.logger.info(f"🎵 Audio chunk for {session_id}: {len(audio_bytes)} bytes")
                 
-                # Initialize VAD buffer if needed
-                if session_id not in self.vad_buffers:
-                    self.vad_buffers[session_id] = {
-                        'chunks': [], 
-                        'total_duration': 0,
-                        'last_speech_end': 0,  # Track when speech last ended
-                        'processed': False  # Track if we've already sent to model
-                    }
-                
-                # Add to VAD buffer
-                self.vad_buffers[session_id]['chunks'].append(audio_bytes)
-                
-                # Calculate duration (assuming int16 samples)
-                num_samples = len(audio_bytes) // 2  # 2 bytes per int16 sample
-                duration_sec = num_samples / audio_sample_rate
-                self.vad_buffers[session_id]['total_duration'] += duration_sec
-                
-                # Run VAD on accumulated buffer
-                combined_audio = b''.join(self.vad_buffers[session_id]['chunks'])
-                vad_result = self.vad.detect_speech(combined_audio, audio_sample_rate)
-                
-                if vad_result['has_speech']:
-                    # Get the last speech segment end time
-                    last_segment = vad_result['speech_timestamps'][-1]
-                    speech_end_time = last_segment['end']
+                # Thread-safe VAD buffer operations - lock at the top
+                with self.vad_buffer_lock:
+                    # Log session buffer status
+                    if session_id in self.vad_buffers:
+                        buffer_size = len(self.vad_buffers[session_id]['audio_data'])
+                        duration = self.vad_buffers[session_id]['total_duration']
+                        self.logger.debug(f"📊 Buffer status: session={session_id}, size={buffer_size} bytes, duration={duration:.2f}s")
+                    # Initialize VAD buffer if needed
+                    if session_id not in self.vad_buffers:
+                        self.vad_buffers[session_id] = {
+                            'audio_data': b'',  # Direct audio bytes instead of chunks
+                            'total_duration': 0,
+                            'last_speech_end': 0  # Track when speech last ended
+                        }
                     
-                    # Update last speech end time
-                    self.vad_buffers[session_id]['last_speech_end'] = speech_end_time
+                    # Append audio directly to buffer
+                    self.vad_buffers[session_id]['audio_data'] += audio_bytes
                     
-                    # Check if speech has ended (silence after speech)
-                    silence_duration = self.vad_buffers[session_id]['total_duration'] - speech_end_time
+                    # Calculate duration (assuming int16 samples)
+                    num_samples = len(audio_bytes) // 2  # 2 bytes per int16 sample
+                    duration_sec = num_samples / audio_sample_rate
+                    self.vad_buffers[session_id]['total_duration'] += duration_sec
+                    # Keep only last 10 seconds of audio to prevent memory accumulation
+                    max_duration = 10.0  # seconds
+                    if self.vad_buffers[session_id]['total_duration'] > max_duration:
+                        # Calculate how much audio to remove from the beginning
+                        excess_duration = self.vad_buffers[session_id]['total_duration'] - max_duration
+                        excess_bytes = int(excess_duration * audio_sample_rate * 2)  # 2 bytes per int16 sample
+                        
+                        # Remove excess audio from the beginning
+                        if excess_bytes > 0:
+                            self.vad_buffers[session_id]['audio_data'] = self.vad_buffers[session_id]['audio_data'][excess_bytes:]
+                            self.vad_buffers[session_id]['total_duration'] = max_duration
+                            self.logger.debug(f"🧹 VAD buffer cleanup for {session_id}: kept last {max_duration}s, removed {excess_bytes} bytes")
                     
-                    # If we have > 0.5s of silence after speech AND haven't processed yet
-                    if silence_duration > 0.5 and not self.vad_buffers[session_id]['processed']:
-                        self.logger.info(f"🎤 Speech complete in {session_id}: {silence_duration:.2f}s silence detected")
-                        
-                        # Extract the complete speech (all segments combined)
-                        start_sample = int(vad_result['speech_timestamps'][0]['start'] * audio_sample_rate)
-                        end_sample = int(last_segment['end'] * audio_sample_rate)
-                        start_byte = start_sample * 2
-                        end_byte = end_sample * 2
-                        
-                        complete_speech = combined_audio[start_byte:end_byte]
-                        
-                        # Save complete speech to file
-                        self._save_vad_speech_to_file(session_id, complete_speech, audio_sample_rate)
-                        
-                        # Send complete speech to model (ONCE)
-                        multimodal_data = self._collect_multimodal_data(session_id, None, complete_speech, audio_sample_rate)
-                        self.model_input_queue.put(multimodal_data)
-                        
-                        # Mark as processed
-                        self.vad_buffers[session_id]['processed'] = True
-                        
-                        emit("audio_stream_received", {
-                            "status": "speech_complete",
-                            "session_id": session_id,
-                            "duration": speech_end_time
-                        })
-                        self.logger.info(f"✅ Complete speech sent to model for {session_id} ({speech_end_time:.2f}s)")
+                    # Log VAD processing details
+                    audio_data = self.vad_buffers[session_id]['audio_data']
+                    self.logger.debug(f"🔍 VAD processing: session={session_id}, audio_len={len(audio_data)} bytes, duration={self.vad_buffers[session_id]['total_duration']:.2f}s")
+                    
+                    # Add memory safety checks before VAD processing
+                    if len(audio_data) == 0:
+                        self.logger.warning(f"⚠️ Empty audio buffer for {session_id}")
+                        speech_timestamps = []
                     else:
-                        emit("audio_stream_received", {"status": "speech_ongoing", "session_id": session_id})
-                else:
-                    emit("audio_stream_received", {"status": "buffering", "session_id": session_id})
+                        # Ensure audio buffer is properly aligned
+                        if len(audio_data) % 2 != 0:
+                            self.vad_buffers[session_id]['audio_data'] = audio_data[:-1]  # Remove odd byte
+                            audio_data = self.vad_buffers[session_id]['audio_data']
+                            self.logger.debug(f"🔧 Fixed audio alignment for {session_id}")
+                        
+                        try:
+                            speech_timestamps = self.vad.detect_speech(audio_data, audio_sample_rate)
+                            self.logger.debug(f"🎤 VAD result: session={session_id}, timestamps_count={len(speech_timestamps)}")
+                        except Exception as vad_error:
+                            import traceback
+                            self.logger.error(f"❌ VAD processing failed: {vad_error}")
+                            self.logger.error(f"📋 VAD error traceback: {traceback.format_exc()}")
+                            speech_timestamps = []
+                    
+                    # Process speech if detected
+                    if len(speech_timestamps) > 0:
+                        # Get the last speech segment end time
+                        last_segment = speech_timestamps[-1]
+                        speech_end_time = last_segment['end']
+                        
+                        # Update last speech end time
+                        self.vad_buffers[session_id]['last_speech_end'] = speech_end_time
+                        
+                        # Check if speech has ended (silence after speech)
+                        silence_duration = self.vad_buffers[session_id]['total_duration'] - speech_end_time
+                        
+                        # If we have > 0.5s of silence after speech
+                        if silence_duration > 0.5:
+                            self.logger.info(f"🎤 Speech complete in {session_id}: {silence_duration:.2f}s silence detected")
+                            
+                            # Extract the complete speech (all segments combined)
+                            audio_data = self.vad_buffers[session_id]['audio_data']
+                            
+                            start_sample = int(speech_timestamps[0]['start'] * audio_sample_rate)
+                            end_sample = int(last_segment['end'] * audio_sample_rate)
+                            start_byte = start_sample * 2
+                            end_byte = end_sample * 2
+                            
+                            # Ensure byte indices are within bounds
+                            if start_byte >= len(audio_data) or end_byte > len(audio_data):
+                                self.logger.warning(f"⚠️ Speech segment out of bounds for {session_id}: start={start_byte}, end={end_byte}, audio_len={len(audio_data)}")
+                                emit("audio_stream_received", {"status": "speech_segment_out_of_bounds", "session_id": session_id})
+                                return
+                            
+                            complete_speech = audio_data[start_byte:end_byte]
+                            
+                            # Save complete speech to file
+                            self._save_vad_speech_to_file(session_id, complete_speech, audio_sample_rate)
+                            
+                            # Send complete speech to model (ONCE)
+                            multimodal_data = self._collect_multimodal_data(session_id, None, complete_speech, audio_sample_rate)
+                            self.model_input_queue.put(multimodal_data)
+                            
+                            # Thread-safe buffer cleanup after processing
+                            self.vad_buffers[session_id]['audio_data'] = b''
+                            self.vad_buffers[session_id]['total_duration'] = 0
+                            self.vad_buffers[session_id]['last_speech_end'] = 0
+                            self.logger.debug(f"🧹 VAD buffer reset for {session_id} after speech processing")
+                            
+                            emit("audio_stream_received", {
+                                "status": "speech_complete",
+                                "session_id": session_id,
+                                "duration": speech_end_time
+                            })
+                            self.logger.info(f"✅ Complete speech sent to model for {session_id} ({speech_end_time:.2f}s)")
+                        else:
+                            emit("audio_stream_received", {"status": "speech_ongoing", "session_id": session_id})
+                    else:
+                        emit("audio_stream_received", {"status": "buffering", "session_id": session_id})
                     
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Audio stream error: {e}")
+                self.logger.error(f"📋 Audio stream traceback: {traceback.format_exc()}")
                 emit("error", {"message": f"audio stream error: {e}"})
 
         @self.socketio.on("image_stream")
@@ -954,13 +1199,62 @@ class VITAServer:
                     emit("image_stream_received", {"status": "buffered", "session_id": session_id})
                     
             except Exception as e:
+                import traceback
                 self.logger.error(f"❌ Image stream error: {e}")
+                self.logger.error(f"📋 Image stream traceback: {traceback.format_exc()}")
                 emit("error", {"message": f"image stream error: {e}"})
 
 
 
 def server_process(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, host, port, debug, log_dir=None):
-    server = VITAServer(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, log_dir)
-    server.run(host, port, debug)
-
+    import sys
+    import atexit
+    import os
+    
+    # Set up process-level logging
+    logger = get_logger('server_process')
+    logger.info(f"🚀 VITA Server process started (PID: {os.getpid()})")
+    
+    # Register cleanup function for unexpected process termination
+    def cleanup_on_exit():
+        logger.info("🛑 VITA Server process exiting (unexpected termination)")
+        logger.info(f"📋 Exit code: {sys.exitcode if hasattr(sys, 'exitcode') else 'unknown'}")
+        
+        # Log system information
+        try:
+            import psutil
+            process = psutil.Process(os.getpid())
+            memory_info = process.memory_info()
+            logger.info(f"📊 Final memory usage: RSS={memory_info.rss/1024/1024:.1f}MB, VMS={memory_info.vms/1024/1024:.1f}MB")
+        except Exception as e:
+            logger.error(f"❌ Error getting memory info: {e}")
+    
+    atexit.register(cleanup_on_exit)
+    
+    # Add signal handlers to detect system kills
+    import signal
+    def signal_handler(signum, frame):
+        signal_name = signal.Signals(signum).name
+        logger.error(f"🚨 Server process received signal {signal_name} ({signum})")
+        logger.error("🛑 This indicates the process is being killed by the system")
+        import traceback
+        logger.error(f"📋 Signal traceback: {traceback.format_exc()}")
+        cleanup_on_exit()
+        sys.exit(1)
+    
+    signal.signal(signal.SIGTERM, signal_handler)  # Termination signal
+    signal.signal(signal.SIGQUIT, signal_handler)  # Quit signal
+    # Note: SIGKILL cannot be caught or handled
+    
+    try:
+        server = VITAServer(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, log_dir)
+        server.run(host, port, debug)
+    except Exception as e:
+        import traceback
+        logger.error(f"❌ Fatal error in server process: {e}")
+        logger.error(f"📋 Exception type: {type(e).__name__}")
+        logger.error(f"📋 Server process traceback: {traceback.format_exc()}")
+        raise
+    finally:
+        logger.info("🏁 VITA Server process ended")
 

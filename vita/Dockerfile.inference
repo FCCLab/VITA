@@ -31,3 +31,4 @@ RUN pip install jupyterlab
 RUN apt install -y libaio-dev
 RUN pip install wandb
 RUN pip install flask flask-socketio blinker==1.4
+RUN pip install ipdb
