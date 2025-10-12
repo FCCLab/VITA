@@ -83,6 +83,9 @@ received_data = {
 # Track last data received time for timeout
 last_data_time = {'timestamp': time.time()}
 
+# Track audio streaming
+audio_stream_count = 0
+
 # Thread management
 audio_thread = None
 audio_thread_stop = threading.Event()
@@ -542,7 +545,7 @@ def stop_all_threads():
 
 def recording_worker():
     """Dedicated thread for recording from microphone and streaming to server."""
-    global RECORDING_BUFFER, RECORDING_START_TIME, INPUT_GAIN
+    global RECORDING_BUFFER, RECORDING_START_TIME, INPUT_GAIN, audio_stream_count, connection_lost
     print("🎤 Recording thread started")
     
     try:
@@ -590,6 +593,7 @@ def recording_worker():
             device_name = "default device"
         print(f"🎤 Recording from {device_name} at {device_sample_rate}Hz...")
         print(f"🔧 Input gain set to {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
+        print("🔍 Recording thread ready - starting audio capture loop...")
         
         while not recording_thread_stop.is_set():
             try:
@@ -598,6 +602,10 @@ def recording_worker():
                 
                 # Convert to numpy array
                 audio_data = np.frombuffer(audio_chunk, dtype=np.float32)
+                
+                # Debug: Show first few audio chunks being processed
+                if audio_stream_count == 0 and len(audio_data) > 0:
+                    print(f"🔍 Processing first audio chunk: {len(audio_data)} samples, max amplitude: {np.max(np.abs(audio_data)):.4f}")
 
                 # Apply input gain reduction
                 audio_data = audio_data * INPUT_GAIN
@@ -626,23 +634,60 @@ def recording_worker():
                         RECORDING_START_TIME = current_time
                 
                 # Stream to server (only if connected)
-                if sio.connected and not connection_lost:
+                if sio.connected:
+                    audio_stream_count += 1
                     sio.emit('audio_stream', {
                         'audio': audio_data.tolist(),
                         'audio_sample_rate': server_sample_rate
                     })
+                    # Print every time audio is sent
+                    # print(f"🎤 Sent audio chunk #{audio_stream_count} to server ({len(audio_data)} samples)")
                 else:
-                    # Connection lost, stop recording
-                    print("🔌 Connection lost, stopping recording thread")
-                    break
+                    # Debug: Show why audio is not being streamed (show every 50 chunks)
+                    if audio_stream_count % 50 == 0:
+                        print(f"🔍 Debug: sio.connected = {sio.connected}, connection_lost = {connection_lost}")
+                        print("🔍 Audio not streaming - connection not ready")
+                # Continue recording even when disconnected (for auto-reconnect)
                 
             except Exception as e:
                 print(f"⚠️ Error in recording thread: {e}")
+                # Check if it's a stream closed error
+                if "Stream closed" in str(e) or "Errno -9988" in str(e):
+                    print("🔄 Stream closed, attempting to reopen audio device...")
+                    try:
+                        # Clean up current stream
+                        if 'stream' in locals():
+                            stream.stop_stream()
+                            stream.close()
+                        if 'p' in locals():
+                            p.terminate()
+                        
+                        # Reopen the audio device
+                        p = pyaudio.PyAudio()
+                        stream = p.open(
+                            format=pyaudio.paFloat32,
+                            channels=1,
+                            rate=device_sample_rate,
+                            input=True,
+                            input_device_index=device_index,
+                            frames_per_buffer=actual_chunk_size
+                        )
+                        print("✅ Audio device reopened successfully")
+                        time.sleep(0.1)  # Small delay to ensure device is ready
+                        continue
+                    except Exception as reopen_error:
+                        print(f"❌ Failed to reopen audio device: {reopen_error}")
+                        break
+                else:
+                    # For other errors, just continue
+                    continue
 
         # Cleanup
-        stream.stop_stream()
-        stream.close()
-        p.terminate()
+        if 'stream' in locals():
+            stream.stop_stream()
+            stream.close()
+        if 'p' in locals():
+            p.terminate()
         
         # Save any remaining audio in buffer
         if RECORDING_SAVE_ENABLED and len(RECORDING_BUFFER) > 0:
@@ -668,7 +713,7 @@ def connect():
 def disconnect():
     global connection_lost
     connection_lost = True
-    print("❌ Disconnected from VITA server")
+    print("❌ Disconnected from VITA server - will attempt to reconnect")
 
 # Input streaming acknowledgments
 @sio.event
@@ -776,37 +821,60 @@ def main(server='127.0.0.1', port=8081):
                 return
             print("✅ Blink500B2+ device is ready!")
         
-        print(f"\n🔌 Connecting to VITA server at {server_url}...")
-        sio.connect(server_url)
-        print("✅ Connected successfully!")
-        
-        print("\n" + "="*80)
-        print("💬 Application is now running continuously")
-        print("🎤 Recording thread: Continuously streams microphone audio to server")
-        print("🔊 Playback thread: Continuously plays audio responses from server")
-        print("⌨️  Press Ctrl+C to stop")
-        print("="*80 + "\n")
-        
-        # Start both threads for continuous operation
-        # Show recording save status
-        if RECORDING_SAVE_ENABLED:
-            print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
-        else:
-            print("💾 Audio recording save is disabled")
-        
-        print("🔊 Starting continuous audio threads...")
-        start_all_threads()
-        
-        # Keep the application running
-        try:
-            while True:
-                # Check if connection is lost
-                if connection_lost:
-                    print("🔌 Connection lost, stopping application...")
-                    break
+        # Auto-reconnect loop
+        first_connection = True
+        threads_started = False
+        while True:
+            try:
+                if not first_connection:
+                    print(f"🔄 Attempting to reconnect to {server_url}...")
+                else:
+                    print(f"\n🔌 Connecting to VITA server at {server_url}...")
+                    first_connection = False
+                
+                sio.connect(server_url)
+                print("✅ Connected successfully!")
+                
+                # Start threads only on first connection
+                if not threads_started:
+                    print("\n" + "="*80)
+                    print("💬 Application is now running continuously")
+                    print("🎤 Recording thread: Continuously streams microphone audio to server")
+                    print("🔊 Playback thread: Continuously plays audio responses from server")
+                    print("🔄 Auto-reconnect: Will retry connection every 1 second if disconnected")
+                    print("⌨️  Press Ctrl+C to stop")
+                    print("="*80 + "\n")
+                    
+                    # Show recording save status
+                    if RECORDING_SAVE_ENABLED:
+                        print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
+                    else:
+                        print("💾 Audio recording save is disabled")
+                    
+                    print("🔊 Starting continuous audio threads...")
+                    start_all_threads()
+                    threads_started = True
+                else:
+                    print("🔄 Reconnected successfully!")
+                
+                # Keep the application running while connected
+                try:
+                    while True:
+                        # Check if connection is lost
+                        if connection_lost:
+                            print("🔌 Connection lost, attempting to reconnect...")
+                            break
+                        time.sleep(1)
+                except KeyboardInterrupt:
+                    raise KeyboardInterrupt
+                    
+            except KeyboardInterrupt:
+                raise KeyboardInterrupt
+            except Exception as e:
+                print(f"❌ Connection failed: {e}")
+                print("🔄 Retrying in 1 second...")
                 time.sleep(1)
-        except KeyboardInterrupt:
-            pass
+                continue
         
     except KeyboardInterrupt:
         print("\n\n⚠️  Keyboard interrupt received")
