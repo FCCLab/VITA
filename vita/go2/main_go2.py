@@ -172,7 +172,7 @@ BLINK500B2_DEVICE_NAME = "alsa_input.usb-Shenzhen_jiayz_photo_industrial_ltd_Bli
 SPECTROGRAM_ENABLED = False
 
 # Recording settings
-RECORDING_SAVE_ENABLED = True
+RECORDING_SAVE_ENABLED = False
 RECORDING_SAVE_INTERVAL = 20  # seconds
 RECORDING_BUFFER = []
 RECORDING_START_TIME = None
@@ -788,8 +788,11 @@ def main(server='127.0.0.1', port=8081):
         print("="*80 + "\n")
         
         # Start both threads for continuous operation
-        # Show recording save interval
-        print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
+        # Show recording save status
+        if RECORDING_SAVE_ENABLED:
+            print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
+        else:
+            print("💾 Audio recording save is disabled")
         
         print("🔊 Starting continuous audio threads...")
         start_all_threads()
@@ -830,13 +833,13 @@ if __name__ == "__main__":
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python3 main.py                                  # Connect to localhost:8081, use Blink500B2+, save recordings
+  python3 main.py                                  # Connect to localhost:8081, use Blink500B2+, no recording save
   python3 main.py --server 192.168.1.100           # Connect to remote server, use Blink500B2+
   python3 main.py -s 192.168.1.100 -p 8080         # Connect to remote server (short form)
   python3 main.py --device default                 # Use default input device instead
   python3 main.py -d blink500b2                    # Use Blink500B2+ device (default)
-  python3 main.py --no-save-recordings             # Disable saving recorded audio to files
-  python3 main.py --recording-interval 60          # Save recordings every 60 seconds instead of 10
+  python3 main.py --save-recordings                # Enable saving recorded audio to files
+  python3 main.py --recording-interval 60          # Save recordings every 60 seconds instead of 20
   python3 main.py --input-gain 0.3                 # Reduce input gain to 30% (quieter microphone)
   python3 main.py --input-gain 1.0                 # Use full input gain (100%)
   python3 main.py --list-speakers                  # List available audio output devices
@@ -869,14 +872,14 @@ Examples:
     parser.add_argument(
         '--save-recordings',
         action='store_true',
-        default=True,
-        help='Save recorded audio to files every 30 seconds (default: enabled)'
+        default=False,
+        help='Save recorded audio to files every 30 seconds (default: disabled)'
     )
     
     parser.add_argument(
         '--no-save-recordings',
         action='store_true',
-        help='Disable saving recorded audio to files'
+        help='Explicitly disable saving recorded audio to files (default behavior)'
     )
     
     parser.add_argument(
