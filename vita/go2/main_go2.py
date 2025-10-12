@@ -95,6 +95,7 @@ recording_queue = queue.Queue()
 SAMPLE_RATE = 16000
 CHUNK_DURATION = 0.4  # seconds
 CHUNK_SIZE = int(SAMPLE_RATE * CHUNK_DURATION)
+INPUT_GAIN = 0.5  # Input gain multiplier (0.5 = 50% of original level)
 
 class RingBuffer:
     """Thread-safe ring buffer for audio data."""
@@ -541,7 +542,7 @@ def stop_all_threads():
 
 def recording_worker():
     """Dedicated thread for recording from microphone and streaming to server."""
-    global RECORDING_BUFFER, RECORDING_START_TIME
+    global RECORDING_BUFFER, RECORDING_START_TIME, INPUT_GAIN
     print("🎤 Recording thread started")
     
     try:
@@ -588,6 +589,7 @@ def recording_worker():
         else:
             device_name = "default device"
         print(f"🎤 Recording from {device_name} at {device_sample_rate}Hz...")
+        print(f"🔧 Input gain set to {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
         
         while not recording_thread_stop.is_set():
             try:
@@ -596,6 +598,9 @@ def recording_worker():
                 
                 # Convert to numpy array
                 audio_data = np.frombuffer(audio_chunk, dtype=np.float32)
+
+                # Apply input gain reduction
+                audio_data = audio_data * INPUT_GAIN
 
                 # Resample audio to 16kHz for server compatibility
                 if device_sample_rate != server_sample_rate:
@@ -832,8 +837,8 @@ Examples:
   python3 main.py -d blink500b2                    # Use Blink500B2+ device (default)
   python3 main.py --no-save-recordings             # Disable saving recorded audio to files
   python3 main.py --recording-interval 60          # Save recordings every 60 seconds instead of 10
-  python3 main.py --no-echo-cancellation           # Disable echo cancellation
-  python3 main.py --echo-delay 150                 # Set echo cancellation delay to 150ms
+  python3 main.py --input-gain 0.3                 # Reduce input gain to 30% (quieter microphone)
+  python3 main.py --input-gain 1.0                 # Use full input gain (100%)
   python3 main.py --list-speakers                  # List available audio output devices
         """
     )
@@ -881,6 +886,13 @@ Examples:
         help='Recording save interval in seconds (default: 10)'
     )
     
+    parser.add_argument(
+        '--input-gain',
+        type=float,
+        default=0.5,
+        help='Input gain multiplier for microphone (0.1-2.0, default: 0.5)'
+    )
+    
     # Echo cancellation arguments removed
     
     parser.add_argument(
@@ -912,6 +924,9 @@ Examples:
     
     # Set recording interval
     RECORDING_SAVE_INTERVAL = args.recording_interval
+    
+    # Set input gain
+    INPUT_GAIN = args.input_gain
     
     # Echo cancellation removed
     
