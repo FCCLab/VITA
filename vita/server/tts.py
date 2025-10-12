@@ -22,14 +22,13 @@ class StreamingTTS:
     
     def __init__(self, model_name="openbmb/VoxCPM-0.5B", audio_output_queue=None, session_id=None, log_dir=None, debug=False):
         self.model_name = model_name
-        self.model = None
-        self.is_loaded = False
         self.session_id = session_id
         
         # Setup logging
         self.logger = get_logger('tts')
         self.logger.info("-" * 20)
         self.logger.info("🎵 StreamingTTS starting...")
+        self.logger.info(f"📊 Model will be loaded in worker process: {self.model_name}")
         
         # Streaming queues (use multiprocessing queues)
         self.text_input_queue = mp.Queue()  # Text input
@@ -44,30 +43,12 @@ class StreamingTTS:
         self.stream_process = None
         self.stop_event = mp.Event()  # Event to signal process to stop
         
-        # Load model
-        self._load_model()
-    
-    def _load_model(self):
-        """Load the VoxCPM model."""
-        try:
-            self.logger.info(f"🎵 Loading VoxCPM model: {self.model_name}")
-            start_time = time.time()
-            self.model = VoxCPM.from_pretrained(self.model_name)
-            load_time = time.time() - start_time
-            self.is_loaded = True
-            self.logger.info(f"✅ VoxCPM model loaded successfully in {load_time:.2f}s")
-            self.logger.info(f"🎤 Reference voice configured: {self.reference_audio_path}")
-            self.logger.info(f"📊 Model configuration: {self.model_name}")
-        except Exception as e:
-            self.logger.error(f"❌ Error loading VoxCPM model: {e}")
-            self.logger.error(f"💡 Stack trace:", exc_info=True)
-            self.is_loaded = False
+        # Model will be loaded in the worker process
+        # No need to load here since multiprocessing doesn't share memory
     
     def start_streaming(self):
         """Start the streaming TTS process."""
-        if not self.is_loaded:
-            self.logger.error("❌ Model not loaded, cannot start streaming")
-            return False
+        # Model will be loaded in the worker process
         
         if self.is_streaming:
             self.logger.warning("⚠️ Streaming already active")
@@ -125,12 +106,6 @@ class StreamingTTS:
         self.logger.info(f"📝 Added text to streaming queue: {text[:50]}...")
         return True
     
-    def get_audio_chunk(self, timeout: float = 0.1) -> Optional[dict]:
-        """Get the next audio chunk from the output queue."""
-        try:
-            return self.audio_output_queue.get(timeout=timeout)
-        except:  # Handle both queue.Empty and mp.Queue timeout
-            return None
     
     @staticmethod
     def _streaming_worker_process(text_input_queue, audio_output_queue, stop_event, model_name, reference_audio_path, reference_text):
@@ -225,10 +200,6 @@ class StreamingTTS:
             # Error occurred - no completion signal sent
             # Client will detect completion via timeout or lack of data
     
-    def is_model_loaded(self) -> bool:
-        """Check if the TTS model is loaded."""
-        return self.is_loaded
-    
     def is_active(self) -> bool:
         """Check if streaming is currently active."""
         return self.is_streaming
@@ -239,7 +210,6 @@ class StreamingTTS:
             "text_input_queue_size": self.text_input_queue.qsize(),
             "audio_output_queue_size": self.audio_output_queue.qsize() if self.audio_output_queue else 0,
             "is_streaming": self.is_streaming,
-            "is_loaded": self.is_loaded,
             "session_id": self.session_id
         }
 
