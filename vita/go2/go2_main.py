@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""
+VITA Go2 Client Application - Continuous Voice-Controlled Robot Interface
+
+This application runs continuously, listening to microphone input and streaming it to
+a VITA server. It receives text responses, audio feedback, and robot control commands
+(tools) that can be executed on the Go2 robot.
+
+Features:
+- Continuous operation mode (always listening)
+- Microphone audio input streaming
+- Real-time text response streaming
+- Live audio response playback (with buffering)
+- Robot tool/command execution
+- Bidirectional communication with VITA server
+- Class-based architecture for better maintainability
+
+Usage:
+  python3 go2_main.py                          # Connect to localhost:8081
+  python3 go2_main.py --server 192.168.1.100   # Connect to remote server
+  python3 go2_main.py -s 192.168.1.100         # Connect to remote server (short form)
+  python3 go2_main.py --port 8080              # Use custom port
+  python3 go2_main.py -s 10.0.0.5 -p 9000      # Custom server and port
+  
+  Press Ctrl+C to stop the application
+"""
+
+import time
+import argparse
+
+# Import common functions and constants
+from go2_common import (
+    # Classes
+    VITASocketIOClient, AudioRecorder, RingBufferAudioPlayer,
+    
+    # Constants
+    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX,
+    RECORDING_SAVE_ENABLED, RECORDING_SAVE_INTERVAL,
+    
+    # Audio availability flags
+    AUDIO_PLAYBACK_AVAILABLE, AUDIO_RECORDING_AVAILABLE,
+    
+    # Functions
+    list_available_devices
+)
+
+# ============================================================================
+# Main Functions
+# ============================================================================
+
+def main(server='127.0.0.1', port=8081):
+    """Run VITA Go2 voice control application continuously using new classes.
+    
+    Args:
+        server (str, optional): Server hostname or IP address. Defaults to '127.0.0.1'.
+        port (int, optional): Server port number. Defaults to 8081.
+    """
+    # Initialize class instances
+    client = VITASocketIOClient()
+    recorder = AudioRecorder(
+        input_gain=INPUT_GAIN, 
+        save_enabled=RECORDING_SAVE_ENABLED, 
+        save_interval=RECORDING_SAVE_INTERVAL
+    )
+    audio_player = RingBufferAudioPlayer(buffer_size_seconds=5)  # 5 seconds buffer
+    
+    # Connect audio player and recorder to client
+    client.set_audio_player(audio_player)
+    client.set_audio_recorder(recorder)
+    
+    try:
+        server_url = f'http://{server}:{port}'
+        print("="*80)
+        print("🚀 VITA Go2 Voice Control Application - Continuous Mode (Class-based)")
+        print("="*80)
+        
+        # List available devices first
+        print("\n🔍 Checking audio devices...")
+        list_available_devices()
+        
+        # Setup audio recorder
+        device_preference = 'blink500b2' if INPUT_DEVICE_INDEX == 'blink500b2' else 'default'
+        if not recorder.find_and_setup_device(device_preference):
+            print("❌ Cannot setup audio device. Exiting...")
+            return
+        
+        # Auto-reconnect loop
+        first_connection = True
+        threads_started = False
+        
+        while True:
+            try:
+                if not first_connection:
+                    print(f"🔄 Attempting to reconnect to {server_url}...")
+                else:
+                    print(f"\n🔌 Connecting to VITA server at {server_url}...")
+                    first_connection = False
+                
+                client.connect(server_url)
+                print("✅ Connected successfully!")
+                
+                # Start threads only on first connection
+                if not threads_started:
+                    print("\n" + "="*80)
+                    print("💬 Application is now running continuously")
+                    print("🎤 Recording thread: Continuously streams microphone audio to server")
+                    print("🔊 Playback thread: Continuously plays audio responses from server")
+                    print("🔄 Auto-reconnect: Will retry connection every 1 second if disconnected")
+                    print("⌨️  Press Ctrl+C to stop")
+                    print("="*80 + "\n")
+                    
+                    # Show recording save status
+                    if RECORDING_SAVE_ENABLED:
+                        print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
+                    else:
+                        print("💾 Audio recording save is disabled")
+                    
+                    print("🔊 Starting continuous audio threads...")
+                    
+                    # Start audio player
+                    if AUDIO_PLAYBACK_AVAILABLE:
+                        audio_player.start()
+                    
+                    # Start recording
+                    if AUDIO_RECORDING_AVAILABLE:
+                        if recorder.start_recording():
+                            print("🎤 Recording started successfully")
+                        else:
+                            print("❌ Failed to start recording")
+                    
+                    threads_started = True
+                else:
+                    print("🔄 Reconnected successfully!")
+                
+                # Keep the application running while connected
+                try:
+                    while True:
+                        # Check if connection is lost
+                        if client.connection_lost:
+                            print("🔌 Connection lost, attempting to reconnect...")
+                            break
+                        
+                        # Read audio chunk and stream to server
+                        audio_data = recorder.read_audio_chunk()
+                        if audio_data and client.sio.connected:
+                            client.emit_audio_stream(audio_data, recorder.server_sample_rate)
+                            print(f"🎤 Sent audio chunk #{client.audio_stream_count} to server ({len(audio_data)} samples)")
+                        
+                        time.sleep(0.1)  # Small delay to prevent excessive CPU usage
+                        
+                except KeyboardInterrupt:
+                    raise KeyboardInterrupt
+                    
+            except KeyboardInterrupt:
+                raise KeyboardInterrupt
+            except Exception as e:
+                print(f"❌ Connection failed: {e}")
+                print("🔄 Retrying in 1 second...")
+                time.sleep(1)
+                continue
+        
+    except KeyboardInterrupt:
+        print("\n\n⚠️  Keyboard interrupt received")
+        print("🛑 Stopping application...")
+    except Exception as e:
+        print(f"❌ Error: {e}")
+        import traceback
+        traceback.print_exc()
+    finally:
+        # Stop all components
+        print("🔊 Stopping all audio components...")
+        
+        # Stop audio player and verify it's stopped
+        audio_player.stop()
+        if audio_player.is_running():
+            print("⚠️ Warning: Audio player is still running after stop() call")
+        else:
+            print("✅ Audio player stopped successfully")
+        
+        recorder.stop_recording()
+        client.disconnect()
+        print("🔌 Disconnected from server")
+        print("👋 Goodbye!")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(
+        description="VITA Go2 Voice Control Application - Continuous Mode",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""
+Examples:
+  python3 go2_main.py                          # Connect to localhost:8081
+  python3 go2_main.py --server 192.168.1.100   # Connect to remote server
+  python3 go2_main.py -s 192.168.1.100         # Connect to remote server (short form)
+  python3 go2_main.py --port 8080              # Use custom port
+  python3 go2_main.py -s 10.0.0.5 -p 9000      # Custom server and port
+        """
+    )
+    
+    parser.add_argument(
+        '--server', '-s',
+        type=str,
+        default='127.0.0.1',
+        help='Server hostname or IP address (default: 127.0.0.1)'
+    )
+    
+    parser.add_argument(
+        '--port', '-p',
+        type=int,
+        default=8081,
+        help='Server port number (default: 8081)'
+    )
+    
+    parser.add_argument(
+        '--input-gain',
+        type=float,
+        default=0.5,
+        help='Input gain for microphone (0.1-1.0, default: 0.5)'
+    )
+    
+    parser.add_argument(
+        '--device',
+        choices=['default', 'blink500b2'],
+        default='blink500b2',
+        help='Audio input device preference (default: blink500b2)'
+    )
+    
+    parser.add_argument(
+        '--save-recordings',
+        action='store_true',
+        help='Enable saving audio recordings (default: disabled)'
+    )
+    
+    parser.add_argument(
+        '--no-save-recordings',
+        action='store_true',
+        help='Disable saving audio recordings (default: disabled)'
+    )
+    
+    parser.add_argument(
+        '--save-interval',
+        type=int,
+        default=20,
+        help='Recording save interval in seconds (default: 20)'
+    )
+    
+    args = parser.parse_args()
+    
+    # Update global constants based on command line arguments
+    INPUT_GAIN = args.input_gain
+    INPUT_DEVICE_INDEX = args.device
+    RECORDING_SAVE_ENABLED = args.save_recordings and not args.no_save_recordings
+    RECORDING_SAVE_INTERVAL = args.save_interval
+    
+    print(f"🔧 Configuration:")
+    print(f"   Server: {args.server}:{args.port}")
+    print(f"   Input Gain: {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
+    print(f"   Device: {INPUT_DEVICE_INDEX}")
+    print(f"   Save Recordings: {'Yes' if RECORDING_SAVE_ENABLED else 'No'}")
+    if RECORDING_SAVE_ENABLED:
+        print(f"   Save Interval: {RECORDING_SAVE_INTERVAL} seconds")
+    
+    main(server=args.server, port=args.port)
