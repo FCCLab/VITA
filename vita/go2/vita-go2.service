@@ -1,0 +1,50 @@
+[Unit]
+Description=VITA Go2 Voice Control Application
+Documentation=https://github.com/your-repo/vita-go2
+After=network.target sound.target
+Wants=network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=unitree
+Group=unitree
+WorkingDirectory=/home/unitree/vlaa/vita/go2
+ExecStart=/usr/bin/python3 /home/unitree/vlaa/vita/go2/go2_main.py --server 10.1.101.37 --port 8081
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vita-go2
+
+# Environment variables for headless operation
+Environment=DISPLAY=:0
+Environment=SDL_VIDEODRIVER=dummy
+Environment=PYGAME_HIDE_SUPPORT_PROMPT=1
+Environment=MPLBACKEND=Agg
+Environment=QT_QPA_PLATFORM=offscreen
+Environment=ALSA_CARD=0
+Environment=ALSA_DEVICE=0
+Environment=PULSE_RUNTIME_PATH=/tmp/pulse-runtime
+
+# ROS environment variables
+Environment=ROS_LOG_DIR=/home/unitree/vlaa/vita/go2/logs/ros
+Environment=ROS_HOME=/home/unitree/vlaa/vita/go2/logs/ros
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/unitree/vlaa/vita/go2/logs
+ReadWritePaths=/home/unitree/vlaa/vita/go2/recordings
+ReadWritePaths=/home/unitree/.ros
+ReadWritePaths=/tmp
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=1G
+
+[Install]
+WantedBy=multi-user.target
