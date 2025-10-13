@@ -14,6 +14,8 @@ Features:
 - Bidirectional communication with VITA server
 - Multiple test cases support
 - Class-based architecture for better maintainability
+- No X server required (headless operation)
+- NoMachine audio output device support
 
 Usage:
   python3 go2_test.py                                    # Run default test (who-are-you)
@@ -32,17 +34,17 @@ import argparse
 # Import common functions and constants
 from go2_common import (
     # Classes
-    VITASocketIOClient, RingBufferAudioPlayer,
+    VITASocketIOClient, RingBufferAudioPlayer, Go2ROS,
     
     # Audio availability flags
     AUDIO_PLAYBACK_AVAILABLE,
     
     # Constants
-    SAMPLE_RATE, CHUNK_DURATION, CHUNK_SIZE,
+    SAMPLE_RATE, CHUNK_DURATION, CHUNK_SIZE, OUTPUT_DEVICE_INDEX,
     
     # Functions
     load_asset_audio, save_received_text, save_received_audio, 
-    list_available_devices, list_available_speakers
+    list_available_devices, list_available_speakers, find_and_test_nomachine_device
 )
 
 # ============================================================================
@@ -50,7 +52,7 @@ from go2_common import (
 # ============================================================================
 
 # Audio playback using ring buffer (consistent with main application)
-audio_player = RingBufferAudioPlayer()
+audio_player = RingBufferAudioPlayer(buffer_size_seconds=50, output_device_index=OUTPUT_DEVICE_INDEX)  # 50 seconds buffer (10x larger than original 5s)
 
 def start_audio_thread():
     """Start the audio playback thread using ring buffer."""
@@ -68,6 +70,9 @@ def run_test_case_with_client(test_name, audio_filename, client):
     """Run a specific test case with the given audio file using new client class."""
     print(f"\n🤖 Running test case: {test_name}")
     print("=" * 60)
+    
+    # Initialize Go2ROS for robot control
+    go2_ros = Go2ROS()
     
     if AUDIO_PLAYBACK_AVAILABLE:
         print("🔊 Live audio streaming enabled (ring buffer)")
@@ -117,11 +122,11 @@ def run_test_case_with_client(test_name, audio_filename, client):
 
     # Wait for text and audio responses
     if client:
-        success = client.wait_for_responses(inactivity_timeout=10)
+        success = client.wait_for_responses(inactivity_timeout=15)  # Increased timeout for tool execution
     else:
         # Fallback to legacy approach
         from go2_common import wait_for_responses
-        success = wait_for_responses(inactivity_timeout=10)
+        success = wait_for_responses(inactivity_timeout=15)  # Increased timeout for tool execution
     
     # Display results
     print(f"\n📊 Test Case '{test_name}' Results:")
@@ -129,6 +134,7 @@ def run_test_case_with_client(test_name, audio_filename, client):
     print(f"   Audio response: {len(received_data['complete_audio'])} samples")
     print(f"   Robot commands: {len(received_data.get('tool_results', []))}")
     print(f"   Status: {'✅ Success' if success else '⚠️ Timeout'}")
+    
     
     if received_data['complete_text']:
         print(f"\n💬 Text Response:")
@@ -140,6 +146,22 @@ def run_test_case_with_client(test_name, audio_filename, client):
             tool_name = tool_result.get('tool_name', 'unknown')
             message = tool_result.get('message', 'N/A')
             print(f"   • {tool_name}: {message}")
+        
+        # Execute tool commands using Go2ROS
+        print(f"\n🔧 Executing {len(received_data['tool_results'])} robot command(s)...")
+        for tool_result in received_data['tool_results']:
+            tool_name = tool_result.get('tool_name', 'unknown')
+            print(f"🤖 Executing: {tool_name}")
+            
+            # Execute the tool command
+            success, message = go2_ros.execute_tool_command(tool_result)
+            
+            if success:
+                print(f"✅ Command '{tool_name}' executed successfully: {message}")
+            else:
+                print(f"❌ Command '{tool_name}' failed: {message}")
+    else:
+        print(f"\n⚠️ No tool results found in received_data: {received_data}")
     
     # Note: Audio is played in real-time via dedicated playback thread
     
@@ -202,6 +224,17 @@ def main(server='127.0.0.1', port=8081, test_cases=None, list_devices=False, lis
             print("🔊 Listing available audio output devices...")
             list_available_speakers()
             return
+        
+        # Setup audio output device (NoMachine)
+        if OUTPUT_DEVICE_INDEX == 'nomachine':
+            print("\n🔊 Setting up NoMachine audio output device...")
+            result = find_and_test_nomachine_device()
+            if result[0] is None:
+                print("⚠️ Cannot access NoMachine audio device, using default output device")
+            else:
+                output_device_index, output_sample_rate = result
+                print(f"🔊 Using NoMachine audio device (Index: {output_device_index}) at {output_sample_rate}Hz")
+                audio_player.output_device_index = output_device_index
         
         server_url = f'http://{server}:{port}'
         print("="*80)
@@ -356,6 +389,13 @@ Examples:
         help='Show audio system status and exit'
     )
     
+    parser.add_argument(
+        '--output-device',
+        choices=['default', 'nomachine'],
+        default='nomachine',
+        help='Audio output device preference (default: nomachine)'
+    )
+    
     args = parser.parse_args()
     
     # Determine test cases to run
@@ -375,6 +415,9 @@ Examples:
                 test_cases.append(test_case_mapping[test])
             else:
                 test_cases.append(test)
+    
+    # Update global constants based on command line arguments
+    OUTPUT_DEVICE_INDEX = args.output_device
     
     main(server=args.server, port=args.port, test_cases=test_cases, 
          list_devices=args.list_devices, list_speakers=args.list_speakers, 

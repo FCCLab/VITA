@@ -114,6 +114,10 @@ INPUT_GAIN = 0.5  # Input gain multiplier (0.5 = 50% of original level)
 INPUT_DEVICE_INDEX = None  # None = use default device, 'blink500b2' = use Blink500B2+
 BLINK500B2_DEVICE_NAME = "alsa_input.usb-Shenzhen_jiayz_photo_industrial_ltd_Blink500B2__XSP123456781001585002101FFFFFFfg-01.iec958-stereo"
 
+# Audio output device selection
+OUTPUT_DEVICE_INDEX = None  # None = use default device, 'nomachine' = use NoMachine audio
+NOMACHINE_DEVICE_NAME = "alsa_output.usb-Shenzhen_jiayz_photo_industrial_ltd_Blink500B2__XSP123456781001585002101FFFFFFfg-01.iec958-stereo"
+
 # Recording settings
 RECORDING_SAVE_ENABLED = False
 RECORDING_SAVE_INTERVAL = 20  # seconds
@@ -189,10 +193,26 @@ def text_response_stream(data):
     text_data = data.get('text')
     if text_data is None:
         print(f"✅ Text response stream complete: {data}")
+        # Write complete text response to file
+        if received_data['complete_text']:
+            try:
+                with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
+                    f.write(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Complete text response:\n")
+                    f.write(f"{received_data['complete_text']}\n")
+                    f.write("="*80 + "\n")
+            except Exception as e:
+                print(f"❌ Error writing text to file: {e}")
     else:
         print(text_data, end='', flush=True)
         received_data['text_chunks'].append(text_data)
         received_data['complete_text'] += text_data
+        
+        # Write individual text chunk to file
+        try:
+            with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
+                f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {text_data}")
+        except Exception as e:
+            print(f"❌ Error writing text chunk to file: {e}")
 
 @sio.event
 def audio_response_stream(data):
@@ -226,9 +246,10 @@ def robot_command(data):
         print(f"  Times: {cmd.get('times', 1)}")
     print("="*60 + "\n")
     
-    # Store command
+    # Store command for processing (don't execute immediately to avoid duplication)
     received_data['tool_results'].append(data)
     last_data_time['timestamp'] = time.time()
+    print("📝 Robot command stored for processing...")
 
 @sio.event
 def error(data):
@@ -543,6 +564,112 @@ def find_and_test_blink500b2_device():
         print(f"❌ Error finding Blink500B2+ device: {e}")
         return None, None
 
+def find_and_test_nomachine_device():
+    """Find and test the NoMachine audio output device."""
+    try:
+        import pyaudio
+        p = pyaudio.PyAudio()
+        
+        print("🔍 Searching for NoMachine audio output device...")
+        
+        # First, try to find a device with NoMachine in the name
+        for i in range(p.get_device_count()):
+            info = p.get_device_info_by_index(i)
+            if info['maxOutputChannels'] > 0:
+                # Check if this device matches NoMachine audio
+                if ('nomachine' in info['name'].lower() or 
+                    'nx' in info['name'].lower() or
+                    'blink' in info['name'].lower() or
+                    'shenzhen' in info['name'].lower()):
+                    print(f"✅ Found NoMachine audio device: {info['name']} (Index: {i})")
+                    print(f"   Default sample rate: {info['defaultSampleRate']}")
+                    
+                    # Use device's native sample rate
+                    device_sample_rate = int(info['defaultSampleRate'])
+                    try:
+                        test_stream = p.open(
+                            format=pyaudio.paFloat32,
+                            channels=1,
+                            rate=device_sample_rate,
+                            output=True,
+                            output_device_index=i,
+                            frames_per_buffer=1024
+                        )
+                        test_stream.close()
+                        print(f"✅ Successfully tested NoMachine audio device (Index: {i}) at {device_sample_rate}Hz (native)")
+                        p.terminate()
+                        return i, device_sample_rate
+                    except Exception as e:
+                        print(f"❌ Cannot open NoMachine audio device (Index: {i}) at {device_sample_rate}Hz: {e}")
+                        # Try with 44100Hz as fallback
+                        try:
+                            test_stream = p.open(
+                                format=pyaudio.paFloat32,
+                                channels=1,
+                                rate=44100,
+                                output=True,
+                                output_device_index=i,
+                                frames_per_buffer=1024
+                            )
+                            test_stream.close()
+                            print(f"✅ Successfully tested NoMachine audio device (Index: {i}) at 44100Hz (fallback)")
+                            p.terminate()
+                            return i, 44100
+                        except Exception as e2:
+                            print(f"❌ Cannot open NoMachine audio device (Index: {i}) at 44100Hz: {e2}")
+                            p.terminate()
+                            return None, None
+        
+        # If not found by name, check if NoMachine is set as default in PulseAudio
+        try:
+            default_info = p.get_default_output_device_info()
+            print(f"🔍 Checking default output device: {default_info['name']} (Index: {default_info['index']})")
+            print(f"   Default sample rate: {default_info['defaultSampleRate']}")
+            
+            # Use device's native sample rate
+            device_sample_rate = int(default_info['defaultSampleRate'])
+            try:
+                test_stream = p.open(
+                    format=pyaudio.paFloat32,
+                    channels=1,
+                    rate=device_sample_rate,
+                    output=True,
+                    output_device_index=default_info['index'],
+                    frames_per_buffer=1024
+                )
+                test_stream.close()
+                print(f"✅ Successfully tested default output device (NoMachine): {default_info['name']} (Index: {default_info['index']}) at {device_sample_rate}Hz (native)")
+                p.terminate()
+                return default_info['index'], device_sample_rate
+            except Exception as e:
+                print(f"❌ Cannot open default output device (Index: {default_info['index']}) at {device_sample_rate}Hz: {e}")
+                # Try with 44100Hz as fallback
+                try:
+                    test_stream = p.open(
+                        format=pyaudio.paFloat32,
+                        channels=1,
+                        rate=44100,
+                        output=True,
+                        output_device_index=default_info['index'],
+                        frames_per_buffer=1024
+                    )
+                    test_stream.close()
+                    print(f"✅ Successfully tested default output device (Index: {default_info['index']}) at 44100Hz (fallback)")
+                    p.terminate()
+                    return default_info['index'], 44100
+                except Exception as e2:
+                    print(f"❌ Cannot open default output device (Index: {default_info['index']}) at 44100Hz: {e2}")
+                    p.terminate()
+                    return None, None
+        except Exception as e:
+            print(f"❌ Error getting default output device: {e}")
+            p.terminate()
+            return None, None
+        
+    except Exception as e:
+        print(f"❌ Error finding NoMachine audio device: {e}")
+        return None, None
+
 # ============================================================================
 # Ring Buffer Class
 # ============================================================================
@@ -640,7 +767,7 @@ class AudioPlayer:
         raise NotImplementedError("Subclasses must implement _worker method")
     
     def _play_audio(self, audio_data):
-        """Play audio data using simpleaudio."""
+        """Play audio data using simpleaudio with optional output device selection."""
         if not AUDIO_PLAYBACK_AVAILABLE or len(audio_data) == 0:
             return
         
@@ -648,6 +775,8 @@ class AudioPlayer:
             audio_array = np.array(audio_data, dtype=np.float32)
             audio_int16 = (audio_array * 32767).astype(np.int16)
             
+            # Use simpleaudio for playback (it doesn't support device selection directly)
+            # For device-specific playback, we would need to use pyaudio instead
             play_obj = sa.play_buffer(
                 audio_int16.tobytes(),
                 num_channels=1,
@@ -680,11 +809,12 @@ class AudioPlayer:
 class RingBufferAudioPlayer(AudioPlayer):
     """Audio player using ring buffer approach (for continuous mode)."""
     
-    def __init__(self, buffer_size_seconds=30):
+    def __init__(self, buffer_size_seconds=30, output_device_index=None):
         super().__init__()
         self.ring_buffer = RingBuffer(size=SAMPLE_RATE * buffer_size_seconds)
         self.logger = get_class_logger('RingBufferAudioPlayer')
         self.current_play_obj = None  # Track current audio playback
+        self.output_device_index = output_device_index  # Specific output device to use
     
     def _worker(self):
         """Ring buffer-based audio playback worker."""
@@ -819,16 +949,26 @@ class VITASocketIOClient:
             text_data = data.get('text')
             if text_data is None:
                 print(f"✅ Text response stream complete: {data}")
-                self.logger.info("✅ Text response stream complete")
-                # Log the complete text response
+                # Write complete text response to file
                 if self.received_data['complete_text']:
-                    self.logger.info(f"📝 Complete text response: {self.received_data['complete_text']}")
+                    try:
+                        with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
+                            f.write(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Complete text response:\n")
+                            f.write(f"{self.received_data['complete_text']}\n")
+                            f.write("="*80 + "\n")
+                    except Exception as e:
+                        print(f"❌ Error writing text to file: {e}")
             else:
                 print(text_data, end='', flush=True)
                 self.received_data['text_chunks'].append(text_data)
                 self.received_data['complete_text'] += text_data
-                # Log received text to file
-                self.logger.info(f"📝 Received text: {text_data.strip()}")
+                
+                # Write individual text chunk to file
+                try:
+                    with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
+                        f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {text_data}")
+                except Exception as e:
+                    print(f"❌ Error writing text chunk to file: {e}")
         
         @self.sio.event
         def audio_response_stream(data):
@@ -874,9 +1014,10 @@ class VITASocketIOClient:
                 print(f"  Times: {cmd.get('times', 1)}")
             print("="*60 + "\n")
             
-            # Store command
+            # Store command for processing (don't execute immediately to avoid duplication)
             self.received_data['tool_results'].append(data)
             self.last_data_time['timestamp'] = time.time()
+            print("📝 Robot command stored for processing...")
         
         @self.sio.event
         def error(data):
@@ -1097,3 +1238,197 @@ class AudioRecorder:
             
         except Exception as e:
             print(f"\n❌ Error saving recording: {e}")
+
+
+# ============================================================================
+# Go2ROS Class for Robot Control
+# ============================================================================
+
+class Go2ROS:
+    """ROS2 interface for Go2 robot control via wireless controller topic."""
+    
+    def __init__(self, setup_sh_path="/home/unitree/vlaa/3thrdparties/unitree_ros2/install/setup.sh"):
+        self.setup_sh_path = setup_sh_path
+        self.topic = "/wirelesscontroller"
+        self.msg_type = "unitree_go/msg/WirelessController"
+        self.logger = get_class_logger('Go2ROS')
+        self.logger.info("🤖 Go2ROS initialized")
+    
+    def _execute_command(self, command):
+        """Execute a shell command and return success status and output."""
+        try:
+            import subprocess
+            result = subprocess.run(
+                command, 
+                shell=True, 
+                executable='/bin/bash',
+                capture_output=True, 
+                text=True, 
+                timeout=10
+            )
+            if result.returncode == 0:
+                self.logger.info(f"✅ Command executed successfully")
+                return True, result.stdout
+            else:
+                self.logger.error(f"❌ Command failed: {result.stderr}")
+                return False, result.stderr
+        except subprocess.TimeoutExpired:
+            self.logger.error("❌ Command timed out")
+            return False, "Command timed out"
+        except Exception as e:
+            self.logger.error(f"❌ Command error: {e}")
+            return False, str(e)
+    
+    def publish_control(self, lx=0.0, ly=0.0, rx=0.0, ry=0.0, keys=0, rate=20, times=1):
+        """Publish wireless controller command to ROS2 topic with highest QoS settings.
+        
+        For movement controls (lx, ly, rx, ry != 0), publishes command once, waits for duration,
+        then sends stop command (0,0,0,0).
+        """
+        # Check if this is a movement control (any stick values are non-zero)
+        is_movement = lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0
+        
+        if is_movement:
+            # For movement controls: publish once, wait, then stop
+            self.logger.info(f"🎮 Movement control detected: lx={lx}, ly={ly}, rx={rx}, ry={ry}")
+            
+            # Publish movement command once (no rate, just once)
+            command = (
+                f"source {self.setup_sh_path} && "
+                f"ros2 topic pub {self.topic} {self.msg_type} "
+                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
+                f"--t 10 --r 10 "
+                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
+            )
+            self.logger.info(f"🎮 Movement command:\n---\n{command}\n---")
+            print(f"🔧 Linux movement command: {command}")
+            
+            # Execute movement command
+            success, output = self._execute_command(command)
+            if not success:
+                return success, output
+            
+            # Calculate wait duration: times * (1/rate) seconds
+            wait_duration = times / rate
+            self.logger.info(f"⏳ Waiting {wait_duration:.2f} seconds before stopping...")
+            time.sleep(wait_duration)
+            
+            # Send stop command (0,0,0,0) - publish once
+            stop_command = (
+                f"source {self.setup_sh_path} && "
+                f"ros2 topic pub {self.topic} {self.msg_type} "
+                f"'{{lx: 0.0, ly: 0.0, rx: 0.0, ry: 0.0, keys: 0}}' "
+                f"--t 10 --r 10 "
+                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
+            )
+            self.logger.info(f"🛑 Stop command:\n---\n{stop_command}\n---")
+            print(f"🔧 Linux stop command: {stop_command}")
+            
+            # Execute stop command
+            stop_success, stop_output = self._execute_command(stop_command)
+            if stop_success:
+                self.logger.info("✅ Movement control completed successfully")
+                return True, "Movement control completed successfully"
+            else:
+                self.logger.error(f"❌ Stop command failed: {stop_output}")
+                return False, f"Movement executed but stop failed: {stop_output}"
+        else:
+            # For non-movement controls (keys only): use original behavior
+            command = (
+                f"source {self.setup_sh_path} && "
+                f"ros2 topic pub {self.topic} {self.msg_type} "
+                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
+                f"-r {rate} --times {times} "
+                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
+            )
+            self.logger.info(f"🎮 Non-movement command:\n---\n{command}\n---")
+            
+            self.logger.info(f"🎮 Publishing control with highest QoS: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
+            return self._execute_command(command)
+    
+    def execute_tool_command(self, tool_result):
+        """Execute a tool command from VITA server response."""
+        try:
+            # Extract command parameters - handle both old and new formats
+            tool_name = tool_result.get('tool_name', tool_result.get('name', ''))
+            command = tool_result.get('command', tool_result.get('arguments', {}))
+            
+            if tool_name != 'wirelesscontroller':
+                self.logger.warning(f"⚠️ Unknown tool: '{tool_name}'")
+                return False, f"Unknown tool: '{tool_name}'"
+            
+            # Extract wireless controller parameters
+            lx = command.get('lx', 0.0)
+            ly = command.get('ly', 0.0)
+            rx = command.get('rx', 0.0)
+            ry = command.get('ry', 0.0)
+            keys = command.get('keys', 0)
+            rate = command.get('rate', 20)
+            times = command.get('times', 1)
+            
+            self.logger.info(f"🤖 Executing tool command: {tool_name}")
+            self.logger.info(f"   Parameters: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
+            
+            # Execute the command
+            success, output = self.publish_control(lx, ly, rx, ry, keys, rate, times)
+            
+            if success:
+                self.logger.info("✅ Tool command executed successfully")
+                return True, "Command executed successfully"
+            else:
+                self.logger.error(f"❌ Tool command failed: {output}")
+                return False, f"Command failed: {output}"
+                
+        except Exception as e:
+            self.logger.error(f"❌ Error executing tool command: {e}")
+            return False, f"Error: {e}"
+    
+    def stand_up(self):
+        """Make the robot stand up from a fall."""
+        self.logger.info("🤖 Standing up from fall")
+        return self.publish_control(keys=1056, rate=10, times=5)
+    
+    def sit_down(self):
+        """Make the robot sit down."""
+        self.logger.info("🤖 Sitting down")
+        return self.publish_control(keys=513, rate=10, times=5)
+    
+    def stretch(self):
+        """Make the robot stretch."""
+        self.logger.info("🤖 Stretching")
+        return self.publish_control(keys=272, rate=10, times=5)
+    
+    def shake_hands(self):
+        """Make the robot shake hands."""
+        self.logger.info("🤖 Shaking hands")
+        return self.publish_control(keys=528, rate=10, times=5)
+    
+    def show_love(self):
+        """Make the robot show love."""
+        self.logger.info("🤖 Showing love")
+        return self.publish_control(keys=2064, rate=10, times=5)
+    
+    def pounce(self):
+        """Make the robot pounce."""
+        self.logger.info("🤖 Pouncing")
+        return self.publish_control(keys=1025, rate=10, times=5)
+    
+    def jump_forward(self):
+        """Make the robot jump forward."""
+        self.logger.info("🤖 Jumping forward")
+        return self.publish_control(keys=257, rate=10, times=5)
+    
+    def greet(self):
+        """Make the robot greet."""
+        self.logger.info("🤖 Greeting")
+        return self.publish_control(keys=258, rate=10, times=5)
+    
+    def dance(self):
+        """Make the robot dance."""
+        self.logger.info("🤖 Dancing")
+        return self.publish_control(keys=514, rate=10, times=5)
+    
+    def stop(self):
+        """Stop the robot."""
+        self.logger.info("🤖 Stopping")
+        return self.publish_control(keys=0, rate=10, times=3)

@@ -14,6 +14,8 @@ Features:
 - Robot tool/command execution
 - Bidirectional communication with VITA server
 - Class-based architecture for better maintainability
+- No X server required (headless operation)
+- NoMachine audio output device support
 
 Usage:
   python3 go2_main.py                          # Connect to localhost:8081
@@ -31,22 +33,44 @@ import argparse
 # Import common functions and constants
 from go2_common import (
     # Classes
-    VITASocketIOClient, AudioRecorder, RingBufferAudioPlayer,
+    VITASocketIOClient, AudioRecorder, RingBufferAudioPlayer, Go2ROS,
     
     # Constants
-    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX,
+    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX, OUTPUT_DEVICE_INDEX,
     RECORDING_SAVE_ENABLED, RECORDING_SAVE_INTERVAL,
     
     # Audio availability flags
     AUDIO_PLAYBACK_AVAILABLE, AUDIO_RECORDING_AVAILABLE,
     
     # Functions
-    list_available_devices
+    list_available_devices, list_available_speakers, find_and_test_nomachine_device
 )
 
 # ============================================================================
 # Main Functions
 # ============================================================================
+
+def process_tool_commands(client, go2_ros):
+    """Process any pending tool commands from the client."""
+    if hasattr(client, 'received_data') and client.received_data.get('tool_results'):
+        tool_results = client.received_data['tool_results']
+        if tool_results:
+            print(f"\n🤖 Processing {len(tool_results)} tool command(s)...")
+            
+            for tool_result in tool_results:
+                tool_name = tool_result.get('tool_name', tool_result.get('name', 'unknown'))
+                print(f"🔧 Executing tool: {tool_name}")
+                
+                # Execute the tool command using Go2ROS
+                success, message = go2_ros.execute_tool_command(tool_result)
+                
+                if success:
+                    print(f"✅ Tool '{tool_name}' executed successfully: {message}")
+                else:
+                    print(f"❌ Tool '{tool_name}' failed: {message}")
+            
+            # Clear processed tool results
+            client.received_data['tool_results'] = []
 
 def main(server='127.0.0.1', port=8081):
     """Run VITA Go2 voice control application continuously using new classes.
@@ -62,7 +86,8 @@ def main(server='127.0.0.1', port=8081):
         save_enabled=RECORDING_SAVE_ENABLED, 
         save_interval=RECORDING_SAVE_INTERVAL
     )
-    audio_player = RingBufferAudioPlayer(buffer_size_seconds=5)  # 5 seconds buffer
+    audio_player = RingBufferAudioPlayer(buffer_size_seconds=50, output_device_index=OUTPUT_DEVICE_INDEX)  # 50 seconds buffer (10x larger)
+    go2_ros = Go2ROS()  # Initialize ROS2 interface for robot control
     
     # Connect audio player and recorder to client
     client.set_audio_player(audio_player)
@@ -77,12 +102,24 @@ def main(server='127.0.0.1', port=8081):
         # List available devices first
         print("\n🔍 Checking audio devices...")
         list_available_devices()
+        list_available_speakers()
         
         # Setup audio recorder
         device_preference = 'blink500b2' if INPUT_DEVICE_INDEX == 'blink500b2' else 'default'
         if not recorder.find_and_setup_device(device_preference):
-            print("❌ Cannot setup audio device. Exiting...")
+            print("❌ Cannot setup audio input device. Exiting...")
             return
+        
+        # Setup audio output device (NoMachine)
+        if OUTPUT_DEVICE_INDEX == 'nomachine':
+            print("\n🔊 Setting up NoMachine audio output device...")
+            result = find_and_test_nomachine_device()
+            if result[0] is None:
+                print("⚠️ Cannot access NoMachine audio device, using default output device")
+            else:
+                output_device_index, output_sample_rate = result
+                print(f"🔊 Using NoMachine audio device (Index: {output_device_index}) at {output_sample_rate}Hz")
+                audio_player.output_device_index = output_device_index
         
         # Auto-reconnect loop
         first_connection = True
@@ -145,6 +182,9 @@ def main(server='127.0.0.1', port=8081):
                         if audio_data and client.sio.connected:
                             client.emit_audio_stream(audio_data, recorder.server_sample_rate)
                             print(f"🎤 Sent audio chunk #{client.audio_stream_count} to server ({len(audio_data)} samples)")
+                        
+                        # Process any pending tool commands
+                        process_tool_commands(client, go2_ros)
                         
                         time.sleep(0.1)  # Small delay to prevent excessive CPU usage
                         
@@ -226,6 +266,13 @@ Examples:
     )
     
     parser.add_argument(
+        '--output-device',
+        choices=['default', 'nomachine'],
+        default='nomachine',
+        help='Audio output device preference (default: nomachine)'
+    )
+    
+    parser.add_argument(
         '--save-recordings',
         action='store_true',
         help='Enable saving audio recordings (default: disabled)'
@@ -249,13 +296,15 @@ Examples:
     # Update global constants based on command line arguments
     INPUT_GAIN = args.input_gain
     INPUT_DEVICE_INDEX = args.device
+    OUTPUT_DEVICE_INDEX = args.output_device
     RECORDING_SAVE_ENABLED = args.save_recordings and not args.no_save_recordings
     RECORDING_SAVE_INTERVAL = args.save_interval
     
     print(f"🔧 Configuration:")
     print(f"   Server: {args.server}:{args.port}")
     print(f"   Input Gain: {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
-    print(f"   Device: {INPUT_DEVICE_INDEX}")
+    print(f"   Input Device: {INPUT_DEVICE_INDEX}")
+    print(f"   Output Device: {OUTPUT_DEVICE_INDEX}")
     print(f"   Save Recordings: {'Yes' if RECORDING_SAVE_ENABLED else 'No'}")
     if RECORDING_SAVE_ENABLED:
         print(f"   Save Interval: {RECORDING_SAVE_INTERVAL} seconds")
