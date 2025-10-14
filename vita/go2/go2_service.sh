@@ -84,20 +84,24 @@ create_directories() {
     # Create logs directory
     mkdir -p "$SCRIPT_DIR/logs"
     chown unitree:unitree "$SCRIPT_DIR/logs" 2>/dev/null || true
+    chmod 755 "$SCRIPT_DIR/logs"
     
     # Create ROS logs directory
     mkdir -p "$SCRIPT_DIR/logs/ros"
     chown unitree:unitree "$SCRIPT_DIR/logs/ros" 2>/dev/null || true
+    chmod 755 "$SCRIPT_DIR/logs/ros"
     
     # Create recordings directory
     mkdir -p "$SCRIPT_DIR/recordings"
     chown unitree:unitree "$SCRIPT_DIR/recordings" 2>/dev/null || true
+    chmod 755 "$SCRIPT_DIR/recordings"
     
     # Create pulse runtime directory
     mkdir -p /tmp/pulse-runtime
     chown unitree:unitree /tmp/pulse-runtime 2>/dev/null || true
+    chmod 755 /tmp/pulse-runtime
     
-    print_success "Directories created"
+    print_success "Directories created with proper permissions"
 }
 
 # Function to install the service
@@ -122,6 +126,20 @@ install_service() {
     fi
 }
 
+# Function to setup log rotation
+setup_log_rotation() {
+    print_status "Setting up log rotation..."
+    
+    # Check if logrotate config exists
+    if [[ -f "$SCRIPT_DIR/vita-go2-logrotate.conf" ]]; then
+        # Copy logrotate config to system directory
+        cp "$SCRIPT_DIR/vita-go2-logrotate.conf" "/etc/logrotate.d/vita-go2"
+        print_success "Log rotation configured"
+    else
+        print_warning "Log rotation config not found, skipping..."
+    fi
+}
+
 # Function to configure the service
 configure_service() {
     print_status "Configuring service..."
@@ -129,6 +147,12 @@ configure_service() {
     # Update the service file with correct paths
     sed -i "s|/home/unitree/vlaa/vita/go2|$SCRIPT_DIR|g" "$SERVICE_PATH"
     sed -i "s|/usr/bin/python3|$PYTHON_PATH|g" "$SERVICE_PATH"
+    
+    # Ensure startup script is executable
+    if [[ -f "$SCRIPT_DIR/start_vita_go2.sh" ]]; then
+        chmod +x "$SCRIPT_DIR/start_vita_go2.sh"
+        print_status "Startup script permissions updated"
+    fi
     
     # Reload systemd after configuration changes
     systemctl daemon-reload
@@ -178,10 +202,15 @@ show_usage() {
     echo "  sudo systemctl enable $SERVICE_NAME    # Enable service on boot (already enabled)"
     echo "  sudo systemctl disable $SERVICE_NAME   # Disable service on boot"
     echo ""
+    print_status "Logging commands:"
     echo "  journalctl -u $SERVICE_NAME -f         # Follow service logs"
     echo "  journalctl -u $SERVICE_NAME --since today  # Show today's logs"
+    echo "  tail -f $SCRIPT_DIR/logs/Go2Main.log   # Follow main application logs"
+    echo "  tail -f $SCRIPT_DIR/logs/Go2ROS.log    # Follow robot control logs"
+    echo "  tail -f $SCRIPT_DIR/logs/*.log         # Follow all application logs"
     echo ""
     print_status "Configuration file: $SERVICE_PATH"
+    print_status "Log files location: $SCRIPT_DIR/logs/"
     print_status "Service will start automatically on boot"
 }
 
@@ -216,6 +245,7 @@ main() {
     check_root
     check_prerequisites
     create_directories
+    setup_log_rotation
     install_service
     configure_service
     start_service

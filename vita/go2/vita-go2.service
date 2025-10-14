@@ -10,13 +10,10 @@ Type=simple
 User=unitree
 Group=unitree
 WorkingDirectory=/home/unitree/vlaa/vita/go2
-ExecStart=/bin/bash -c "source /home/unitree/vlaa/3thrdparties/unitree_ros2/install/setup.sh && /usr/bin/python3 /home/unitree/vlaa/vita/go2/go2_main.py --server 10.1.101.37 --port 8081"
+ExecStart=/home/unitree/vlaa/vita/go2/start_vita_go2.sh
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=always
 RestartSec=5
-StandardOutput=journal
-StandardError=journal
-SyslogIdentifier=vita-go2
 
 # Environment variables for headless operation
 Environment=DISPLAY=:0
@@ -38,6 +35,11 @@ Environment=COLCON_PREFIX_PATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/inst
 Environment=LD_LIBRARY_PATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_go/lib:/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_api/lib
 Environment=PYTHONPATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_go/local/lib/python3.10/dist-packages:/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_api/local/lib/python3.10/dist-packages
 
+# Logging environment variables
+Environment=PYTHONUNBUFFERED=1
+Environment=LOG_LEVEL=INFO
+Environment=LOG_DIR=/home/unitree/vlaa/vita/go2/logs
+
 # Security settings
 NoNewPrivileges=true
 PrivateTmp=true
@@ -47,6 +49,12 @@ ReadWritePaths=/home/unitree/vlaa/vita/go2/logs
 ReadWritePaths=/home/unitree/vlaa/vita/go2/recordings
 ReadWritePaths=/home/unitree/.ros
 ReadWritePaths=/tmp
+ReadWritePaths=/var/log
+
+# Logging settings
+StandardOutput=journal+console
+StandardError=journal+console
+SyslogIdentifier=vita-go2
 
 # Resource limits
 LimitNOFILE=65536

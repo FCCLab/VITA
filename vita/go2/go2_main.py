@@ -45,15 +45,19 @@ from go2_common import (
     AUDIO_PLAYBACK_AVAILABLE, AUDIO_RECORDING_AVAILABLE,
     
     # Functions
-    list_available_devices, list_available_speakers, find_and_test_nomachine_device
+    list_available_devices, list_available_speakers, find_and_test_nomachine_device,
+    get_class_logger
 )
 
 # Global variables for cleanup
 _go2_ros_instance = None
 
+# Initialize logger for main application
+logger = get_class_logger('Go2Main')
+
 def signal_handler(signum, frame):
     """Handle shutdown signals gracefully."""
-    print(f"\n⚠️ Received signal {signum}, shutting down gracefully...")
+    logger.warning(f"⚠️ Received signal {signum}, shutting down gracefully...")
     if _go2_ros_instance:
         _go2_ros_instance.cleanup()
     sys.exit(0)
@@ -71,22 +75,22 @@ def process_tool_commands(client, go2_ros):
     if hasattr(client, 'received_data') and client.received_data.get('tool_results'):
         tool_results = client.received_data['tool_results']
         if tool_results:
-            print(f"\n🤖 Processing {len(tool_results)} tool command(s)...")
+            logger.info(f"🤖 Processing {len(tool_results)} tool command(s)...")
             
             for tool_result in tool_results:
                 tool_name = tool_result.get('tool_name', tool_result.get('name', 'unknown'))
-                print(f"🔧 Executing tool: {tool_name}")
+                logger.info(f"🔧 Executing tool: {tool_name}")
                 
                 # Execute the tool command using Go2ROS
                 success, message = go2_ros.execute_tool_command(tool_result)
                 
                 if success:
-                    print(f"✅ Tool '{tool_name}' executed successfully: {message}")
+                    logger.info(f"✅ Tool '{tool_name}' executed successfully: {message}")
                 else:
-                    print(f"❌ Tool '{tool_name}' failed: {message}")
-            
-            # Clear processed tool results
-            client.received_data['tool_results'] = []
+                    logger.error(f"❌ Tool '{tool_name}' failed: {message}")
+                
+                # Clear processed tool results
+                client.received_data['tool_results'] = []
 
 def main(server='127.0.0.1', port=8081):
     """Run VITA Go2 voice control application continuously using new classes.
@@ -114,30 +118,30 @@ def main(server='127.0.0.1', port=8081):
     
     try:
         server_url = f'http://{server}:{port}'
-        print("="*80)
-        print("🚀 VITA Go2 Voice Control Application - Continuous Mode (Class-based)")
-        print("="*80)
+        logger.info("="*80)
+        logger.info("🚀 VITA Go2 Voice Control Application - Continuous Mode (Class-based)")
+        logger.info("="*80)
         
         # List available devices first
-        print("\n🔍 Checking audio devices...")
+        logger.info("🔍 Checking audio devices...")
         list_available_devices()
         list_available_speakers()
         
         # Setup audio recorder
         device_preference = 'blink500b2' if INPUT_DEVICE_INDEX == 'blink500b2' else 'default'
         if not recorder.find_and_setup_device(device_preference):
-            print("❌ Cannot setup audio input device. Exiting...")
+            logger.error("❌ Cannot setup audio input device. Exiting...")
             return
         
         # Setup audio output device (NoMachine)
         if OUTPUT_DEVICE_INDEX == 'nomachine':
-            print("\n🔊 Setting up NoMachine audio output device...")
+            logger.info("🔊 Setting up NoMachine audio output device...")
             result = find_and_test_nomachine_device()
             if result[0] is None:
-                print("⚠️ Cannot access NoMachine audio device, using default output device")
+                logger.warning("⚠️ Cannot access NoMachine audio device, using default output device")
             else:
                 output_device_index, output_sample_rate = result
-                print(f"🔊 Using NoMachine audio device (Index: {output_device_index}) at {output_sample_rate}Hz")
+                logger.info(f"🔊 Using NoMachine audio device (Index: {output_device_index}) at {output_sample_rate}Hz")
                 audio_player.output_device_index = output_device_index
         
         # Auto-reconnect loop
@@ -147,31 +151,31 @@ def main(server='127.0.0.1', port=8081):
         while True:
             try:
                 if not first_connection:
-                    print(f"🔄 Attempting to reconnect to {server_url}...")
+                    logger.info(f"🔄 Attempting to reconnect to {server_url}...")
                 else:
-                    print(f"\n🔌 Connecting to VITA server at {server_url}...")
+                    logger.info(f"🔌 Connecting to VITA server at {server_url}...")
                     first_connection = False
                 
                 client.connect(server_url)
-                print("✅ Connected successfully!")
+                logger.info("✅ Connected successfully!")
                 
                 # Start threads only on first connection
                 if not threads_started:
-                    print("\n" + "="*80)
-                    print("💬 Application is now running continuously")
-                    print("🎤 Recording thread: Continuously streams microphone audio to server")
-                    print("🔊 Playback thread: Continuously plays audio responses from server")
-                    print("🔄 Auto-reconnect: Will retry connection every 1 second if disconnected")
-                    print("⌨️  Press Ctrl+C to stop")
-                    print("="*80 + "\n")
+                    logger.info("="*80)
+                    logger.info("💬 Application is now running continuously")
+                    logger.info("🎤 Recording thread: Continuously streams microphone audio to server")
+                    logger.info("🔊 Playback thread: Continuously plays audio responses from server")
+                    logger.info("🔄 Auto-reconnect: Will retry connection every 1 second if disconnected")
+                    logger.info("⌨️  Press Ctrl+C to stop")
+                    logger.info("="*80)
                     
                     # Show recording save status
                     if RECORDING_SAVE_ENABLED:
-                        print(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
+                        logger.info(f"💾 Audio files will be saved every {RECORDING_SAVE_INTERVAL} seconds")
                     else:
-                        print("💾 Audio recording save is disabled")
+                        logger.info("💾 Audio recording save is disabled")
                     
-                    print("🔊 Starting continuous audio threads...")
+                    logger.info("🔊 Starting continuous audio threads...")
                     
                     # Start audio player
                     if AUDIO_PLAYBACK_AVAILABLE:
@@ -180,27 +184,27 @@ def main(server='127.0.0.1', port=8081):
                     # Start recording
                     if AUDIO_RECORDING_AVAILABLE:
                         if recorder.start_recording():
-                            print("🎤 Recording started successfully")
+                            logger.info("🎤 Recording started successfully")
                         else:
-                            print("❌ Failed to start recording")
+                            logger.error("❌ Failed to start recording")
                     
                     threads_started = True
                 else:
-                    print("🔄 Reconnected successfully!")
+                    logger.info("🔄 Reconnected successfully!")
                 
                 # Keep the application running while connected
                 try:
                     while True:
                         # Check if connection is lost
                         if client.connection_lost:
-                            print("🔌 Connection lost, attempting to reconnect...")
+                            logger.warning("🔌 Connection lost, attempting to reconnect...")
                             break
                         
                         # Read audio chunk and stream to server
                         audio_data = recorder.read_audio_chunk()
                         if audio_data and client.sio.connected:
                             client.emit_audio_stream(audio_data, recorder.server_sample_rate)
-                            print(f"🎤 Sent audio chunk #{client.audio_stream_count} to server ({len(audio_data)} samples)")
+                            logger.info(f"🎤 Sent audio chunk #{client.audio_stream_count} to server ({len(audio_data)} samples)")
                         
                         # Process any pending tool commands
                         process_tool_commands(client, go2_ros)
@@ -213,38 +217,38 @@ def main(server='127.0.0.1', port=8081):
             except KeyboardInterrupt:
                 raise KeyboardInterrupt
             except Exception as e:
-                print(f"❌ Connection failed: {e}")
-                print("🔄 Retrying in 1 second...")
+                logger.error(f"❌ Connection failed: {e}")
+                logger.info("🔄 Retrying in 1 second...")
                 time.sleep(1)
                 continue
         
     except KeyboardInterrupt:
-        print("\n\n⚠️  Keyboard interrupt received")
-        print("🛑 Stopping application...")
+        logger.warning("⚠️  Keyboard interrupt received")
+        logger.info("🛑 Stopping application...")
     except Exception as e:
-        print(f"❌ Error: {e}")
+        logger.error(f"❌ Error: {e}")
         import traceback
         traceback.print_exc()
     finally:
         # Stop all components
-        print("🔊 Stopping all audio components...")
+        logger.info("🔊 Stopping all audio components...")
         
         # Stop audio player and verify it's stopped
         audio_player.stop()
         if audio_player.is_running():
-            print("⚠️ Warning: Audio player is still running after stop() call")
+            logger.warning("⚠️ Warning: Audio player is still running after stop() call")
         else:
-            print("✅ Audio player stopped successfully")
+            logger.info("✅ Audio player stopped successfully")
         
         recorder.stop_recording()
         client.disconnect()
-        print("🔌 Disconnected from server")
+        logger.info("🔌 Disconnected from server")
         
         # Clean up Go2ROS resources
         go2_ros.cleanup()
-        print("🤖 Go2ROS cleanup completed")
+        logger.info("🤖 Go2ROS cleanup completed")
         
-        print("👋 Goodbye!")
+        logger.info("👋 Goodbye!")
 
 
 if __name__ == "__main__":
@@ -324,13 +328,13 @@ Examples:
     RECORDING_SAVE_ENABLED = args.save_recordings and not args.no_save_recordings
     RECORDING_SAVE_INTERVAL = args.save_interval
     
-    print(f"🔧 Configuration:")
-    print(f"   Server: {args.server}:{args.port}")
-    print(f"   Input Gain: {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
-    print(f"   Input Device: {INPUT_DEVICE_INDEX}")
-    print(f"   Output Device: {OUTPUT_DEVICE_INDEX}")
-    print(f"   Save Recordings: {'Yes' if RECORDING_SAVE_ENABLED else 'No'}")
+    logger.info(f"🔧 Configuration:")
+    logger.info(f"   Server: {args.server}:{args.port}")
+    logger.info(f"   Input Gain: {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
+    logger.info(f"   Input Device: {INPUT_DEVICE_INDEX}")
+    logger.info(f"   Output Device: {OUTPUT_DEVICE_INDEX}")
+    logger.info(f"   Save Recordings: {'Yes' if RECORDING_SAVE_ENABLED else 'No'}")
     if RECORDING_SAVE_ENABLED:
-        print(f"   Save Interval: {RECORDING_SAVE_INTERVAL} seconds")
+        logger.info(f"   Save Interval: {RECORDING_SAVE_INTERVAL} seconds")
     
     main(server=args.server, port=args.port)
