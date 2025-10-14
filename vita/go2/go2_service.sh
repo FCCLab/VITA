@@ -162,19 +162,19 @@ configure_service() {
 
 # Function to start the service
 start_service() {
-    print_status "Starting service..."
+    print_status "Restarting service..."
     
     # Start the service
-    systemctl start "$SERVICE_NAME"
+    systemctl restart "$SERVICE_NAME"
     
     # Wait a moment for the service to start
     sleep 2
     
     # Check if the service is running
     if systemctl is-active --quiet "$SERVICE_NAME"; then
-        print_success "Service started successfully"
+        print_success "Service restarted successfully"
     else
-        print_error "Failed to start service"
+        print_error "Failed to restart service"
         print_status "Checking service status..."
         systemctl status "$SERVICE_NAME" --no-pager
         exit 1

@@ -15,7 +15,7 @@ Features:
 - Bidirectional communication with VITA server
 - Class-based architecture for better maintainability
 - No X server required (headless operation)
-- NoMachine audio output device support
+
 
 Usage:
   python3 go2_main.py                          # Connect to localhost:8081
@@ -38,14 +38,14 @@ from go2_common import (
     VITASocketIOClient, AudioRecorder, RingBufferAudioPlayer, Go2ROS,
     
     # Constants
-    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX, OUTPUT_DEVICE_INDEX,
+    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX,
     RECORDING_SAVE_ENABLED, RECORDING_SAVE_INTERVAL,
     
     # Audio availability flags
     AUDIO_PLAYBACK_AVAILABLE, AUDIO_RECORDING_AVAILABLE,
     
     # Functions
-    list_available_devices, list_available_speakers, find_and_test_nomachine_device,
+    list_available_devices, list_available_speakers,
     get_class_logger
 )
 
@@ -108,7 +108,7 @@ def main(server='127.0.0.1', port=8081):
         save_enabled=RECORDING_SAVE_ENABLED, 
         save_interval=RECORDING_SAVE_INTERVAL
     )
-    audio_player = RingBufferAudioPlayer(buffer_size_seconds=50, output_device_index=OUTPUT_DEVICE_INDEX)  # 50 seconds buffer (10x larger)
+    audio_player = RingBufferAudioPlayer(buffer_size_seconds=50)  # 50 seconds buffer (10x larger)
     go2_ros = Go2ROS()  # Initialize ROS2 interface for robot control
     _go2_ros_instance = go2_ros  # Store global reference for signal handler
     
@@ -133,16 +133,8 @@ def main(server='127.0.0.1', port=8081):
             logger.error("❌ Cannot setup audio input device. Exiting...")
             return
         
-        # Setup audio output device (NoMachine)
-        if OUTPUT_DEVICE_INDEX == 'nomachine':
-            logger.info("🔊 Setting up NoMachine audio output device...")
-            result = find_and_test_nomachine_device()
-            if result[0] is None:
-                logger.warning("⚠️ Cannot access NoMachine audio device, using default output device")
-            else:
-                output_device_index, output_sample_rate = result
-                logger.info(f"🔊 Using NoMachine audio device (Index: {output_device_index}) at {output_sample_rate}Hz")
-                audio_player.output_device_index = output_device_index
+        # Always use default system audio output device
+        logger.info("🔊 Using default system audio output device")
         
         # Auto-reconnect loop
         first_connection = True
@@ -293,12 +285,7 @@ Examples:
         help='Audio input device preference (default: blink500b2)'
     )
     
-    parser.add_argument(
-        '--output-device',
-        choices=['default', 'nomachine'],
-        default='nomachine',
-        help='Audio output device preference (default: nomachine)'
-    )
+    # Audio output device selection removed; default system output is always used
     
     parser.add_argument(
         '--save-recordings',
@@ -324,7 +311,7 @@ Examples:
     # Update global constants based on command line arguments
     INPUT_GAIN = args.input_gain
     INPUT_DEVICE_INDEX = args.device
-    OUTPUT_DEVICE_INDEX = args.output_device
+    # Output device selection removed; using default system output device
     RECORDING_SAVE_ENABLED = args.save_recordings and not args.no_save_recordings
     RECORDING_SAVE_INTERVAL = args.save_interval
     
@@ -332,7 +319,7 @@ Examples:
     logger.info(f"   Server: {args.server}:{args.port}")
     logger.info(f"   Input Gain: {INPUT_GAIN:.1f} ({INPUT_GAIN*100:.0f}% of original level)")
     logger.info(f"   Input Device: {INPUT_DEVICE_INDEX}")
-    logger.info(f"   Output Device: {OUTPUT_DEVICE_INDEX}")
+    # Output device is always the system default
     logger.info(f"   Save Recordings: {'Yes' if RECORDING_SAVE_ENABLED else 'No'}")
     if RECORDING_SAVE_ENABLED:
         logger.info(f"   Save Interval: {RECORDING_SAVE_INTERVAL} seconds")

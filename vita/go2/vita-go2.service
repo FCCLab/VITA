@@ -1,7 +1,7 @@
 [Unit]
 Description=VITA Go2 Voice Control Application
 Documentation=https://github.com/your-repo/vita-go2
-After=network.target sound.target
+After=network.target sound.target pipewire.service pipewire-pulse.service
 Wants=network.target
 StartLimitIntervalSec=0
 
@@ -21,9 +21,13 @@ Environment=SDL_VIDEODRIVER=dummy
 Environment=PYGAME_HIDE_SUPPORT_PROMPT=1
 Environment=MPLBACKEND=Agg
 Environment=QT_QPA_PLATFORM=offscreen
-Environment=ALSA_CARD=0
-Environment=ALSA_DEVICE=0
-Environment=PULSE_RUNTIME_PATH=/tmp/pulse-runtime
+# Use the logged-in user's PulseAudio/PipeWire runtime socket
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+# Leave ALSA defaults unmanaged (commented out) to allow Pulse/pipewire to be used
+# Environment=ALSA_CARD=1
+# Environment=ALSA_DEVICE=0
+# Environment=PULSE_RUNTIME_PATH=/tmp/pulse-runtime
 
 # ROS environment variables
 Environment=ROS_LOG_DIR=/home/unitree/vlaa/vita/go2/logs/ros

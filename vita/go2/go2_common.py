@@ -113,9 +113,9 @@ INPUT_GAIN = 0.5  # Input gain multiplier (0.5 = 50% of original level)
 INPUT_DEVICE_INDEX = None  # None = use default device, 'blink500b2' = use Blink500B2+
 BLINK500B2_DEVICE_NAME = "alsa_input.usb-Shenzhen_jiayz_photo_industrial_ltd_Blink500B2__XSP123456781001585002101FFFFFFfg-01.iec958-stereo"
 
-# Audio output device selection
-OUTPUT_DEVICE_INDEX = None  # None = use default device, 'nomachine' = use NoMachine audio
-NOMACHINE_DEVICE_NAME = "alsa_output.usb-Shenzhen_jiayz_photo_industrial_ltd_Blink500B2__XSP123456781001585002101FFFFFFfg-01.iec958-stereo"
+# Audio output device selection (NoMachine removed)
+# OUTPUT_DEVICE_INDEX = None  # None = use default device
+# NOMACHINE_DEVICE_NAME = "alsa_output.usb-Shenzhen_jiayz_photo_industrial_ltd_Blink500B2__XSP123456781001585002101FFFFFFfg-01.iec958-stereo"
 
 # Recording settings
 RECORDING_SAVE_ENABLED = False
@@ -338,110 +338,9 @@ def find_and_test_blink500b2_device():
         return None, None
 
 def find_and_test_nomachine_device():
-    """Find and test the NoMachine audio output device."""
-    try:
-        import pyaudio
-        p = pyaudio.PyAudio()
-        
-        print("🔍 Searching for NoMachine audio output device...")
-        
-        # First, try to find a device with NoMachine in the name
-        for i in range(p.get_device_count()):
-            info = p.get_device_info_by_index(i)
-            if info['maxOutputChannels'] > 0:
-                # Check if this device matches NoMachine audio
-                if ('nomachine' in info['name'].lower() or 
-                    'nx' in info['name'].lower() or
-                    'blink' in info['name'].lower() or
-                    'shenzhen' in info['name'].lower()):
-                    print(f"✅ Found NoMachine audio device: {info['name']} (Index: {i})")
-                    print(f"   Default sample rate: {info['defaultSampleRate']}")
-                    
-                    # Use device's native sample rate
-                    device_sample_rate = int(info['defaultSampleRate'])
-                    try:
-                        test_stream = p.open(
-                            format=pyaudio.paFloat32,
-                            channels=1,
-                            rate=device_sample_rate,
-                            output=True,
-                            output_device_index=i,
-                            frames_per_buffer=1024
-                        )
-                        test_stream.close()
-                        print(f"✅ Successfully tested NoMachine audio device (Index: {i}) at {device_sample_rate}Hz (native)")
-                        p.terminate()
-                        return i, device_sample_rate
-                    except Exception as e:
-                        print(f"❌ Cannot open NoMachine audio device (Index: {i}) at {device_sample_rate}Hz: {e}")
-                        # Try with 44100Hz as fallback
-                        try:
-                            test_stream = p.open(
-                                format=pyaudio.paFloat32,
-                                channels=1,
-                                rate=44100,
-                                output=True,
-                                output_device_index=i,
-                                frames_per_buffer=1024
-                            )
-                            test_stream.close()
-                            print(f"✅ Successfully tested NoMachine audio device (Index: {i}) at 44100Hz (fallback)")
-                            p.terminate()
-                            return i, 44100
-                        except Exception as e2:
-                            print(f"❌ Cannot open NoMachine audio device (Index: {i}) at 44100Hz: {e2}")
-                            p.terminate()
-                            return None, None
-        
-        # If not found by name, check if NoMachine is set as default in PulseAudio
-        try:
-            default_info = p.get_default_output_device_info()
-            print(f"🔍 Checking default output device: {default_info['name']} (Index: {default_info['index']})")
-            print(f"   Default sample rate: {default_info['defaultSampleRate']}")
-            
-            # Use device's native sample rate
-            device_sample_rate = int(default_info['defaultSampleRate'])
-            try:
-                test_stream = p.open(
-                    format=pyaudio.paFloat32,
-                    channels=1,
-                    rate=device_sample_rate,
-                    output=True,
-                    output_device_index=default_info['index'],
-                    frames_per_buffer=1024
-                )
-                test_stream.close()
-                print(f"✅ Successfully tested default output device (NoMachine): {default_info['name']} (Index: {default_info['index']}) at {device_sample_rate}Hz (native)")
-                p.terminate()
-                return default_info['index'], device_sample_rate
-            except Exception as e:
-                print(f"❌ Cannot open default output device (Index: {default_info['index']}) at {device_sample_rate}Hz: {e}")
-                # Try with 44100Hz as fallback
-                try:
-                    test_stream = p.open(
-                        format=pyaudio.paFloat32,
-                        channels=1,
-                        rate=44100,
-                        output=True,
-                        output_device_index=default_info['index'],
-                        frames_per_buffer=1024
-                    )
-                    test_stream.close()
-                    print(f"✅ Successfully tested default output device (Index: {default_info['index']}) at 44100Hz (fallback)")
-                    p.terminate()
-                    return default_info['index'], 44100
-                except Exception as e2:
-                    print(f"❌ Cannot open default output device (Index: {default_info['index']}) at 44100Hz: {e2}")
-                    p.terminate()
-                    return None, None
-        except Exception as e:
-            print(f"❌ Error getting default output device: {e}")
-            p.terminate()
-            return None, None
-        
-    except Exception as e:
-        print(f"❌ Error finding NoMachine audio device: {e}")
-        return None, None
+    """NoMachine audio output support removed. Using default system output."""
+    # Function intentionally disabled per configuration preference.
+    return None, None
 
 # ============================================================================
 # Ring Buffer Class

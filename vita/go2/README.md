@@ -53,7 +53,6 @@ python3 go2_main.py --server 192.168.1.100 --port 8081
 - `--port, -p`: Server port number (default: 8081)
 - `--input-gain`: Input gain for microphone (0.1-1.0, default: 0.5)
 - `--device`: Audio input device preference (default: blink500b2)
-- `--output-device`: Audio output device preference (default: nomachine)
 - `--save-recordings`: Enable saving audio recordings
 - `--save-interval`: Recording save interval in seconds (default: 20)
 
