@@ -1,0 +1,1718 @@
+[
+  {
+    "id": "movement_000_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving forward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_000_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving forward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_000_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving forward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_001_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_001_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_001_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_002_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward for 5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving forward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_002_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward 5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving forward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_002_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward for 5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving forward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_003_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward for 0.5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving forward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_003_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward 0.5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving forward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_003_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward for 0.5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving forward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_004_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_004_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_004_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_005_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving backward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_005_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving backward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_005_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving backward for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_006_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_006_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_006_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_007_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward for 5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving backward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_007_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward 5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving backward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_007_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward for 5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving backward for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_008_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward for 0.5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving backward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_008_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward 0.5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving backward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_008_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward for 0.5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving backward for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_009_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_009_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_009_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.143, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_010_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_010_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_010_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_011_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving left for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_011_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving left for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_011_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving left for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_012_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left for 5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving left for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_012_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left 5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving left for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_012_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left for 5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving left for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_013_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left for 0.5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving left for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_013_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left 0.5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving left for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_013_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left for 0.5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving left for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_014_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving left for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_014_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving left for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_014_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving left for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_015_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_015_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_015_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 40}}</tool_call>\n\nI'm now moving right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_016_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving right for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_016_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving right for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_016_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving right for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_017_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right for 5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving right for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_017_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right 5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving right for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_017_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right for 5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 100}}</tool_call>\n\nI'm now moving right for 5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_018_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right for 0.5 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving right for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_018_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right 0.5 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving right for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_018_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right for 0.5 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 0.5 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 10}}</tool_call>\n\nI'm now moving right for 0.5 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_019_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving right for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_019_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving right for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_019_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.833, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving right for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_020_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right 90 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 3}}</tool_call>\n\nI'm now turning right 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_020_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right 90 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 3}}</tool_call>\n\nI'm now turning right 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_020_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right 90 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 3}}</tool_call>\n\nI'm now turning right 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_021_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right 45 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_021_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right 45 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_021_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right 45 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_022_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right 180 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 6}}</tool_call>\n\nI'm now turning right 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_022_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right 180 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 6}}</tool_call>\n\nI'm now turning right 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_022_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right 180 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 6}}</tool_call>\n\nI'm now turning right 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_023_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right 30 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_023_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right 30 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_023_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right 30 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 1}}</tool_call>\n\nI'm now turning right 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_024_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right 270 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 7}}</tool_call>\n\nI'm now turning right 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_024_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right 270 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 7}}</tool_call>\n\nI'm now turning right 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_024_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right 270 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 15, \"times\": 7}}</tool_call>\n\nI'm now turning right 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_025_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left 90 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now turning left 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_025_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left 90 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now turning left 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_025_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left 90 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 90 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now turning left 90 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_026_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left 45 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_026_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left 45 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_026_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left 45 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 45 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 45 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_027_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left 180 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 10}}</tool_call>\n\nI'm now turning left 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_027_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left 180 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 10}}</tool_call>\n\nI'm now turning left 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_027_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left 180 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 180 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 10}}</tool_call>\n\nI'm now turning left 180 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_028_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left 30 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_028_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left 30 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_028_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left 30 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 30 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now turning left 30 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_029_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left 270 degrees?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 12}}</tool_call>\n\nI'm now turning left 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_029_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left 270 degrees"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 12}}</tool_call>\n\nI'm now turning left 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_029_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left 270 degrees please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left 270 degrees.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": -0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 12}}</tool_call>\n\nI'm now turning left 270 degrees."
+      }
+    ]
+  },
+  {
+    "id": "movement_030_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward left for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_030_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward left 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_030_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward left for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_031_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward right for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_031_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward right 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_031_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward right for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": 0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving forward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_032_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward left for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_032_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward left 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_032_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward left for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward left for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": -0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward left for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_033_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward right for 2 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_033_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward right 2 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_033_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward right for 2 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward right for 2 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.589, \"ly\": -0.101, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 7}}</tool_call>\n\nI'm now moving backward right for 2 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_034_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward slow for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_034_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward slow 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_034_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward slow for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving forward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_035_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward fast for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_035_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward fast 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_035_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward fast for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving forward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_036_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward slow for 1 meter?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_036_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward slow 1 meter"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_036_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward slow for 1 meter please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward slow for 1 meter.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.071, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 20}}</tool_call>\n\nI'm now moving backward slow for 1 meter."
+      }
+    ]
+  },
+  {
+    "id": "movement_037_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward fast for 3 meters?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_037_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward fast 3 meters"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_037_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward fast for 3 meters please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward fast for 3 meters.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": -0.286, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 10, \"times\": 60}}</tool_call>\n\nI'm now moving backward fast for 3 meters."
+      }
+    ]
+  },
+  {
+    "id": "movement_038_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you circle clockwise for 1 circle?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle clockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle clockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_038_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please circle clockwise 1 circle"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle clockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle clockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_038_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Circle Clockwise for 1 circle please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle clockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle clockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_039_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you circle counterclockwise for 1 circle?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle counterclockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle counterclockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_039_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please circle counterclockwise 1 circle"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle counterclockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle counterclockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_039_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Circle Counterclockwise for 1 circle please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll circle counterclockwise for 1 circle.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.25, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 20}}</tool_call>\n\nI'm now performing a circle counterclockwise for 1 circle."
+      }
+    ]
+  },
+  {
+    "id": "movement_040_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you figure eight for 1 figure-eight?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll figure eight for 1 figure-eight.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.15, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 30}}</tool_call>\n\nI'm now performing a figure eight for 1 figure-eight."
+      }
+    ]
+  },
+  {
+    "id": "movement_040_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please figure eight 1 figure-eight"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll figure eight for 1 figure-eight.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.15, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 30}}</tool_call>\n\nI'm now performing a figure eight for 1 figure-eight."
+      }
+    ]
+  },
+  {
+    "id": "movement_040_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Figure Eight for 1 figure-eight please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll figure eight for 1 figure-eight.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.143, \"rx\": 0.15, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 30}}</tool_call>\n\nI'm now performing a figure eight for 1 figure-eight."
+      }
+    ]
+  },
+  {
+    "id": "movement_041_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you stop?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stop now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now stopping."
+      }
+    ]
+  },
+  {
+    "id": "movement_041_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please stop"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stop now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now stopping."
+      }
+    ]
+  },
+  {
+    "id": "movement_041_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stop please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stop now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now stopping."
+      }
+    ]
+  },
+  {
+    "id": "movement_042_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you pause?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll pause now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now pauseping."
+      }
+    ]
+  },
+  {
+    "id": "movement_042_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please pause"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll pause now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now pauseping."
+      }
+    ]
+  },
+  {
+    "id": "movement_042_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Pause please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll pause now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 5}}</tool_call>\n\nI'm now pauseping."
+      }
+    ]
+  },
+  {
+    "id": "movement_043_0",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you halt?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll halt now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now haltping."
+      }
+    ]
+  },
+  {
+    "id": "movement_043_1",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please halt"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll halt now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now haltping."
+      }
+    ]
+  },
+  {
+    "id": "movement_043_2",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Halt please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll halt now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now haltping."
+      }
+    ]
+  }
+]

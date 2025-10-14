@@ -1,5 +1,5 @@
 services:
-  vita:
+  vita-inference:
     build:
       context: .
       dockerfile: Dockerfile.inference
