@@ -165,6 +165,18 @@ class Go2ROSSimple:
             keys = command.get('keys', 0)
             rate = command.get('rate', 20)
             times = command.get('times', 1)
+
+            # Special emergency stop: keys == -1000
+            if keys == -1000:
+                self.logger.info("🛑 Emergency stop requested (keys = -1000). Stopping all actions now.")
+                # Force immediate stop: zero all axes and keys
+                stop_success, stop_output = self.publish_control(lx=0.0, ly=0.0, rx=0.0, ry=0.0, keys=0, rate=10, times=1)
+                if stop_success:
+                    self.logger.info("✅ Emergency stop command sent successfully")
+                    return True, "Emergency stop executed"
+                else:
+                    self.logger.error(f"❌ Emergency stop failed: {stop_output}")
+                    return False, f"Emergency stop failed: {stop_output}"
             
             self.logger.info(f"🤖 Executing tool command: {tool_name}")
             self.logger.info(f"   Parameters: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
