@@ -1974,5 +1974,70 @@
         "value": "I understand the correction. Let me do the proper sequence: dance, greet, dance, sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I've completed the corrected sequence."
       }
     ]
+  },
+  {
+    "id": "action_111",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you stop?"
+      },
+      {
+        "from": "gpt",
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": -1000}}</tool_call>\n\nI'll stop now."
+      }
+    ]
+  },
+  {
+    "id": "action_112",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please stop"
+      },
+      {
+        "from": "gpt",
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": -1000}}</tool_call>\n\nI'll stop now."
+      }
+    ]
+  },
+  {
+    "id": "action_113",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stop please"
+      },
+      {
+        "from": "gpt",
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": -1000}}</tool_call>\n\nI'll stop now."
+      }
+    ]
+  },
+  {
+    "id": "action_114",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to stop"
+      },
+      {
+        "from": "gpt",
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": -1000}}</tool_call>\n\nI'll stop now."
+      }
+    ]
+  },
+  {
+    "id": "action_115",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stop"
+      },
+      {
+        "from": "gpt",
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": -1000}}</tool_call>\n\nI'll stop now."
+      }
+    ]
   }
 ]

@@ -144,6 +144,10 @@ class VITAServer:
         import threading
         self.vad_buffer_lock = threading.Lock()
         
+        # Track speech activity state per session to detect new VAD starts
+        # session_id -> {'speech_active': bool}
+        self._speech_states = {}
+        
         self.logger.info("-" * 20)
         self.logger.info("🚀 VITAServer process starting...")
         self._setup_server()
@@ -184,6 +188,118 @@ class VITAServer:
             "audio_sample_rate": audio_sample_rate,
             "timestamp": time.time(),
         }
+
+    def _drain_queue_for_session(self, q, session_id: str, queue_name: str) -> int:
+        """Remove all items for a specific session_id from a multiprocessing queue.
+
+        Returns the number of removed items.
+        """
+        removed = 0
+        kept_items = []
+        try:
+            while True:
+                try:
+                    item = q.get_nowait()
+                except Empty:
+                    break
+                except Exception as e:
+                    # Some multiprocessing queues can raise OSError/EOFError if closed; stop draining
+                    self.logger.warning(f"⚠️ Stop draining {queue_name}: {type(e).__name__}: {e}")
+                    break
+                if isinstance(item, dict) and item.get("session_id") == session_id:
+                    removed += 1
+                    continue
+                kept_items.append(item)
+        finally:
+            # Re-queue kept items
+            for item in kept_items:
+                try:
+                    q.put(item)
+                except Exception as e:
+                    self.logger.warning(f"⚠️ Failed to requeue item into {queue_name}: {e}")
+        if removed:
+            self.logger.info(f"🧹 Cleared {removed} items from {queue_name} for session {session_id}")
+        return removed
+
+    def _drain_queue_all(self, q, queue_name: str) -> int:
+        """Remove all items from a multiprocessing queue. Returns number removed."""
+        removed = 0
+        try:
+            while True:
+                try:
+                    _ = q.get_nowait()
+                    removed += 1
+                except Empty:
+                    break
+                except Exception as e:
+                    self.logger.warning(f"⚠️ Stop draining {queue_name}: {type(e).__name__}: {e}")
+                    break
+        except Exception as e:
+            self.logger.warning(f"⚠️ Error draining {queue_name}: {e}")
+        if removed:
+            self.logger.info(f"🧹 Cleared {removed} items from {queue_name} (all sessions)")
+        return removed
+
+    def _clear_all_queues_for_session(self, session_id: str) -> None:
+        """Clear all server queues related to a session. Best-effort and non-blocking."""
+        try:
+            removed_input = self._drain_queue_for_session(self.model_input_queue, session_id, "model_input_queue")
+            removed_text = self._drain_queue_for_session(self.model_text_output_queue, session_id, "model_text_output_queue")
+            removed_audio = self._drain_queue_for_session(self.model_audio_output_queue, session_id, "model_audio_output_queue")
+            removed_tool = self._drain_queue_for_session(self.model_tool_output_queue, session_id, "model_tool_output_queue")
+            # Also clear model TTS text input queue if available
+            removed_tts_text = 0
+            if hasattr(self, 'model_tts_text_input_queue') and self.model_tts_text_input_queue is not None:
+                removed_tts_text = self._drain_queue_for_session(self.model_tts_text_input_queue, session_id, "model_tts_text_input_queue")
+            # Clear in-memory streaming/response buffers for this session
+            cleared_buffers = []
+            if session_id in self.response_text_streams:
+                del self.response_text_streams[session_id]
+                cleared_buffers.append('response_text_streams')
+            if session_id in self.response_audio_streams:
+                del self.response_audio_streams[session_id]
+                cleared_buffers.append('response_audio_streams')
+            if session_id in self.response_image_streams:
+                del self.response_image_streams[session_id]
+                cleared_buffers.append('response_image_streams')
+            if session_id in self.text_streams:
+                del self.text_streams[session_id]
+                cleared_buffers.append('text_streams')
+            total_removed = removed_input + removed_text + removed_audio + removed_tool
+            total_removed += removed_tts_text
+            self.logger.info(
+                f"🧹 Queue clear summary for {session_id}: "
+                f"input={removed_input}, text={removed_text}, audio={removed_audio}, tool={removed_tool}, tts_text={removed_tts_text}, total={total_removed}"
+            )
+            if cleared_buffers:
+                self.logger.info(f"🧹 Cleared in-memory buffers for {session_id}: {cleared_buffers}")
+            if total_removed == 0:
+                self.logger.info(f"🧹 No queued items to clear for session {session_id}")
+        except Exception as e:
+            import traceback
+            self.logger.error(f"❌ Error clearing queues for session {session_id}: {e}")
+            self.logger.error(f"📋 Queue clearing traceback: {traceback.format_exc()}")
+
+    def _clear_all_queues(self) -> None:
+        """Clear all queues only, preserving all in-memory buffers."""
+        try:
+            removed_input = self._drain_queue_all(self.model_input_queue, "model_input_queue")
+            removed_text = self._drain_queue_all(self.model_text_output_queue, "model_text_output_queue")
+            removed_audio = self._drain_queue_all(self.model_audio_output_queue, "model_audio_output_queue")
+            removed_tool = self._drain_queue_all(self.model_tool_output_queue, "model_tool_output_queue")
+            removed_tts_text = 0
+            if hasattr(self, 'model_tts_text_input_queue') and self.model_tts_text_input_queue is not None:
+                removed_tts_text = self._drain_queue_all(self.model_tts_text_input_queue, "model_tts_text_input_queue")
+
+            total_removed = removed_input + removed_text + removed_audio + removed_tool + removed_tts_text
+            self.logger.info(
+                f"🧹 Global queue clear summary: input={removed_input}, text={removed_text}, audio={removed_audio}, "
+                f"tool={removed_tool}, tts_text={removed_tts_text}, total={total_removed}"
+            )
+        except Exception as e:
+            import traceback
+            self.logger.error(f"❌ Error clearing all queues: {e}")
+            self.logger.error(f"📋 Global clear traceback: {traceback.format_exc()}")
 
 
     def _process_reset_request(self, session_id: str) -> dict:
@@ -1042,6 +1158,9 @@ class VITAServer:
                             'total_duration': 0,
                             'last_speech_end': 0  # Track when speech last ended
                         }
+                    # Initialize speech state if needed
+                    if session_id not in self._speech_states:
+                        self._speech_states[session_id] = {'speech_active': False}
                     
                     # Append audio directly to buffer
                     self.vad_buffers[session_id]['audio_data'] += audio_bytes
@@ -1089,6 +1208,16 @@ class VITAServer:
                     
                     # Process speech if detected
                     if len(speech_timestamps) > 0:
+                        # Detect start of a new speech segment (transition to active)
+                        if not self._speech_states[session_id]['speech_active']:
+                            self._speech_states[session_id]['speech_active'] = True
+                            self.logger.info(f"🎙️ New VAD speech detected for {session_id} – clearing all queues globally")
+                            # Best-effort: clear all queues globally to cancel prior work
+                            self._clear_all_queues()
+                            emit("audio_stream_received", {"status": "speech_started", "session_id": session_id})
+                            # Signal client to clear its audio buffer
+                            emit("clear_audio_buffer", {"session_id": session_id})
+
                         # Get the last speech segment end time
                         last_segment = speech_timestamps[-1]
                         speech_end_time = last_segment['end']
@@ -1130,6 +1259,8 @@ class VITAServer:
                             self.vad_buffers[session_id]['audio_data'] = b''
                             self.vad_buffers[session_id]['total_duration'] = 0
                             self.vad_buffers[session_id]['last_speech_end'] = 0
+                            # Mark speech as inactive after processing
+                            self._speech_states[session_id]['speech_active'] = False
                             self.logger.debug(f"🧹 VAD buffer reset for {session_id} after speech processing")
                             
                             emit("audio_stream_received", {
@@ -1206,7 +1337,7 @@ class VITAServer:
 
 
 
-def server_process(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, host, port, debug, log_dir=None):
+def server_process(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, model_tts_text_input_queue, stop_event, host, port, debug, log_dir=None):
     import sys
     import atexit
     import os
@@ -1247,7 +1378,10 @@ def server_process(args, model_input_queue, model_text_output_queue, model_audio
     # Note: SIGKILL cannot be caught or handled
     
     try:
+        # Attach external TTS text input queue to server for clearing
         server = VITAServer(args, model_input_queue, model_text_output_queue, model_audio_output_queue, model_tool_output_queue, stop_event, log_dir)
+        # Inject a reference so we can clear it on VAD
+        server.model_tts_text_input_queue = model_tts_text_input_queue
         server.run(host, port, debug)
     except Exception as e:
         import traceback

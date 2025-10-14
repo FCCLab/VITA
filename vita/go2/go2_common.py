@@ -404,6 +404,12 @@ class RingBuffer:
         with self.lock:
             return self.count == 0
     
+    def clear(self):
+        """Clear all data from buffer (thread-safe)."""
+        with self.lock:
+            self.count = 0
+            self.read_pos = self.write_pos
+    
     def is_full(self):
         """Check if buffer is full (thread-safe)."""
         with self.lock:
@@ -529,6 +535,11 @@ class RingBufferAudioPlayer(AudioPlayer):
                 hasattr(self.current_play_obj, 'is_playing') and 
                 self.current_play_obj.is_playing())
     
+    def clear_buffer(self):
+        """Clear the ring buffer."""
+        self.ring_buffer.clear()
+        self.logger.info("🧹 Cleared ring buffer")
+    
     def stop(self):
         """Stop the audio playback thread and ensure clean shutdown."""
         if self.is_running():
@@ -610,6 +621,22 @@ class VITASocketIOClient:
         @self.sio.event
         def audio_stream_received(data):
             pass
+        
+        @self.sio.event
+        def clear_audio_buffer(data):
+            """Handle clear audio buffer signal from server."""
+            session_id = data.get('session_id')
+            self.logger.info(f"🧹 Received clear audio buffer signal for session {session_id}")
+            
+            # Clear audio player buffer if available
+            if self.audio_player is not None:
+                self.audio_player.clear_buffer()
+                self.logger.info("🧹 Cleared audio player buffer")
+            
+            # Clear received audio data
+            self.received_data['audio_chunks'] = []
+            self.received_data['complete_audio'] = []
+            self.logger.info("🧹 Cleared received audio data buffers")
         
         @self.sio.event
         def audio_stream_complete(data):

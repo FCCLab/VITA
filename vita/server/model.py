@@ -43,7 +43,7 @@ class TextMode(Enum):
 class VITATextStreamer(TextStreamer):
     """Custom TextStreamer that streams text and audio directly to output queues."""
     
-    def __init__(self, tokenizer, text_queue, audio_queue, tool_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False):
+    def __init__(self, tokenizer, text_queue, audio_queue, tool_queue, session_id=None, skip_prompt=False, skip_special_tokens=False, log_dir=None, debug=False, tts_text_input_queue=None):
         super().__init__(tokenizer, skip_prompt=skip_prompt, skip_special_tokens=skip_special_tokens)
         self.accumulated_text = ""
         self.sentence_buffer = ""  # Buffer for accumulating sentences
@@ -54,9 +54,10 @@ class VITATextStreamer(TextStreamer):
         self.audio_queue = audio_queue
         self.tool_queue = tool_queue
         
-        # Create and initialize StreamingTTS with external audio output queue
+        # Create and initialize StreamingTTS with external audio output and shared text input queue
         self.tts_manager = StreamingTTS(
             audio_output_queue=self.audio_queue,
+            text_input_queue=tts_text_input_queue,
             session_id=self.session_id
         )
         self.tts_manager.start_streaming()
@@ -237,7 +238,7 @@ class VITATextStreamer(TextStreamer):
 class VITAModelManager:
     """Responsible for loading the model and serving inference utilities."""
 
-    def __init__(self, model_path: str, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir=None, debug=False):
+    def __init__(self, model_path: str, input_queue, text_output_queue, audio_output_queue, tool_output_queue, tts_text_input_queue, stop_event, log_dir=None, debug=False):
         self._model_path = model_path
         self._loaded = False
         self.input_queue = input_queue  # Queue to receive processed data from listener
@@ -248,6 +249,8 @@ class VITAModelManager:
         self.log_dir = log_dir or './logs'
         self.debug = debug
         self.logger = get_logger('model')
+        # External TTS text input queue so server can clear it on VAD
+        self.external_tts_text_input_queue = tts_text_input_queue
         
         # Model components
         self.tokenizer = None
@@ -317,7 +320,8 @@ class VITAModelManager:
             tool_queue=self.tool_output_queue,
             session_id=None,  # Will be set per request
             skip_prompt=True,
-            skip_special_tokens=True
+            skip_special_tokens=True,
+            tts_text_input_queue=self.external_tts_text_input_queue
         )
         self.logger.info("✅ VITA Text Streamer initialized")
         
@@ -676,7 +680,7 @@ class VITAModelManager:
         pass
 
 
-def model_process(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir=None, debug=False):
+def model_process(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, tts_text_input_queue, stop_event, log_dir=None, debug=False):
     """Process function for VITAModelManager."""
-    model_manager = VITAModelManager(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, stop_event, log_dir, debug)
+    model_manager = VITAModelManager(model_path, input_queue, text_output_queue, audio_output_queue, tool_output_queue, tts_text_input_queue, stop_event, log_dir, debug)
     model_manager.run()

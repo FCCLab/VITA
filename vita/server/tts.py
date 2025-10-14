@@ -20,7 +20,7 @@ from logger import get_logger
 class StreamingTTS:
     """Streaming TTS with text input and real-time audio data output."""
     
-    def __init__(self, model_name="openbmb/VoxCPM-0.5B", audio_output_queue=None, session_id=None, log_dir=None, debug=False):
+    def __init__(self, model_name="openbmb/VoxCPM-0.5B", audio_output_queue=None, text_input_queue=None, session_id=None, log_dir=None, debug=False):
         self.model_name = model_name
         self.session_id = session_id
         
@@ -31,7 +31,8 @@ class StreamingTTS:
         self.logger.info(f"📊 Model will be loaded in worker process: {self.model_name}")
         
         # Streaming queues (use multiprocessing queues)
-        self.text_input_queue = mp.Queue()  # Text input
+        # Allow external injection so other processes can clear this queue
+        self.text_input_queue = text_input_queue
         self.audio_output_queue = audio_output_queue  # External audio output queue
         
         # Reference voice for consistent speech across all sentences

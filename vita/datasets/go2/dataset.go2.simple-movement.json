@@ -1607,7 +1607,7 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop now.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": 0, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'm now stopping."
+        "value": "<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"lx\": 0.0, \"ly\": 0.0, \"rx\": 0.0, \"ry\": 0.0, \"keys\": -1000, \"rate\": 25, \"times\": 2}}</tool_call>\n\nI'll stop now."
       }
     ]
   },
