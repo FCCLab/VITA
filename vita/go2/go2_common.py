@@ -425,7 +425,59 @@ class AudioPlayer:
     def __init__(self):
         self.thread = None
         self.thread_stop = threading.Event()
-    
+
+        self.p = pyaudio.PyAudio()
+        self.logger = get_class_logger('AudioPlayer')
+        self.logger.info(f"🔊 -------------------------")
+        
+        # Try to use PulseAudio device first, then fallback to default
+        device_found = False
+        pulse_device_index = None
+        
+        # Look for PulseAudio device (usually device 30)
+        for i in range(self.p.get_device_count()):
+            try:
+                device_info = self.p.get_device_info_by_index(i)
+                if 'pulse' in device_info['name'].lower():
+                    pulse_device_index = i
+                    self.logger.info(f"🔊 Found PulseAudio device: {device_info['name']} (index: {i})")
+                    break
+            except Exception as e:
+                self.logger.error(f"⚠️ Failed to get device info by index {i}: {e}")
+                continue
+        
+        # Try PulseAudio device first
+        if pulse_device_index is not None:
+            try:
+                device_info = self.p.get_device_info_by_index(pulse_device_index)
+                self.stream = self.p.open(
+                    format=pyaudio.paInt16,
+                    channels=1,
+                    rate=SAMPLE_RATE,
+                    output=True,
+                    output_device_index=pulse_device_index,
+                )
+                self.logger.info(f"🔊 Using PulseAudio device: {device_info['name']} (index: {pulse_device_index})")
+                device_found = True
+            except Exception as e:
+                self.logger.warning(f"⚠️ Failed to use PulseAudio device: {e}")
+        
+        # Fallback to default device if PulseAudio failed
+        if not device_found:
+            try:
+                default_device = self.p.get_default_output_device_info()
+                self.stream = self.p.open(
+                    format=pyaudio.paInt16,
+                    channels=1,
+                    rate=SAMPLE_RATE,
+                    output=True,
+                    output_device_index=default_device['index'],
+                )
+                self.logger.info(f"🔊 Using default audio device: {default_device['name']} (index: {default_device['index']})")
+            except Exception as e:
+                self.logger.error(f"❌ Failed to create audio stream: {e}")
+                raise
+
     def start(self):
         """Start the audio playback thread."""
         if self.thread is None or not self.thread.is_alive():
@@ -437,7 +489,7 @@ class AudioPlayer:
         """Stop the audio playback thread."""
         if self.thread is not None and self.thread.is_alive():
             self.thread_stop.set()
-            self.thread.join(timeout=2.0)
+            self.thread.join(timeout=5.0)
             self.thread = None
     
     def _worker(self):
@@ -445,43 +497,16 @@ class AudioPlayer:
         raise NotImplementedError("Subclasses must implement _worker method")
     
     def _play_audio(self, audio_data):
-        """Play audio data using simpleaudio with optional output device selection."""
-        if not AUDIO_PLAYBACK_AVAILABLE or len(audio_data) == 0:
-            return
-        
+        self.logger.info(f"_play_audio {len(audio_data)}")
         try:
-            audio_array = np.array(audio_data, dtype=np.float32)
+            audio_array = np.array(audio_data, dtype=np.float32)            
             audio_int16 = (audio_array * 32767).astype(np.int16)
-            
-            # Use simpleaudio for playback (it doesn't support device selection directly)
-            # For device-specific playback, we would need to use pyaudio instead
-            play_obj = sa.play_buffer(
-                audio_int16.tobytes(),
-                num_channels=1,
-                bytes_per_sample=2,
-                sample_rate=SAMPLE_RATE
-            )
-            
-            # Track current playback object
-            self.current_play_obj = play_obj
-            
-            # Wait for audio to finish, but check for thread stop signal periodically
-            while play_obj.is_playing() and not self.thread_stop.is_set():
-                time.sleep(0.1)  # Check every 100ms
-            
-            # If thread is stopping, stop the audio playback
-            if self.thread_stop.is_set():
-                play_obj.stop()
-                self.logger.info("🛑 Audio playback interrupted due to thread stop")
-            else:
-                play_obj.wait_done()  # Ensure audio finishes completely
-            
-            # Clear current playback object when done
-            self.current_play_obj = None
-                
+
+            # Play audio
+            self.stream.write(audio_int16.tobytes())
+
         except Exception as e:
             self.logger.error(f"⚠️ Error playing audio: {e}")
-            self.current_play_obj = None
 
 
 class RingBufferAudioPlayer(AudioPlayer):
@@ -583,6 +608,16 @@ class VITASocketIOClient:
         self.audio_player = None  # Will be set by the application
         self.audio_recorder = None  # Will be set by the application
         self.logger = get_class_logger('VITASocketIOClient')
+        
+        # Statistics tracking
+        self.stats = {
+            'audio_chunks_received': 0,
+            'text_chunks_received': 0,
+            'robot_commands_received': 0,
+            'tool_results_received': 0,
+            'last_stats_time': time.time()
+        }
+        
         self._setup_event_handlers()
     
     def set_audio_player(self, audio_player):
@@ -594,6 +629,29 @@ class VITASocketIOClient:
         """Set the audio recorder for recording audio input."""
         self.audio_recorder = audio_recorder
         self.logger.info("🎤 Audio recorder connected to SocketIO client")
+    
+    def _log_stats_if_needed(self):
+        """Log statistics every 2 seconds if there's activity."""
+        current_time = time.time()
+        if current_time - self.stats['last_stats_time'] >= 2.0:
+            total_messages = (self.stats['audio_chunks_received'] + 
+                            self.stats['text_chunks_received'] + 
+                            self.stats['robot_commands_received'] + 
+                            self.stats['tool_results_received'])
+            
+            if total_messages > 0:
+                self.logger.info(f"📊 Stats (2s): Audio:{self.stats['audio_chunks_received']} "
+                               f"Text:{self.stats['text_chunks_received']} "
+                               f"Robot:{self.stats['robot_commands_received']} "
+                               f"Tools:{self.stats['tool_results_received']} "
+                               f"Total:{total_messages}")
+                
+                # Reset counters
+                self.stats['audio_chunks_received'] = 0
+                self.stats['text_chunks_received'] = 0
+                self.stats['robot_commands_received'] = 0
+                self.stats['tool_results_received'] = 0
+                self.stats['last_stats_time'] = current_time
     
     def _setup_event_handlers(self):
         """Setup SocketIO event handlers."""
@@ -612,15 +670,11 @@ class VITASocketIOClient:
         
         @self.sio.event
         def text_stream_received(data):
-            print(f"📝 Input text stream received: {data}")
+            self.logger.info(f"📥 Received text stream: {data}")
         
         @self.sio.event
         def text_stream_complete(data):
-            print(f"✅ Input text stream complete: {data}")
-        
-        @self.sio.event
-        def audio_stream_received(data):
-            pass
+            self.logger.info(f"📥 Text stream complete: {data}")
         
         @self.sio.event
         def clear_audio_buffer(data):
@@ -640,106 +694,138 @@ class VITASocketIOClient:
         
         @self.sio.event
         def audio_stream_complete(data):
-            print(f"✅ Input audio stream complete: {data}")
+            self.logger.info(f"📥 Audio stream complete: {data}")
         
         @self.sio.event
         def text_response_stream(data):
             self.last_data_time['timestamp'] = time.time()
             text_data = data.get('text')
             if text_data is None:
-                print(f"✅ Text response stream complete: {data}")
+                self.logger.info(f"📥 Text response stream complete: {data}")
                 # Write complete text response to file
                 if self.received_data['complete_text']:
                     try:
                         with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
-                            f.write(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Complete text response:\n")
+                            f.write(f"\nComplete text response:\n")
                             f.write(f"{self.received_data['complete_text']}\n")
                             f.write("="*80 + "\n")
+                        self.logger.info(f"📝 Saved complete text response to file ({len(self.received_data['complete_text'])} chars)")
                     except Exception as e:
-                        print(f"❌ Error writing text to file: {e}")
+                        self.logger.error(f"❌ Error writing text to file: {e}")
             else:
-                print(text_data, end='', flush=True)
+                # Update statistics instead of logging every message
+                self.stats['text_chunks_received'] += 1
                 self.received_data['text_chunks'].append(text_data)
                 self.received_data['complete_text'] += text_data
                 
                 # Write individual text chunk to file
                 try:
                     with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
-                        f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {text_data}")
+                        f.write(text_data)
                 except Exception as e:
-                    print(f"❌ Error writing text chunk to file: {e}")
+                    self.logger.error(f"❌ Error writing text chunk to file: {e}")
+                
+                # Log statistics every 2 seconds
+                self._log_stats_if_needed()
         
         @self.sio.event
         def audio_response_stream(data):
             self.last_data_time['timestamp'] = time.time()
             audio_data = data.get('audio')
+            audio_size = len(audio_data) if audio_data else 0
+            
             if audio_data is None:
-                print(f"✅ Audio response stream complete: {data}")
+                self.logger.info(f"📥 Audio response stream complete: {data}")
             else:
+                # Update statistics instead of logging every message
+                self.stats['audio_chunks_received'] += 1
+                
                 self.received_data['audio_chunks'].extend(audio_data)
                 self.received_data['complete_audio'].extend(audio_data)
                 
                 # Write audio data to the audio player for playback
                 if self.audio_player is not None:
                     self.audio_player.write_audio(audio_data)
-                    # Only log every 10th chunk to reduce verbosity
-                    if hasattr(self, '_audio_chunk_count'):
-                        self._audio_chunk_count += 1
-                    else:
-                        self._audio_chunk_count = 1
-                    
-                    if self._audio_chunk_count % 10 == 0:
-                        buffer_count = self.audio_player.ring_buffer.get_count()
-                        # print(f"🔊 Wrote {self._audio_chunk_count} audio chunks to ring buffer (total: {buffer_count}/{self.audio_player.ring_buffer.size})")
+                else:
+                    self.logger.warning("⚠️ No audio player available to play received audio")
+                
+                # Log statistics every 2 seconds
+                self._log_stats_if_needed()
         
         @self.sio.event
         def robot_command(data):
             """Handle robot commands from tools via Socket.IO."""
-            print("\n" + "="*60)
-            print("🤖 ROBOT COMMAND RECEIVED")
-            print("="*60)
-            print(f"Session ID: {data.get('session_id', 'unknown')}")
-            print(f"Tool: {data.get('tool_name', 'unknown')}")
-            print(f"Server: {data.get('server', 'unknown')}")
-            print(f"Message: {data.get('message', 'N/A')}")
+            session_id = data.get('session_id', 'unknown')
+            tool_name = data.get('tool_name', 'unknown')
+            server = data.get('server', 'unknown')
+            message = data.get('message', 'N/A')
+            
+            # Update statistics
+            self.stats['robot_commands_received'] += 1
+            
+            self.logger.info(f"📥 Received robot command: {tool_name} from {server} (session: {session_id})")
+            self.logger.info(f"📥 Command message: {message}")
             
             cmd = data.get('command', {})
             if cmd:
-                print(f"Command Details:")
-                print(f"  Left Stick: x={cmd.get('lx', 0):.2f}, y={cmd.get('ly', 0):.2f}")
-                print(f"  Right Stick: x={cmd.get('rx', 0):.2f}, y={cmd.get('ry', 0):.2f}")
-                print(f"  Keys: {cmd.get('keys', 0)}")
-                print(f"  Rate: {cmd.get('rate', 10)} Hz")
-                print(f"  Times: {cmd.get('times', 1)}")
-            print("="*60 + "\n")
+                lx, ly = cmd.get('lx', 0), cmd.get('ly', 0)
+                rx, ry = cmd.get('rx', 0), cmd.get('ry', 0)
+                keys = cmd.get('keys', 0)
+                rate = cmd.get('rate', 10)
+                times = cmd.get('times', 1)
+                
+                self.logger.info(f"📥 Command details: L({lx:.2f},{ly:.2f}) R({rx:.2f},{ry:.2f}) Keys:{keys} Rate:{rate}Hz Times:{times}")
             
             # Store command for processing (don't execute immediately to avoid duplication)
             self.received_data['tool_results'].append(data)
             self.last_data_time['timestamp'] = time.time()
-            print("📝 Robot command stored for processing...")
+            self.logger.info("📝 Robot command stored for processing")
+            
+            # Log statistics every 2 seconds
+            self._log_stats_if_needed()
         
         @self.sio.event
         def error(data):
-            print(f"❌ Error: {data}")
+            self.logger.error(f"📥 Received error from server: {data}")
     
     def connect(self, server_url):
         """Connect to the VITA server."""
+        if self.sio.connected:
+            self.logger.warn("Already connected to server, skipping connection attempt")
+            return
+        self.logger.info(f"📤 Connecting to VITA server: {server_url}")
         self.sio.connect(server_url)
     
     def disconnect(self):
         """Disconnect from the VITA server."""
-        self.sio.disconnect()
+        if self.sio.connected:
+            self.sio.disconnect()
+            self.logger.info("🔌 Disconnected from VITA server")
+    
+    def cleanup(self):
+        """Clean up resources when the client is no longer needed."""
+        try:
+            self.disconnect()
+            self.logger.info("🧹 VITASocketIOClient cleanup completed")
+        except Exception as e:
+            self.logger.error(f"❌ Error during VITASocketIOClient cleanup: {e}")
     
     def emit_audio_stream(self, audio_data, sample_rate):
         """Emit audio stream to server."""
         if self.sio.connected:
             self.audio_stream_count += 1
+            data_size = len(audio_data) if audio_data else 0
+            # Only log every 10th chunk to reduce verbosity
+            if self.audio_stream_count % 10 == 0:
+                self.logger.info(f"📤 Sent {self.audio_stream_count} audio chunks (latest: {data_size} samples at {sample_rate}Hz)")
             self.sio.emit('audio_stream', {
                 'audio': audio_data,
                 'audio_sample_rate': sample_rate
             })
             return True
-        return False
+        else:
+            self.logger.warning("📤 Cannot send audio stream - not connected to server")
+            return False
     
     def clear_received_data(self):
         """Clear all received data."""
@@ -795,14 +881,14 @@ class AudioRecorder:
         if device_preference == 'blink500b2':
             result = find_and_test_blink500b2_device()
             if result[0] is None:
-                print("❌ Cannot access Blink500B2+ device.")
+                self.logger.error("❌ Cannot access Blink500B2+ device.")
                 return False
             else:
                 self.device_index, self.device_sample_rate = result
-                print(f"🎤 Using Blink500B2+ device (Index: {self.device_index}) at {self.device_sample_rate}Hz")
+                self.logger.info(f"🎤 Using Blink500B2+ device (Index: {self.device_index}) at {self.device_sample_rate}Hz")
         else:
             self.device_index = None  # Use default device
-            print("🎤 Using default input device")
+            self.logger.info("🎤 Using default input device")
         
         return True
     
@@ -825,12 +911,12 @@ class AudioRecorder:
                 frames_per_buffer=actual_chunk_size
             )
             
-            print(f"🎤 Recording started at {self.device_sample_rate}Hz...")
-            print(f"🔧 Input gain set to {self.input_gain:.1f} ({self.input_gain*100:.0f}% of original level)")
+            self.logger.info(f"🎤 Recording started at {self.device_sample_rate}Hz...")
+            self.logger.info(f"🔧 Input gain set to {self.input_gain:.1f} ({self.input_gain*100:.0f}% of original level)")
             
             return True
         except Exception as e:
-            print(f"❌ Error starting recording: {e}")
+            self.logger.error(f"❌ Error starting recording: {e}")
             return False
     
     def stop_recording(self):
@@ -846,7 +932,7 @@ class AudioRecorder:
         
         # Save any remaining audio in buffer
         if self.save_enabled and len(self.recording_buffer) > 0:
-            print("\n💾 Saving final recording...")
+            self.logger.info("💾 Saving final recording...")
             self._save_recording_buffer()
     
     def read_audio_chunk(self):
@@ -884,10 +970,17 @@ class AudioRecorder:
             self.last_successful_read = time.time()
             self.no_data_start_time = None  # Reset no-data tracking
             
+            # Log successful audio read (only every 100th chunk to avoid spam)
+            if not hasattr(self, '_audio_read_count'):
+                self._audio_read_count = 0
+            self._audio_read_count += 1
+            if self._audio_read_count % 100 == 0:
+                self.logger.info(f"🎤 Read {self._audio_read_count} audio chunks successfully")
+            
             return audio_data.tolist()
             
         except Exception as e:
-            print(f"⚠️ Error reading audio chunk: {e}")
+            self.logger.error(f"⚠️ Error reading audio chunk: {e}")
             self._handle_no_data()
             return None
     
@@ -903,14 +996,14 @@ class AudioRecorder:
         # Check if we've had no data for the restart threshold
         no_data_duration = current_time - self.no_data_start_time
         if no_data_duration >= self.restart_threshold:
-            print(f"⚠️ No audio data for {no_data_duration:.1f}s - restarting audio device...")
+            self.logger.warning(f"⚠️ No audio data for {no_data_duration:.1f}s - restarting audio device...")
             self._restart_audio_device()
             self.no_data_start_time = None  # Reset tracking
     
     def _restart_audio_device(self):
         """Restart the audio device when no data is received."""
         try:
-            print("🔄 Restarting audio device...")
+            self.logger.info("🔄 Restarting audio device...")
             
             # Stop and close current stream
             if self.stream:
@@ -935,16 +1028,16 @@ class AudioRecorder:
                     input_device_index=self.device_index,
                     frames_per_buffer=actual_chunk_size
                 )
-                print("✅ Audio device restarted successfully")
+                self.logger.info("✅ Audio device restarted successfully")
                 
                 # Reset tracking
                 self.last_successful_read = time.time()
                 self.no_data_start_time = None
             else:
-                print("❌ Cannot restart - PyAudio instance not available")
+                self.logger.error("❌ Cannot restart - PyAudio instance not available")
                 
         except Exception as e:
-            print(f"❌ Failed to restart audio device: {e}")
+            self.logger.error(f"❌ Failed to restart audio device: {e}")
             self.stream = None
     
     def _add_to_recording_buffer(self, audio_data):
@@ -968,7 +1061,7 @@ class AudioRecorder:
             if self.recording_start_time is None:
                 self.recording_start_time = current_time
             elif current_time - self.recording_start_time >= self.save_interval:
-                print(f"\n💾 Auto-saving recording after {self.save_interval} seconds...")
+                self.logger.info(f"💾 Auto-saving recording after {self.save_interval} seconds...")
                 self._save_recording_buffer()
                 # Clear the buffer and reset timer
                 self.recording_buffer = []
@@ -1008,18 +1101,21 @@ class AudioRecorder:
             # Calculate duration
             duration = len(self.recording_buffer) / SAMPLE_RATE
             
-            print(f"\n💾 Saved recording: {filename} ({duration:.1f}s, {len(self.recording_buffer)} samples)")
+            self.logger.info(f"💾 Saved recording: {filename} ({duration:.1f}s, {len(self.recording_buffer)} samples)")
             
         except Exception as e:
-            print(f"\n❌ Error saving recording: {e}")
+            self.logger.error(f"❌ Error saving recording: {e}")
 
 
 # ============================================================================
 # Go2ROS Class for Robot Control (Updated to use ROS2 Node)
 # ============================================================================
 
-# Import the simplified ROS2 implementation
-from go2_ros_simple import get_go2_ros_simple
+# Import the simplified ROS2 implementation (conditional)
+try:
+    from go2_ros_simple import get_go2_ros_simple
+except ImportError:
+    get_go2_ros_simple = None
 
 class Go2ROS:
     """ROS2 interface for Go2 robot control via wireless controller topic.
@@ -1032,6 +1128,8 @@ class Go2ROS:
         self.ros_simple = None
         
         try:
+            if get_go2_ros_simple is None:
+                raise ImportError("go2_ros_simple module not available")
             self.ros_simple = get_go2_ros_simple()
             self.logger.info("✅ Go2ROS initialized with simplified ROS2 implementation")
         except Exception as e:

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
 """
-Go2ROS Simple - Simplified ROS2 implementation for Go2 robot control
+Go2ROS Simple - ROS2 implementation for Go2 robot control using rclpy only
 
-This module provides a simplified approach that can work without full ROS2 runtime
-by using the command-line interface but with proper message handling.
+This module publishes `unitree_go/msg/WirelessController` messages via rclpy.
+All command-line `ros2` fallback logic has been removed.
 """
 
-import subprocess
 import time
 import threading
 from typing import Optional, Tuple
@@ -20,6 +19,13 @@ try:
     
     # Now import the message type
     from unitree_go.msg import WirelessController
+    # Try ROS2 Python client
+    try:
+        import rclpy
+        from rclpy.node import Node
+        _RCLPY_AVAILABLE = True
+    except Exception:
+        _RCLPY_AVAILABLE = False
     print("✅ Successfully imported unitree_go.msg.WirelessController")
 except ImportError as e:
     print(f"❌ Failed to import unitree_go.msg.WirelessController: {e}")
@@ -27,15 +33,72 @@ except ImportError as e:
 
 
 class Go2ROSSimple:
-    """Simplified ROS2 interface for Go2 robot control using command-line with proper message handling."""
+    """ROS2 interface for Go2 robot control using rclpy publisher only."""
     
     def __init__(self, setup_sh_path="/home/unitree/vlaa/3thrdparties/unitree_ros2/install/setup.sh"):
-        self.setup_sh_path = setup_sh_path
+        # setup_sh_path retained for backward compatibility but no longer used
         self.topic = "/wirelesscontroller"
-        self.msg_type = "unitree_go/msg/WirelessController"
         self.logger = self._get_logger()
         self.logger.info("🤖 Go2ROSSimple initialized")
+
+        # rclpy publishing members
+        self._rclpy_ready = False
+        self._rclpy_ctx = None
+        self._rclpy_node: Optional[Node] = None
+        self._rclpy_pub = None
+        self._rclpy_lock = threading.Lock()
+
+        if _RCLPY_AVAILABLE:
+            try:
+                # Initialize rclpy in a separate context to avoid interfering with any external apps
+                self._rclpy_ctx = rclpy.Context()
+                rclpy.init(context=self._rclpy_ctx)
+                self._rclpy_node = rclpy.create_node('go2_control_client', context=self._rclpy_ctx)
+                self._rclpy_pub = self._rclpy_node.create_publisher(WirelessController, self.topic, 10)
+                self._rclpy_ready = True
+                self.logger.info("✅ rclpy publisher initialized")
+            except Exception as e:
+                self.logger.error(f"❌ rclpy initialization failed: {e}")
+                self._rclpy_ready = False
     
+    def _ensure_rclpy_publisher(self) -> bool:
+        """Ensure rclpy node and publisher are available; try lazy init if not."""
+        if self._rCLPY_available():
+            return True
+        # Try lazy import and init
+        try:
+            # Ensure ROS environment is prepared before initializing rclpy
+            try:
+                from setup_ros_env import setup_ros_environment
+                setup_ros_environment()
+            except Exception as e:
+                self.logger.warning(f"⚠️ ROS environment setup encountered an issue: {e}")
+
+            # Import rclpy lazily if not already available
+            try:
+                # If previously unavailable, attempt import now
+                from rclpy import init as _init  # noqa: F401
+                import rclpy as _rclpy  # noqa: F401
+            except Exception as e:
+                self.logger.error(f"❌ rclpy not available: {e}")
+                return False
+
+            # Initialize context and node if missing
+            if self._rclpy_ctx is None:
+                self._rclpy_ctx = rclpy.Context()
+                rclpy.init(context=self._rclpy_ctx)
+            if self._rclpy_node is None:
+                self._rclpy_node = rclpy.create_node('go2_control_client', context=self._rclpy_ctx)
+            if self._rclpy_pub is None:
+                self._rclpy_pub = self._rclpy_node.create_publisher(WirelessController, self.topic, 10)
+            self._rclpy_ready = True
+            self.logger.info("✅ rclpy publisher initialized (lazy)")
+            return True
+        except Exception as e:
+            self.logger.error(f"❌ Failed to initialize rclpy publisher: {e}")
+            self._rclpy_ready = False
+            return False
+
     def _get_logger(self):
         """Get a simple logger."""
         import logging
@@ -48,33 +111,9 @@ class Go2ROSSimple:
             logger.setLevel(logging.INFO)
         return logger
     
-    def _execute_command(self, command: str) -> Tuple[bool, str]:
-        """Execute a shell command and return success status and output."""
-        try:
-            result = subprocess.run(
-                command, 
-                shell=True, 
-                executable='/bin/bash',
-                capture_output=True, 
-                text=True, 
-                timeout=10
-            )
-            if result.returncode == 0:
-                self.logger.info(f"✅ Command executed successfully")
-                return True, result.stdout
-            else:
-                self.logger.error(f"❌ Command failed: {result.stderr}")
-                return False, result.stderr
-        except subprocess.TimeoutExpired:
-            self.logger.error("❌ Command timed out")
-            return False, "Command timed out"
-        except Exception as e:
-            self.logger.error(f"❌ Command error: {e}")
-            return False, str(e)
-    
     def publish_control(self, lx: float = 0.0, ly: float = 0.0, rx: float = 0.0, 
                        ry: float = 0.0, keys: int = 0, rate: int = 20, times: int = 1) -> Tuple[bool, str]:
-        """Publish wireless controller command to ROS2 topic using command-line with proper message handling."""
+        """Publish wireless controller command to ROS2 topic using rclpy publisher."""
         
         # Create a proper WirelessController message to validate parameters
         try:
@@ -90,61 +129,49 @@ class Go2ROSSimple:
             self.logger.error(f"❌ Invalid message parameters: {e}")
             return False, f"Invalid message parameters: {e}"
         
-        # Check if this is a movement control (any stick values are non-zero)
-        is_movement = lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0
-        
-        if is_movement:
-            # For movement controls: publish once, wait, then stop
-            self.logger.info(f"🎮 Movement control detected: lx={lx}, ly={ly}, rx={rx}, ry={ry}")
-            
-            # Publish movement command once
-            command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
-                f"--once "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            
-            # Execute movement command
-            success, output = self._execute_command(command)
-            if not success:
-                return success, output
-            
-            # Calculate wait duration: times * (1/rate) seconds
-            wait_duration = times / rate
-            self.logger.info(f"⏳ Waiting {wait_duration:.2f} seconds before stopping...")
-            time.sleep(wait_duration)
-            
-            # Send stop command (0,0,0,0)
-            stop_command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: 0.0, ly: 0.0, rx: 0.0, ry: 0.0, keys: 0}}' "
-                f"--once "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            
-            # Execute stop command
-            stop_success, stop_output = self._execute_command(stop_command)
-            if stop_success:
+        # Ensure rclpy publisher is available (lazy init if needed)
+        if not self._ensure_rclpy_publisher():
+            self.logger.error("❌ rclpy publisher not available; ensure ROS2 (rclpy) and `unitree_go` msgs are installed and sourced")
+            return False, "rclpy publisher not available"
+
+        try:
+            is_movement = lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0
+            if is_movement:
+                # Publish once, wait, then send stop
+                self._publish_once(lx, ly, rx, ry, keys)
+                wait_duration = max(0.0, float(times) / float(rate)) if rate > 0 else 0.0
+                self.logger.info(f"⏳ Waiting {wait_duration:.2f} seconds before stopping...")
+                time.sleep(wait_duration)
+                self._publish_once(0.0, 0.0, 0.0, 0.0, 0)
                 self.logger.info("✅ Movement control completed successfully")
                 return True, "Movement control completed successfully"
             else:
-                self.logger.error(f"❌ Stop command failed: {stop_output}")
-                return False, f"Movement executed but stop failed: {stop_output}"
-        else:
-            # For non-movement controls (keys only): publish at specified rate
-            command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
-                f"-r {rate} --times {times} "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            
-            self.logger.info(f"🎮 Publishing non-movement control: keys={keys}, rate={rate}, times={times}")
-            return self._execute_command(command)
+                # Keys-only: publish at rate for times
+                self.logger.info(f"🎮 Publishing non-movement control via rclpy: keys={keys}, rate={rate}, times={times}")
+                count = 0
+                period = 1.0 / rate if rate > 0 else 0
+                while count < max(1, int(times)):
+                    self._publish_once(lx, ly, rx, ry, keys)
+                    count += 1
+                    if period > 0:
+                        time.sleep(period)
+                return True, "Keys command published"
+        except Exception as e:
+            self.logger.error(f"❌ rclpy publish failed: {e}")
+            return False, f"rclpy publish failed: {e}"
+
+    def _rCLPY_available(self) -> bool:
+        return bool(self._rclpy_ready and self._rclpy_node and self._rclpy_pub)
+
+    def _publish_once(self, lx: float, ly: float, rx: float, ry: float, keys: int) -> None:
+        with self._rclpy_lock:
+            msg = WirelessController()
+            msg.lx = float(lx)
+            msg.ly = float(ly)
+            msg.rx = float(rx)
+            msg.ry = float(ry)
+            msg.keys = int(keys)
+            self._rclpy_pub.publish(msg)
     
     def execute_tool_command(self, tool_result: dict) -> Tuple[bool, str]:
         """Execute a tool command from VITA server response."""

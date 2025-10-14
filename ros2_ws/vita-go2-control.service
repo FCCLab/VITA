@@ -1,0 +1,25 @@
+[Unit]
+Description=VITA Go2 Control ROS2 Node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=unitree
+Environment=RMW_IMPLEMENTATION=rmw_fastrtps_cpp
+Environment=ROS_DOMAIN_ID=0
+Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+WorkingDirectory=/home/unitree/vlaa/ros2_ws
+ExecStart=/bin/bash -lc '/home/unitree/vlaa/ros2_ws/run_vita_go2_service.sh'
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+# Audio access
+SupplementaryGroups=audio
+SupplementaryGroups=pulse-access
+
+[Install]
+WantedBy=multi-user.target
