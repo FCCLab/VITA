@@ -29,6 +29,8 @@ Usage:
 
 import time
 import argparse
+import signal
+import sys
 
 # Import common functions and constants
 from go2_common import (
@@ -45,6 +47,20 @@ from go2_common import (
     # Functions
     list_available_devices, list_available_speakers, find_and_test_nomachine_device
 )
+
+# Global variables for cleanup
+_go2_ros_instance = None
+
+def signal_handler(signum, frame):
+    """Handle shutdown signals gracefully."""
+    print(f"\n⚠️ Received signal {signum}, shutting down gracefully...")
+    if _go2_ros_instance:
+        _go2_ros_instance.cleanup()
+    sys.exit(0)
+
+# Register signal handlers
+signal.signal(signal.SIGINT, signal_handler)
+signal.signal(signal.SIGTERM, signal_handler)
 
 # ============================================================================
 # Main Functions
@@ -79,6 +95,8 @@ def main(server='127.0.0.1', port=8081):
         server (str, optional): Server hostname or IP address. Defaults to '127.0.0.1'.
         port (int, optional): Server port number. Defaults to 8081.
     """
+    global _go2_ros_instance
+    
     # Initialize class instances
     client = VITASocketIOClient()
     recorder = AudioRecorder(
@@ -88,6 +106,7 @@ def main(server='127.0.0.1', port=8081):
     )
     audio_player = RingBufferAudioPlayer(buffer_size_seconds=50, output_device_index=OUTPUT_DEVICE_INDEX)  # 50 seconds buffer (10x larger)
     go2_ros = Go2ROS()  # Initialize ROS2 interface for robot control
+    _go2_ros_instance = go2_ros  # Store global reference for signal handler
     
     # Connect audio player and recorder to client
     client.set_audio_player(audio_player)
@@ -220,6 +239,11 @@ def main(server='127.0.0.1', port=8081):
         recorder.stop_recording()
         client.disconnect()
         print("🔌 Disconnected from server")
+        
+        # Clean up Go2ROS resources
+        go2_ros.cleanup()
+        print("🤖 Go2ROS cleanup completed")
+        
         print("👋 Goodbye!")
 
 
@@ -240,8 +264,8 @@ Examples:
     parser.add_argument(
         '--server', '-s',
         type=str,
-        default='127.0.0.1',
-        help='Server hostname or IP address (default: 127.0.0.1)'
+        default='10.1.101.37',
+        help='Server hostname or IP address (default: 10.1.101.37)'
     )
     
     parser.add_argument(

@@ -2,8 +2,8 @@
 """
 VITA Go2 Common Functions - Shared utilities for Go2 client applications
 
-This module contains common functions, constants, and utilities shared between
-go2_main.py (continuous mode) and go2_test.py (test mode).
+This module contains common functions, constants, and utilities for the
+Go2 voice control application.
 """
 
 import socketio
@@ -11,7 +11,6 @@ import time
 import numpy as np
 import os
 import threading
-import queue
 import wave
 import logging
 from datetime import datetime
@@ -131,129 +130,9 @@ RECORDING_SAVE_INTERVAL = 20  # seconds
 # Legacy Global Variables (for backward compatibility)
 # ============================================================================
 
-# SocketIO client instance (legacy - use VITASocketIOClient class instead)
-sio = socketio.Client()
-
-# Connection state (legacy)
-connection_lost = False
-
-# Data collection for received responses (legacy)
-received_data = {
-    'text_chunks': [],
-    'complete_text': '',
-    'audio_chunks': [],
-    'complete_audio': [],
-    'tool_results': []
-}
-
-# Track last data received time for timeout (legacy)
-last_data_time = {'timestamp': time.time()}
-
-# Track audio streaming (legacy)
-audio_stream_count = 0
-
-# ============================================================================
-# Socket.IO Event Handlers
-# ============================================================================
-
-@sio.event
-def connect():
-    global connection_lost
-    connection_lost = False
-    print("✅ Connected to VITA server")
-
-@sio.event
-def disconnect():
-    global connection_lost
-    connection_lost = True
-    print("❌ Disconnected from VITA server - will attempt to reconnect")
-
-# Input streaming acknowledgments
-@sio.event
-def text_stream_received(data):
-    print(f"📝 Input text stream received: {data}")
-
-@sio.event
-def text_stream_complete(data):
-    print(f"✅ Input text stream complete: {data}")
-
-@sio.event
-def audio_stream_received(data):
-    # print(f"🎵 Input audio stream received: {data}")
-    pass
-
-@sio.event
-def audio_stream_complete(data):
-    print(f"✅ Input audio stream complete: {data}")
-
-# Output streaming responses (server → client)
-@sio.event
-def text_response_stream(data):
-    last_data_time['timestamp'] = time.time()
-    text_data = data.get('text')
-    if text_data is None:
-        print(f"✅ Text response stream complete: {data}")
-        # Write complete text response to file
-        if received_data['complete_text']:
-            try:
-                with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
-                    f.write(f"\n[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] Complete text response:\n")
-                    f.write(f"{received_data['complete_text']}\n")
-                    f.write("="*80 + "\n")
-            except Exception as e:
-                print(f"❌ Error writing text to file: {e}")
-    else:
-        print(text_data, end='', flush=True)
-        received_data['text_chunks'].append(text_data)
-        received_data['complete_text'] += text_data
-        
-        # Write individual text chunk to file
-        try:
-            with open('logs/received_text.txt', 'a', encoding='utf-8') as f:
-                f.write(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {text_data}")
-        except Exception as e:
-            print(f"❌ Error writing text chunk to file: {e}")
-
-@sio.event
-def audio_response_stream(data):
-    last_data_time['timestamp'] = time.time()
-    audio_data = data.get('audio')
-    if audio_data is None:
-        print(f"✅ Audio response stream complete: {data}")
-    else:
-        received_data['audio_chunks'].extend(audio_data)
-        received_data['complete_audio'].extend(audio_data)
-
-# Tool/Robot command responses
-@sio.event
-def robot_command(data):
-    """Handle robot commands from tools via Socket.IO."""
-    print("\n" + "="*60)
-    print("🤖 ROBOT COMMAND RECEIVED")
-    print("="*60)
-    print(f"Session ID: {data.get('session_id', 'unknown')}")
-    print(f"Tool: {data.get('tool_name', 'unknown')}")
-    print(f"Server: {data.get('server', 'unknown')}")
-    print(f"Message: {data.get('message', 'N/A')}")
-    
-    cmd = data.get('command', {})
-    if cmd:
-        print(f"Command Details:")
-        print(f"  Left Stick: x={cmd.get('lx', 0):.2f}, y={cmd.get('ly', 0):.2f}")
-        print(f"  Right Stick: x={cmd.get('rx', 0):.2f}, y={cmd.get('ry', 0):.2f}")
-        print(f"  Keys: {cmd.get('keys', 0)}")
-        print(f"  Rate: {cmd.get('rate', 10)} Hz")
-        print(f"  Times: {cmd.get('times', 1)}")
-    print("="*60 + "\n")
-    
-    # Store command for processing (don't execute immediately to avoid duplication)
-    received_data['tool_results'].append(data)
-    last_data_time['timestamp'] = time.time()
-    print("📝 Robot command stored for processing...")
-
-@sio.event
-def error(data):
-    print(f"❌ Error: {data}")
+# Note: Legacy global variables and event handlers have been removed
+# as they are no longer used. The VITASocketIOClient class handles
+# all Socket.IO functionality.
 
 # ============================================================================
 # Audio Processing Functions
@@ -284,118 +163,12 @@ def resample_audio(audio_data, original_rate, target_rate):
         print(f"⚠️  Error resampling audio: {e}")
         return audio_data
 
-def load_asset_audio(filename="LJ018-0288.wav"):
-    """Load audio from asset directory."""
-    try:
-        import soundfile as sf
-        asset_path = f"../server/asset/{filename}"
-        if os.path.exists(asset_path):
-            audio_data, audio_sample_rate = sf.read(asset_path)
-            return audio_data.tolist(), audio_sample_rate
-        else:
-            print(f"❌ Asset audio file not found: {asset_path}")
-            return None, None
-    except Exception as e:
-        print(f"❌ Error loading asset audio {filename}: {e}")
-        return None, None
-
 # ============================================================================
-# File I/O Functions
+# File I/O Functions (removed - unused in main application)
 # ============================================================================
 
-def save_received_text(filename="received_text.txt"):
-    """Save received text data to file."""
-    if received_data['complete_text']:
-        try:
-            import os
-            from datetime import datetime
-            
-            # Create logs/client directory if it doesn't exist
-            client_dir = "logs/client"
-            try:
-                os.makedirs(client_dir, exist_ok=True)
-            except PermissionError:
-                # Fallback to current directory if logs/client is not writable
-                client_dir = "client"
-                os.makedirs(client_dir, exist_ok=True)
-                print(f"⚠️ Could not create logs/client, using {client_dir} instead")
-            
-            # Generate filename with timestamp
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            base_name = os.path.splitext(filename)[0]
-            ext = os.path.splitext(filename)[1]
-            timestamped_filename = f"{timestamp}_{base_name}{ext}"
-            filepath = os.path.join(client_dir, timestamped_filename)
-            
-            with open(filepath, 'w', encoding='utf-8') as f:
-                f.write(received_data['complete_text'])
-            print(f"💾 Text saved to {filepath}")
-        except Exception as e:
-            print(f"❌ Error saving text: {e}")
-
-def save_received_audio(filename="received_audio.wav"):
-    """Save received audio data to file."""
-    if received_data['complete_audio']:
-        try:
-            # Create logs/client directory if it doesn't exist
-            client_dir = "logs/client"
-            try:
-                os.makedirs(client_dir, exist_ok=True)
-            except PermissionError:
-                # Fallback to current directory if logs/client is not writable
-                client_dir = "client"
-                os.makedirs(client_dir, exist_ok=True)
-                print(f"⚠️ Could not create logs/client, using {client_dir} instead")
-            
-            # Generate filename with timestamp
-            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            base_name = os.path.splitext(filename)[0]
-            ext = os.path.splitext(filename)[1]
-            timestamped_filename = f"{timestamp}_{base_name}{ext}"
-            filepath = os.path.join(client_dir, timestamped_filename)
-            
-            audio_data = np.array(received_data['complete_audio'], dtype=np.float32)
-            with wave.open(filepath, 'wb') as wav_file:
-                wav_file.setnchannels(1)
-                wav_file.setsampwidth(2)
-                wav_file.setframerate(16000)
-                wav_file.writeframes((audio_data * 32767).astype(np.int16).tobytes())
-            print(f"💾 Audio saved to {filepath}")
-        except Exception as e:
-            print(f"❌ Error saving audio: {e}")
-
-def clear_received_data():
-    """Clear all received data."""
-    received_data['text_chunks'] = []
-    received_data['complete_text'] = ''
-    received_data['audio_chunks'] = []
-    received_data['complete_audio'] = []
-    received_data['tool_results'] = []
-
-def wait_for_responses(inactivity_timeout=10):
-    """Wait for responses with a simple inactivity timeout.
-    
-    Waits until no data has been received for the specified timeout period.
-    
-    Args:
-        inactivity_timeout: Seconds to wait after last data received (default: 10)
-        
-    Returns:
-        True when inactivity timeout is reached
-    """
-    print(f"⏳ Waiting for responses ({inactivity_timeout}s inactivity timeout)...")
-    
-    # Reset last data time
-    last_data_time['timestamp'] = time.time()
-    
-    while True:
-        time_since_last_data = time.time() - last_data_time['timestamp']
-        
-        if time_since_last_data >= inactivity_timeout:
-            print(f"✅ No data received for {inactivity_timeout}s, test complete")
-            return True
-        
-        time.sleep(0.5)
+# Note: File I/O functions have been removed as they are not used
+# in the main application. They were only used by the test suite.
 
 # ============================================================================
 # Audio Device Functions
@@ -1085,6 +858,11 @@ class AudioRecorder:
         self.device_index = None
         self.device_sample_rate = SAMPLE_RATE
         self.server_sample_rate = 16000
+        
+        # Device restart tracking
+        self.last_successful_read = time.time()
+        self.no_data_start_time = None
+        self.restart_threshold = 1.0  # Restart if no data for 1 second
     
     def find_and_setup_device(self, device_preference='blink500b2'):
         """Find and setup the audio input device."""
@@ -1152,6 +930,15 @@ class AudioRecorder:
         
         try:
             actual_chunk_size = int(self.device_sample_rate * CHUNK_DURATION)
+            
+            # Check if enough data is available before reading (non-blocking check)
+            if hasattr(self.stream, 'get_read_available'):
+                available = self.stream.get_read_available()
+                if available < actual_chunk_size:
+                    # No data available - track this for device restart
+                    self._handle_no_data()
+                    return None  # Not enough data, return None instead of blocking
+            
             audio_chunk = self.stream.read(actual_chunk_size, exception_on_overflow=False)
             
             # Convert to numpy array
@@ -1167,11 +954,72 @@ class AudioRecorder:
             # Add to recording buffer for saving
             self._add_to_recording_buffer(audio_data)
             
+            # Update successful read time
+            self.last_successful_read = time.time()
+            self.no_data_start_time = None  # Reset no-data tracking
+            
             return audio_data.tolist()
             
         except Exception as e:
             print(f"⚠️ Error reading audio chunk: {e}")
+            self._handle_no_data()
             return None
+    
+    def _handle_no_data(self):
+        """Handle the case when no audio data is available."""
+        current_time = time.time()
+        
+        # Start tracking no-data period
+        if self.no_data_start_time is None:
+            self.no_data_start_time = current_time
+            return
+        
+        # Check if we've had no data for the restart threshold
+        no_data_duration = current_time - self.no_data_start_time
+        if no_data_duration >= self.restart_threshold:
+            print(f"⚠️ No audio data for {no_data_duration:.1f}s - restarting audio device...")
+            self._restart_audio_device()
+            self.no_data_start_time = None  # Reset tracking
+    
+    def _restart_audio_device(self):
+        """Restart the audio device when no data is received."""
+        try:
+            print("🔄 Restarting audio device...")
+            
+            # Stop and close current stream
+            if self.stream:
+                try:
+                    self.stream.stop_stream()
+                    self.stream.close()
+                except:
+                    pass
+                self.stream = None
+            
+            # Small delay before restart
+            time.sleep(0.1)
+            
+            # Recreate the stream
+            if self.p:
+                actual_chunk_size = int(self.device_sample_rate * CHUNK_DURATION)
+                self.stream = self.p.open(
+                    format=pyaudio.paFloat32,
+                    channels=1,
+                    rate=self.device_sample_rate,
+                    input=True,
+                    input_device_index=self.device_index,
+                    frames_per_buffer=actual_chunk_size
+                )
+                print("✅ Audio device restarted successfully")
+                
+                # Reset tracking
+                self.last_successful_read = time.time()
+                self.no_data_start_time = None
+            else:
+                print("❌ Cannot restart - PyAudio instance not available")
+                
+        except Exception as e:
+            print(f"❌ Failed to restart audio device: {e}")
+            self.stream = None
     
     def _add_to_recording_buffer(self, audio_data):
         """Add audio data to the recording buffer."""
@@ -1241,147 +1089,42 @@ class AudioRecorder:
 
 
 # ============================================================================
-# Go2ROS Class for Robot Control
+# Go2ROS Class for Robot Control (Updated to use ROS2 Node)
 # ============================================================================
 
+# Import the simplified ROS2 implementation
+from go2_ros_simple import get_go2_ros_simple
+
 class Go2ROS:
-    """ROS2 interface for Go2 robot control via wireless controller topic."""
+    """ROS2 interface for Go2 robot control via wireless controller topic.
     
-    def __init__(self, setup_sh_path="/home/unitree/vlaa/3thrdparties/unitree_ros2/install/setup.sh"):
-        self.setup_sh_path = setup_sh_path
-        self.topic = "/wirelesscontroller"
-        self.msg_type = "unitree_go/msg/WirelessController"
+    This class uses a simplified ROS2 implementation with proper message handling.
+    """
+    
+    def __init__(self):
         self.logger = get_class_logger('Go2ROS')
-        self.logger.info("🤖 Go2ROS initialized")
-    
-    def _execute_command(self, command):
-        """Execute a shell command and return success status and output."""
+        self.ros_simple = None
+        
         try:
-            import subprocess
-            result = subprocess.run(
-                command, 
-                shell=True, 
-                executable='/bin/bash',
-                capture_output=True, 
-                text=True, 
-                timeout=10
-            )
-            if result.returncode == 0:
-                self.logger.info(f"✅ Command executed successfully")
-                return True, result.stdout
-            else:
-                self.logger.error(f"❌ Command failed: {result.stderr}")
-                return False, result.stderr
-        except subprocess.TimeoutExpired:
-            self.logger.error("❌ Command timed out")
-            return False, "Command timed out"
+            self.ros_simple = get_go2_ros_simple()
+            self.logger.info("✅ Go2ROS initialized with simplified ROS2 implementation")
         except Exception as e:
-            self.logger.error(f"❌ Command error: {e}")
-            return False, str(e)
+            self.logger.error(f"❌ Error initializing Go2ROS: {e}")
+            raise RuntimeError(f"Failed to initialize Go2ROS: {e}")
     
     def publish_control(self, lx=0.0, ly=0.0, rx=0.0, ry=0.0, keys=0, rate=20, times=1):
-        """Publish wireless controller command to ROS2 topic with highest QoS settings.
+        """Publish wireless controller command to ROS2 topic using simplified implementation."""
+        if not self.ros_simple:
+            raise RuntimeError("ROS2 implementation not initialized")
         
-        For movement controls (lx, ly, rx, ry != 0), publishes command once, waits for duration,
-        then sends stop command (0,0,0,0).
-        """
-        # Check if this is a movement control (any stick values are non-zero)
-        is_movement = lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0
-        
-        if is_movement:
-            # For movement controls: publish once, wait, then stop
-            self.logger.info(f"🎮 Movement control detected: lx={lx}, ly={ly}, rx={rx}, ry={ry}")
-            
-            # Publish movement command once (no rate, just once)
-            command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
-                f"--t 10 --r 10 "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            self.logger.info(f"🎮 Movement command:\n---\n{command}\n---")
-            print(f"🔧 Linux movement command: {command}")
-            
-            # Execute movement command
-            success, output = self._execute_command(command)
-            if not success:
-                return success, output
-            
-            # Calculate wait duration: times * (1/rate) seconds
-            wait_duration = times / rate
-            self.logger.info(f"⏳ Waiting {wait_duration:.2f} seconds before stopping...")
-            time.sleep(wait_duration)
-            
-            # Send stop command (0,0,0,0) - publish once
-            stop_command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: 0.0, ly: 0.0, rx: 0.0, ry: 0.0, keys: 0}}' "
-                f"--t 10 --r 10 "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            self.logger.info(f"🛑 Stop command:\n---\n{stop_command}\n---")
-            print(f"🔧 Linux stop command: {stop_command}")
-            
-            # Execute stop command
-            stop_success, stop_output = self._execute_command(stop_command)
-            if stop_success:
-                self.logger.info("✅ Movement control completed successfully")
-                return True, "Movement control completed successfully"
-            else:
-                self.logger.error(f"❌ Stop command failed: {stop_output}")
-                return False, f"Movement executed but stop failed: {stop_output}"
-        else:
-            # For non-movement controls (keys only): use original behavior
-            command = (
-                f"source {self.setup_sh_path} && "
-                f"ros2 topic pub {self.topic} {self.msg_type} "
-                f"'{{lx: {lx}, ly: {ly}, rx: {rx}, ry: {ry}, keys: {keys}}}' "
-                f"-r {rate} --times {times} "
-                f"--qos-reliability reliable --qos-durability volatile --qos-history keep_last --qos-depth 10"
-            )
-            self.logger.info(f"🎮 Non-movement command:\n---\n{command}\n---")
-            
-            self.logger.info(f"🎮 Publishing control with highest QoS: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
-            return self._execute_command(command)
+        return self.ros_simple.publish_control(lx, ly, rx, ry, keys, rate, times)
     
     def execute_tool_command(self, tool_result):
-        """Execute a tool command from VITA server response."""
-        try:
-            # Extract command parameters - handle both old and new formats
-            tool_name = tool_result.get('tool_name', tool_result.get('name', ''))
-            command = tool_result.get('command', tool_result.get('arguments', {}))
-            
-            if tool_name != 'wirelesscontroller':
-                self.logger.warning(f"⚠️ Unknown tool: '{tool_name}'")
-                return False, f"Unknown tool: '{tool_name}'"
-            
-            # Extract wireless controller parameters
-            lx = command.get('lx', 0.0)
-            ly = command.get('ly', 0.0)
-            rx = command.get('rx', 0.0)
-            ry = command.get('ry', 0.0)
-            keys = command.get('keys', 0)
-            rate = command.get('rate', 20)
-            times = command.get('times', 1)
-            
-            self.logger.info(f"🤖 Executing tool command: {tool_name}")
-            self.logger.info(f"   Parameters: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
-            
-            # Execute the command
-            success, output = self.publish_control(lx, ly, rx, ry, keys, rate, times)
-            
-            if success:
-                self.logger.info("✅ Tool command executed successfully")
-                return True, "Command executed successfully"
-            else:
-                self.logger.error(f"❌ Tool command failed: {output}")
-                return False, f"Command failed: {output}"
-                
-        except Exception as e:
-            self.logger.error(f"❌ Error executing tool command: {e}")
-            return False, f"Error: {e}"
+        """Execute a tool command from VITA server response using simplified implementation."""
+        if not self.ros_simple:
+            raise RuntimeError("ROS2 implementation not initialized")
+        
+        return self.ros_simple.execute_tool_command(tool_result)
     
     def stand_up(self):
         """Make the robot stand up from a fall."""
@@ -1432,3 +1175,12 @@ class Go2ROS:
         """Stop the robot."""
         self.logger.info("🤖 Stopping")
         return self.publish_control(keys=0, rate=10, times=3)
+    
+    def cleanup(self):
+        """Clean up resources when the Go2ROS instance is no longer needed."""
+        try:
+            if self.ros_simple:
+                self.ros_simple.cleanup()
+            self.logger.info("🧹 Go2ROS cleanup completed")
+        except Exception as e:
+            self.logger.error(f"❌ Error during cleanup: {e}")

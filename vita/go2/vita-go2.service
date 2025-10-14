@@ -10,7 +10,7 @@ Type=simple
 User=unitree
 Group=unitree
 WorkingDirectory=/home/unitree/vlaa/vita/go2
-ExecStart=/usr/bin/python3 /home/unitree/vlaa/vita/go2/go2_main.py --server 10.1.101.37 --port 8081
+ExecStart=/bin/bash -c "source /home/unitree/vlaa/3thrdparties/unitree_ros2/install/setup.sh && /usr/bin/python3 /home/unitree/vlaa/vita/go2/go2_main.py --server 10.1.101.37 --port 8081"
 ExecReload=/bin/kill -HUP $MAINPID
 Restart=always
 RestartSec=5
@@ -31,6 +31,12 @@ Environment=PULSE_RUNTIME_PATH=/tmp/pulse-runtime
 # ROS environment variables
 Environment=ROS_LOG_DIR=/home/unitree/vlaa/vita/go2/logs/ros
 Environment=ROS_HOME=/home/unitree/vlaa/vita/go2/logs/ros
+Environment=ROS_DOMAIN_ID=0
+Environment=ROS_DISTRO=humble
+Environment=AMENT_PREFIX_PATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install
+Environment=COLCON_PREFIX_PATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install
+Environment=LD_LIBRARY_PATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_go/lib:/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_api/lib
+Environment=PYTHONPATH=/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_go/local/lib/python3.10/dist-packages:/home/unitree/vlaa/3thrdparties/unitree_ros2/install/unitree_api/local/lib/python3.10/dist-packages
 
 # Security settings
 NoNewPrivileges=true
