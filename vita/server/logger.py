@@ -76,9 +76,10 @@ class VITALogger:
         console_handler = logging.StreamHandler()
         console_handler.setLevel(log_level)
         
-        # Console format: level - component - message (simpler, with emojis)
+        # Console format: timestamp - level - component - message (with timestamps)
         console_formatter = logging.Formatter(
-            '%(levelname)s - [%(name)s] %(message)s'
+            '%(asctime)s - %(levelname)s - [%(name)s] %(message)s',
+            datefmt='%Y-%m-%d %H:%M:%S'
         )
         console_handler.setFormatter(console_formatter)
         logger.addHandler(console_handler)

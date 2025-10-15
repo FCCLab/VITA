@@ -93,7 +93,11 @@ class VADProcessor:
                 audio_tensor,
                 self.model,
                 sampling_rate=target_audio_sample_rate,
-                return_seconds=True
+                return_seconds=True,
+                threshold=0.9,
+                min_speech_duration_ms=500,
+                min_silence_duration_ms=300,
+                speech_pad_ms=300,
             )
             
             return speech_timestamps
@@ -690,7 +694,7 @@ class VITAServer:
             
             # Generate filename: timestamp_speech_sessionid.wav
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filename = f"{timestamp}_speech_{session_id}.wav"
+            filename = f"{timestamp}_human_{session_id}.wav"
             filepath = os.path.join(server_dir, filename)
             
             # Save audio file
@@ -729,7 +733,7 @@ class VITAServer:
             
             # Generate filename with new format: timestamp_audio_sessionid.wav
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            filename = f"{timestamp}_audio_{session_id}.wav"
+            filename = f"{timestamp}_bot_{session_id}.wav"
             filepath = os.path.join(server_dir, filename)
             
             # Save audio file

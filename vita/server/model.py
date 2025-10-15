@@ -11,11 +11,9 @@ import sys
 import json
 import glob
 import torch
-import re
 import numpy as np
 from typing import Optional
 from queue import Empty
-from datetime import datetime
 from transformers import TextStreamer
 from enum import Enum
 
@@ -23,7 +21,7 @@ from enum import Enum
 sys.path.insert(0, "/workspace/3thrdparties/VITA")
 
 from vita.model.builder import load_pretrained_model
-from vita.util.mm_utils import get_model_name_from_path, tokenizer_image_audio_token
+from vita.util.mm_utils import get_model_name_from_path, tokenizer_image_audio_token, KeywordsStoppingCriteria
 from vita.conversation import conv_templates, SeparatorStyle
 from vita.constants import IMAGE_TOKEN_INDEX, AUDIO_TOKEN_INDEX
 
@@ -311,6 +309,14 @@ class VITAModelManager:
         self.conv.system[2] = ""
         self.logger.info("💬 Conversation template initialized")
         
+        # Initialize stopping criteria keywords
+        stop_str = self.conv.sep if self.conv.sep_style != SeparatorStyle.TWO else self.conv.sep2
+        keywords = [stop_str]
+        # Create stopping criteria
+        dummy_input_ids = torch.tensor([[1, 2, 3]]).to(self.model.device)
+        self.stopping_criteria = KeywordsStoppingCriteria(keywords, self.tokenizer, dummy_input_ids)
+        self.logger.info("🛑 Stopping criteria initialized")
+        
         # Initialize VITA streamer
         self.logger.info("🎤 Initializing VITA Text Streamer...")
         self.streamer = VITATextStreamer(
@@ -454,21 +460,21 @@ class VITAModelManager:
             self.streamer.session_id = session_id
             if self.streamer.tts_manager:
                 self.streamer.tts_manager.session_id = session_id
-            
+
             # Generate with streaming (audio streaming is handled directly by StreamingTTS)
-            self.logger.info(f"🎯 Starting model.generate() for session {session_id}")
+            self.logger.info(f"🎯 Starting model.generate() for session {session_id}, stopping criteria: {self.stopping_criteria}")
             with torch.no_grad():
                 output_ids = self.model.generate(
                     inputs=input_ids,
                     images=processed_images,
                     audios=processed_audio,
                     sf_masks=None,
-                    max_new_tokens=512,
+                    streamer=self.streamer,
+                    max_new_tokens=1024,
                     do_sample=False,
                     temperature=0.01,
                     use_cache=True,
-                    pad_token_id=self.tokenizer.eos_token_id,
-                    streamer=self.streamer
+                    stopping_criteria=[self.stopping_criteria],
                 )
             
             self.logger.info(f"✅ model.generate() completed for session {session_id}")
