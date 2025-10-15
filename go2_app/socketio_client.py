@@ -28,6 +28,7 @@ class VITASocketIOClient:
         self.audio_stream_count = 0
         self.audio_player = None  # Will be set by the application
         self.audio_recorder = None  # Will be set by the application
+        self.go2_ros = None  # Will be set by the application for robot control
         self.logger = get_class_logger('VITASocketIOClient')
         
         # Statistics tracking
@@ -80,12 +81,18 @@ class VITASocketIOClient:
         self.audio_recorder = audio_recorder
         self.logger.info("🎤 Audio recorder connected to SocketIO client")
     
+    def set_go2_ros(self, go2_ros):
+        """Attach Go2ROS controller for executing robot commands."""
+        self.go2_ros = go2_ros
+        self.logger.info("🤖 Go2ROS controller connected to SocketIO client")
+    
     def connect(self, server_url='http://127.0.0.1:8081'):
         """Connect to the VITA server."""
         try:
             self.logger.info(f"🔌 Connecting to VITA server at {server_url}")
             self.sio.connect(server_url)
             self.logger.info("✅ Connected to VITA server")
+            self._setup_event_handlers()
             return True
         except Exception as e:
             self.logger.error(f"❌ Failed to connect to VITA server: {e}")
@@ -208,9 +215,29 @@ class VITASocketIOClient:
             self.stats['tool_results_received'] += 1
             self.received_data['tool_results'].append(data)
             self.logger.info(f"🔧 Tool result received: {data}")
+
+        @self.sio.event
+        def robot_command(data):
+            """Handle robot command messages from server."""
+            self.last_data_time['timestamp'] = time.time()
+            self.stats['robot_commands_received'] += 1
+            self.logger.info(f"🤖 Robot command received:\n---\n{data}\n---")
+
+            command = data.get('command', {})
+            try:
+                ok = self.go2_ros.send_robot_command(command)
+                if not ok:
+                    self.logger.error(f"❌ Failed to execute robot command: {command}")
+            except Exception as e:
+                self.logger.error(f"❌ Exception executing robot command '{command}': {e}")
     
     def emit_audio_stream(self, audio_data, sample_rate):
         """Emit audio data to the server."""
+        # Check if we're connected before attempting to emit
+        if not self.sio.connected:
+            self.logger.debug(f"🔌 Not connected to server, skipping audio stream emission")
+            return False
+        
         try:
             self.sio.emit('audio_stream', {
                 'audio': audio_data,
@@ -219,17 +246,26 @@ class VITASocketIOClient:
             self.audio_stream_count += 1
             self.stats['audio_ul'] += 1
             self.logger.info(f"📤 Emitted audio stream: {len(audio_data)} samples at {sample_rate}Hz")
+            return True
         except Exception as e:
             self.logger.error(f"❌ Error emitting audio stream: {e}")
+            return False
     
     def emit_text(self, text):
         """Emit text data to the server."""
+        # Check if we're connected before attempting to emit
+        if not self.sio.connected:
+            self.logger.debug(f"🔌 Not connected to server, skipping text emission")
+            return False
+        
         try:
             self.sio.emit('text', {'text': text})
             self.stats['text_ul'] += 1
             self.logger.info(f"📤 Emitted text: {text}")
+            return True
         except Exception as e:
             self.logger.error(f"❌ Error emitting text: {e}")
+            return False
     
     def get_stats(self):
         """Get connection statistics."""

@@ -25,11 +25,11 @@ OUTPUT_DEVICE_INDEX = None  # Use ALSA device name instead of device index
 OUTPUT_DEVICE_NAME = "pulse"  # Pulse device (routes to USB audio through PulseAudio)
 
 # Recording settings
-RECORDING_SAVE_ENABLED = True
+RECORDING_SAVE_ENABLED = False
 RECORDING_SAVE_INTERVAL = 20  # seconds
 
 # Additional constants not moved to audio_player
-INPUT_GAIN = 0.5  # Input gain multiplier (0.5 = 50% of original level)
+INPUT_GAIN = 0.2  # Input gain multiplier (0.5 = 50% of original level)
 
 # Audio volume control
 OUTPUT_VOLUME = 1.0  # Output volume multiplier (1.0 = 100% volume, 0.5 = 50% volume)

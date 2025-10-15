@@ -126,21 +126,18 @@ class ControlNode(Node):
         self.status_pub = self.create_publisher(String, 'vita_go2/status', 10)
         self.status_timer = self.create_timer(1.0, self._publish_status)
 
-        # Logger bridging
-        self.logger = get_class_logger('Go2MainROS')
-        self.get_logger().info('Starting vita_go2_control node')
-
         # App components
         self.client = VITASocketIOClient()
-        self.recorder = AudioRecorder(save_enabled=self.save_recordings, save_interval=self.save_interval)
+        self.recorder = AudioRecorder(save_enabled=self.save_recordings, save_interval=self.save_interval, input_gain=self.input_gain)
         self.audio_player = AudioPlayer()
         self.go2_ros = Go2ROS()
+        # Attach Go2ROS to client so robot_command events can be executed
+        self.client.set_go2_ros(self.go2_ros)
         
         # Connect recorder to client (audio player will be connected after it's started)
         self.client.set_audio_recorder(self.recorder)
 
         # Threads and control flags
-        self._threads_started = False
         self._stop_event = self.thread_manager.add_thread(
             threading.Thread(target=self._run_loop, name="MainWorkerThread", daemon=True)
         )
@@ -149,6 +146,12 @@ class ControlNode(Node):
         worker_thread = threading.Thread(target=self._run_loop, name="MainWorkerThread", daemon=True)
         self.thread_manager.add_thread(worker_thread, self._stop_event)
         worker_thread.start()
+
+        self._start_audio_components()
+
+        # Logger bridging
+        self.logger = get_class_logger(self.__class__.__name__)
+        self.logger.info('Starting vita_go2_control node')
 
     def _publish_status(self):
         msg = String()
@@ -159,12 +162,11 @@ class ControlNode(Node):
         # Check if already connected
         if self.client.sio.connected:
             self.get_logger().warn('Already connected to VITA server')
-            return
+            return True
         
         server_url = f'http://{self.server}:{self.port}'
         self.get_logger().info(f'Connecting to VITA server at {server_url}...')
-        self.client.connect(server_url)
-        self.get_logger().info('Connected to VITA server')
+        return self.client.connect(server_url)
 
     def _start_audio_components(self):
         # Start audio player with thread management
@@ -190,49 +192,33 @@ class ControlNode(Node):
             else:
                 self.get_logger().error('Failed to start recording')
 
-    def _process_tool_commands(self):
-        if hasattr(self.client, 'received_data') and self.client.received_data.get('tool_results'):
-            tool_results = self.client.received_data['tool_results']
-            if tool_results:
-                self.get_logger().info(f'Processing {len(tool_results)} tool command(s)...')
-                for tool_result in tool_results:
-                    tool_name = tool_result.get('tool_name', tool_result.get('name', 'unknown'))
-                    self.get_logger().info(f'Executing tool: {tool_name}')
-                    success, message = self.go2_ros.execute_tool_command(tool_result)
-                    if success:
-                        self.get_logger().info(f"Tool '{tool_name}' executed successfully: {message}")
-                    else:
-                        self.get_logger().error(f"Tool '{tool_name}' failed: {message}")
-                # Clear processed commands
-                self.client.received_data['tool_results'] = []
-
     def _run_loop(self):
-        first_connection = True
         try:
             while not self._stop_event.is_set():
                 try:
-                    if not first_connection:
-                        self.get_logger().info('Attempting to reconnect...')
-                    self._connect()
-                    if not self._threads_started:
-                        self._start_audio_components()
-                        self._threads_started = True
-                    first_connection = False
-
+                    ret = self._connect()
+                    if not ret:
+                        self.get_logger().error('Failed to connect to VITA server')
+                        time.sleep(1.0)
+                        continue
+                    
                     # Inner loop while connected
                     while not self._stop_event.is_set():
-                        if self.client.connection_lost:
-                            self.get_logger().warn('Connection lost, attempting to reconnect...')
-                            break
-                        # Read and send audio
                         audio_data = self.recorder.read_audio_chunk()
-                        if audio_data and self.client.sio.connected:
-                            self.client.emit_audio_stream(audio_data, SAMPLE_RATE)
-                        # Process tool commands
-                        self._process_tool_commands()
-                        time.sleep(0.1)
+                        
+                        # Skip emission if audio data is None (timeout or error)
+                        if audio_data is None:
+                            continue
+                        
+                        ret = self.client.emit_audio_stream(audio_data, SAMPLE_RATE)
+                        if not ret:
+                            # Only log error if we're actually connected (avoid spam when server is down)
+                            if self.client.sio.connected:
+                                self.logger.error('Failed to emit audio stream')
+                            break
+
                 except Exception as e:
-                    self.get_logger().error(f'Connection failed: {e}')
+                    self.logger.error(f'Connection failed: {e}')
                     time.sleep(1.0)
                     continue
         finally:

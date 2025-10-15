@@ -41,10 +41,12 @@ except ImportError:
 class AudioRecorder:
     """Audio recording functionality."""
     
-    def __init__(self, device_index=None, save_enabled=False, save_interval=20):
+    def __init__(self, device_index=None, save_enabled=False, save_interval=20, input_gain=1.0, read_timeout=1.0):
         self.device_index = device_index
         self.save_enabled = save_enabled
         self.save_interval = save_interval
+        self.input_gain = input_gain
+        self.read_timeout = read_timeout  # Timeout in seconds for stream.read operations
         self.recording_buffer = []
         self.recording_start_time = None
         self.recording_lock = threading.Lock()
@@ -53,6 +55,12 @@ class AudioRecorder:
         self.stream = None
         self.is_recording = False
         self.device_sample_rate = None  # actual device rate used by stream
+        
+        # Timeout tracking for reinitialization
+        self.consecutive_timeouts = 0
+        self.max_consecutive_timeouts = 1  # Reinitialize after 5 consecutive timeouts
+        self.last_successful_read = time.time()
+        self.reinit_lock = threading.Lock()
         
         # Initialize audio system
         self._initialize_audio()
@@ -126,18 +134,84 @@ class AudioRecorder:
         if self.save_enabled and self.recording_buffer:
             self._save_recording()
     
+    def _read_stream_with_timeout(self, chunk_size):
+        """
+        Read from audio stream with timeout mechanism.
+        
+        Args:
+            chunk_size (int): Number of frames to read
+            
+        Returns:
+            bytes or None: Audio data if successful, None if timeout or error
+        """
+        result = [None]  # Use list to allow modification in nested function
+        exception = [None]
+        
+        def read_worker():
+            try:
+                result[0] = self.stream.read(chunk_size, exception_on_overflow=False)
+            except Exception as e:
+                exception[0] = e
+        
+        # Start reading in a separate thread
+        read_thread = threading.Thread(target=read_worker, daemon=True)
+        read_thread.start()
+        
+        # Wait for completion or timeout
+        read_thread.join(timeout=self.read_timeout)
+        
+        if read_thread.is_alive():
+            # Timeout occurred
+            self.consecutive_timeouts += 1
+            self.logger.warning(f"⚠️ Audio stream read timeout after {self.read_timeout}s (consecutive: {self.consecutive_timeouts})")
+            
+            # Check if we should reinitialize
+            if self.consecutive_timeouts >= self.max_consecutive_timeouts:
+                self.logger.warning(f"🔄 {self.consecutive_timeouts} consecutive timeouts - attempting audio device reinitialization")
+                self._attempt_reinitialization()
+            
+            return None
+        
+        if exception[0] is not None:
+            # Exception occurred during read
+            self.consecutive_timeouts += 1
+            self.logger.error(f"❌ Audio stream read error: {exception[0]} (consecutive errors: {self.consecutive_timeouts})")
+            
+            # Check if we should reinitialize
+            if self.consecutive_timeouts >= self.max_consecutive_timeouts:
+                self.logger.warning(f"🔄 {self.consecutive_timeouts} consecutive errors - attempting audio device reinitialization")
+                self._attempt_reinitialization()
+            
+            return None
+        
+        # Successful read - reset timeout counter
+        if self.consecutive_timeouts > 0:
+            self.logger.info(f"✅ Audio stream recovered after {self.consecutive_timeouts} consecutive timeouts/errors")
+            self.consecutive_timeouts = 0
+            self.last_successful_read = time.time()
+        
+        return result[0]
+
     def read_audio_chunk(self):
         """Read a chunk of audio data."""
         if not self.is_recording or self.stream is None:
             return None
         
         try:
-            # Read audio data from stream using device chunk size
+            # Read audio data from stream using device chunk size with timeout
             device_chunk_size = max(1, int(self.device_sample_rate * CHUNK_DURATION))
-            audio_data = self.stream.read(device_chunk_size, exception_on_overflow=False)
+            audio_data = self._read_stream_with_timeout(device_chunk_size)
+            
+            # Check if read was successful (not None due to timeout)
+            if audio_data is None:
+                return None
             
             # Convert to numpy array at device rate
             audio_array = np.frombuffer(audio_data, dtype=np.float32)
+
+            # Apply input gain
+            if self.input_gain != 1.0:
+                audio_array = audio_array * self.input_gain
 
             # Resample to application SAMPLE_RATE if needed
             if self.device_sample_rate and self.device_sample_rate != SAMPLE_RATE:
@@ -162,6 +236,36 @@ class AudioRecorder:
             self.logger.error(f"❌ Error reading audio chunk: {e}")
             return None
     
+    def _attempt_reinitialization(self):
+        """Attempt to reinitialize the audio device with exponential backoff."""
+        with self.reinit_lock:
+            # Calculate exponential backoff delay (max 30 seconds)
+            backoff_delay = min(2 ** min(self.consecutive_timeouts - self.max_consecutive_timeouts, 5), 30)
+            
+            self.logger.info(f"🔄 Attempting audio device reinitialization (backoff: {backoff_delay}s)...")
+            
+            # Wait with exponential backoff
+            time.sleep(backoff_delay)
+            
+            # Close existing stream
+            if self.stream is not None:
+                try:
+                    self.stream.close()
+                except:
+                    pass
+                self.stream = None
+            
+            # Reinitialize audio system
+            self._initialize_audio()
+            
+            if self.stream is not None:
+                self.logger.info("✅ Audio device reinitialized successfully")
+                self.consecutive_timeouts = 0  # Reset counter on successful reinit
+                return True
+            else:
+                self.logger.error("❌ Failed to reinitialize audio device")
+                return False
+
     def _restart_audio_device(self):
         """Restart the audio device (useful for device reconnection)."""
         self.logger.info("🔄 Restarting audio device...")
@@ -243,3 +347,68 @@ class AudioRecorder:
             self.p = None
         
         self.logger.info("🧹 Audio recorder cleaned up")
+    
+    def set_input_gain(self, gain):
+        """
+        Set the input gain for audio recording.
+        
+        Args:
+            gain (float): Input gain multiplier (1.0 = normal, >1.0 = amplify, <1.0 = attenuate)
+        """
+        self.input_gain = max(0.0, min(gain, 10.0))  # Clamp between 0 and 10x
+        self.logger.info(f"🎤 Input gain set to: {self.input_gain}x")
+    
+    def get_input_gain(self):
+        """Get the current input gain."""
+        return self.input_gain
+    
+    def set_read_timeout(self, timeout):
+        """
+        Set the timeout for audio stream read operations.
+        
+        Args:
+            timeout (float): Timeout in seconds (must be > 0)
+        """
+        if timeout <= 0:
+            self.logger.warning(f"⚠️ Invalid timeout value {timeout}s, must be > 0")
+            return
+        
+        self.read_timeout = timeout
+        self.logger.info(f"🎤 Read timeout set to: {self.read_timeout}s")
+    
+    def get_read_timeout(self):
+        """Get the current read timeout."""
+        return self.read_timeout
+    
+    def set_timeout_threshold(self, threshold):
+        """
+        Set the number of consecutive timeouts before reinitialization.
+        
+        Args:
+            threshold (int): Number of consecutive timeouts (must be > 0)
+        """
+        if threshold <= 0:
+            self.logger.warning(f"⚠️ Invalid timeout threshold {threshold}, must be > 0")
+            return
+        
+        self.max_consecutive_timeouts = threshold
+        self.logger.info(f"🎤 Timeout threshold set to: {self.max_consecutive_timeouts} consecutive timeouts")
+    
+    def get_timeout_threshold(self):
+        """Get the current timeout threshold."""
+        return self.max_consecutive_timeouts
+    
+    def get_timeout_stats(self):
+        """Get timeout statistics."""
+        return {
+            'consecutive_timeouts': self.consecutive_timeouts,
+            'max_consecutive_timeouts': self.max_consecutive_timeouts,
+            'last_successful_read': self.last_successful_read,
+            'time_since_last_success': time.time() - self.last_successful_read
+        }
+    
+    def reset_timeout_counter(self):
+        """Manually reset the timeout counter."""
+        self.consecutive_timeouts = 0
+        self.last_successful_read = time.time()
+        self.logger.info("🎤 Timeout counter reset")

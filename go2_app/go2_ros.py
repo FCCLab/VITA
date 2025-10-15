@@ -6,8 +6,10 @@ This module contains the Go2ROS class for controlling the Go2 robot
 through ROS2 communication.
 """
 
-from go2_app.logging import get_class_logger
+import time
 
+from go2_app.logging import get_class_logger
+from unitree_go.msg import WirelessController
 
 class Go2ROS:
     """Go2 robot control via ROS2."""
@@ -36,7 +38,7 @@ class Go2ROS:
             # Create publishers
             self.wireless_controller_pub = self.node.create_publisher(
                 WirelessController,
-                '/wireless_controller',
+                '/wirelesscontroller',
                 10
             )
             
@@ -50,33 +52,51 @@ class Go2ROS:
             self.logger.error(f"❌ Failed to initialize ROS2: {e}")
             self.is_initialized = False
     
-    def send_robot_command(self, command_type, **kwargs):
+    def send_robot_command(self, command):
         """Send a command to the Go2 robot."""
         if not self.is_initialized:
             self.logger.warning("⚠️ ROS2 not initialized - cannot send robot command")
             return False
         
         try:
-            from unitree_go.msg import WirelessController
-            
+
             # Create message
             msg = WirelessController()
-            
-            # Set command type and parameters
-            if command_type == 'move':
-                msg.lx = kwargs.get('lx', 0.0)
-                msg.ly = kwargs.get('ly', 0.0)
-                msg.rx = kwargs.get('rx', 0.0)
-                msg.ry = kwargs.get('ry', 0.0)
-            elif command_type == 'stop':
+
+            lx = command.get('lx', 0.0)
+            ly = command.get('ly', 0.0)
+            rx = command.get('rx', 0.0)
+            ry = command.get('ry', 0.0)
+            keys = command.get('keys', 0)
+            times = command.get('times', 1)
+            rate = command.get('rate', 10)
+
+            if keys == -1000:
                 msg.lx = 0.0
                 msg.ly = 0.0
                 msg.rx = 0.0
                 msg.ry = 0.0
-            
+                msg.keys = 0
+            else:
+                msg.lx = lx
+                msg.ly = ly
+                msg.rx = rx
+                msg.ry = ry
+                msg.keys = keys
+
             # Publish message
             self.wireless_controller_pub.publish(msg)
-            self.logger.info(f"🤖 Sent robot command: {command_type} with params: {kwargs}")
+            self.logger.info(f"🤖 Sent robot msg: {msg}")
+
+            if lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0:
+                time.sleep(max(0.0, float(times) / float(rate)))
+                msg.lx = 0.0
+                msg.ly = 0.0
+                msg.rx = 0.0
+                msg.ry = 0.0
+                msg.keys = 0
+                self.wireless_controller_pub.publish(msg)
+                self.logger.info(f"🤖 Sent robot msg: {msg}")
             return True
             
         except Exception as e:
