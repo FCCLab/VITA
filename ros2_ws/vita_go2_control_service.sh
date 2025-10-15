@@ -131,10 +131,7 @@ install_service() {
     
     # Enable the service to start on boot
     systemctl --user enable "$SERVICE_NAME"
-    
-    # Enable lingering for the user to allow services to start at boot
-    sudo loginctl enable-linger unitree
-    
+
     # Verify the service is enabled
     if systemctl --user is-enabled --quiet "$SERVICE_NAME"; then
         print_success "Service installed and enabled for automatic startup on boot"

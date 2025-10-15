@@ -68,20 +68,8 @@ def setup_logging(log_level=logging.INFO):
 # Initialize logging timestamp
 log_timestamp = setup_logging()
 
-def get_class_logger(class_name):
-    """Get a dedicated logger for a specific class."""
-    # Create logs directory if it doesn't exist
-    os.makedirs('./logs', exist_ok=True)
-    
-    # Create class-specific log file (single file per class)
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    log_filename = f'./logs/{class_name}_{timestamp}.log'
-    
-    # Create logger
-    logger = logging.getLogger(class_name)
-    logger.setLevel(logging.INFO)
-    
-    return logger
+# Import logging from the main logging module
+from go2_app.logging import get_class_logger
 
 
 # ============================================================================
@@ -444,7 +432,7 @@ class AudioPlayer:
         
         # Initialize PyAudio
         self.p = pyaudio.PyAudio()
-        self.logger = logging.getLogger('AudioPlayer')
+        self.logger = get_class_logger('AudioPlayer')
         self.logger.info(f"🔊 AudioPlayer initialized with {buffer_size_seconds}s buffer")
         
         # Initialize audio stream

@@ -1,7 +1,7 @@
 [Unit]
 Description=VITA Go2 Control ROS2 Node
-After=network-online.target sound.target pipewire.service pipewire-pulse.service
-Wants=network-online.target
+After=graphical-session.target sound.target pulseaudio.service network-online.target
+Wants=sound.target pulseaudio.service network-online.target
 
 [Service]
 Type=simple
@@ -10,6 +10,7 @@ Environment=ROS_DOMAIN_ID=0
 Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
 Environment=XDG_RUNTIME_DIR=/run/user/1000
 WorkingDirectory=/home/unitree/vlaa/ros2_ws
+ExecStartPre=/home/unitree/vlaa/ros2_ws/wait_for_blink500b2.sh
 ExecStart=/bin/bash -lc '/home/unitree/vlaa/ros2_ws/run_vita_go2_service.sh'
 Restart=on-failure
 RestartSec=5

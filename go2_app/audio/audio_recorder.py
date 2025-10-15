@@ -26,9 +26,11 @@ from go2_app.constants import (
 from go2_app.audio.audio_player import (
     find_blink500b2_by_pulseaudio_name,
     find_blink500b2_device,
-    find_default_input_device,
-    get_class_logger
+    find_default_input_device
 )
+
+# Import logging from the main logging module
+from go2_app.logging import get_class_logger
 
 # Audio Library Imports and Availability Checks
 try:
@@ -67,24 +69,31 @@ class AudioRecorder:
     
     def _initialize_audio(self):
         """Initialize the audio recording system."""
-        try:
-            import pyaudio
+        while True:
+            import importlib
+            importlib.reload(pyaudio)
             self.p = pyaudio.PyAudio()
-        except ImportError:
-            self.logger.error("❌ PyAudio not available - cannot initialize audio recording")
-            return
-        
-        # Determine which device to use - require Blink500B2, no fallback
-        if self.device_index is None:
-            # Always try to find Blink500B2+ device first
-            self.device_index = find_blink500b2_by_pulseaudio_name()
-            if self.device_index is None:
-                self.device_index = find_blink500b2_device()
 
-        # If Blink500B2 not found, fail fast (no fallback allowed)
-        if self.device_index is None:
-            self.logger.fatal("❌ FATAL: Blink500B2 microphone not found; recording requires Blink500B2 present")
-            raise RuntimeError("Blink500B2 microphone not found")
+            # Wait for Blink500B2 microphone to become available
+            self.logger.info("🔍 Waiting for Blink500B2 microphone to become available...")
+            retry_count = 0
+
+            # Determine which device to use - require Blink500B2, no fallback
+            if self.device_index is None:
+                # Always try to find Blink500B2+ device first
+                self.device_index = find_blink500b2_by_pulseaudio_name()
+                if self.device_index is None:
+                    self.device_index = find_blink500b2_device()
+
+            # If Blink500B2 found, break out of retry loop
+            if self.device_index is not None:
+                self.logger.info(f"✅ Blink500B2 microphone found after {retry_count} seconds")
+                break
+                
+            # If not found, wait and retry
+            retry_count += 1
+            self.logger.info(f"⏳ Blink500B2 microphone not found, retrying in 1 second... (attempt {retry_count})")
+            time.sleep(1)
         
         # Determine device sample rate (Blink uses 48kHz)
         device_info = self.p.get_device_info_by_index(self.device_index)
