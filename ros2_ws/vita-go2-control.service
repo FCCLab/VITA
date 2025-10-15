@@ -1,11 +1,10 @@
 [Unit]
 Description=VITA Go2 Control ROS2 Node
-After=network-online.target
+After=network-online.target sound.target pipewire.service pipewire-pulse.service
 Wants=network-online.target
 
 [Service]
 Type=simple
-User=unitree
 Environment=RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 Environment=ROS_DOMAIN_ID=0
 Environment=PULSE_SERVER=unix:/run/user/1000/pulse/native
@@ -17,9 +16,5 @@ RestartSec=5
 StandardOutput=journal
 StandardError=journal
 
-# Audio access
-SupplementaryGroups=audio
-SupplementaryGroups=pulse-access
-
 [Install]
-WantedBy=multi-user.target
+WantedBy=default.target
