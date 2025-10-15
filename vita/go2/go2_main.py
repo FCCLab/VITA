@@ -32,21 +32,32 @@ import argparse
 import signal
 import sys
 
+# Add Python path for go2_app imports
+sys.path.insert(0, '/home/unitree/vlaa')
+
 # Import common functions and constants
-from go2_common import (
+from go2_app import (
     # Classes
-    VITASocketIOClient, AudioRecorder, RingBufferAudioPlayer, Go2ROS,
+    VITASocketIOClient, Go2ROS,
     
     # Constants
-    SAMPLE_RATE, INPUT_GAIN, INPUT_DEVICE_INDEX,
+    INPUT_GAIN,
+    
+    # Functions
+    get_class_logger
+)
+from go2_app.audio import (
+    # Classes
+    AudioRecorder, RingBufferAudioPlayer,
+    
+    # Constants
+    SAMPLE_RATE, INPUT_DEVICE_INDEX,
     RECORDING_SAVE_ENABLED, RECORDING_SAVE_INTERVAL,
     
     # Audio availability flags
-    AUDIO_PLAYBACK_AVAILABLE, AUDIO_RECORDING_AVAILABLE,
     
     # Functions
-    list_available_devices, list_available_speakers,
-    get_class_logger
+    list_available_devices, list_available_speakers
 )
 
 # Global variables for cleanup
@@ -170,11 +181,14 @@ def main(server='127.0.0.1', port=8081):
                     logger.info("🔊 Starting continuous audio threads...")
                     
                     # Start audio player
-                    if AUDIO_PLAYBACK_AVAILABLE:
-                        audio_player.start()
+                    audio_player.start()
                     
                     # Start recording
-                    if AUDIO_RECORDING_AVAILABLE:
+                    try:
+                        import pyaudio
+                    except ImportError:
+                        pass
+                    else:
                         if recorder.start_recording():
                             logger.info("🎤 Recording started successfully")
                         else:

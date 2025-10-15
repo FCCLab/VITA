@@ -11,32 +11,29 @@ from rclpy.node import Node
 from std_msgs.msg import String
 
 # Ensure we can import shared Go2 app modules and set ROS env first
-GO2_APP_DIR = '/home/unitree/vlaa/vita/go2'
+GO2_APP_DIR = '/home/unitree/vlaa'
 if GO2_APP_DIR not in sys.path:
     sys.path.insert(0, GO2_APP_DIR)
 
-# Source ROS overlay and set LD_LIBRARY_PATH before importing go2_common/go2_ros_simple
+# Source ROS overlay and set LD_LIBRARY_PATH before importing go2_app modules
 try:
     from setup_ros_env import setup_ros_environment  # type: ignore
     setup_ros_environment()
 except Exception:
     pass
 
-from go2_common import (  # noqa: E402
+from go2_app import (  # noqa: E402
     VITASocketIOClient,
-    AudioRecorder,
-    RingBufferAudioPlayer,
     Go2ROS,
-    SAMPLE_RATE,
     INPUT_GAIN,
-    INPUT_DEVICE_INDEX,
+    get_class_logger
+)
+from go2_app.audio import (  # noqa: E402
+    AudioRecorder,
+    AudioPlayer,
     RECORDING_SAVE_ENABLED,
     RECORDING_SAVE_INTERVAL,
-    AUDIO_PLAYBACK_AVAILABLE,
-    AUDIO_RECORDING_AVAILABLE,
-    list_available_devices,
-    list_available_speakers,
-    get_class_logger,
+    SAMPLE_RATE,
 )
 
 
@@ -135,8 +132,8 @@ class ControlNode(Node):
 
         # App components
         self.client = VITASocketIOClient()
-        self.recorder = AudioRecorder(input_gain=self.input_gain, save_enabled=self.save_recordings, save_interval=self.save_interval)
-        self.audio_player = RingBufferAudioPlayer(buffer_size_seconds=50)
+        self.recorder = AudioRecorder(save_enabled=self.save_recordings, save_interval=self.save_interval)
+        self.audio_player = AudioPlayer()
         self.go2_ros = Go2ROS()
         
         # Connect recorder to client (audio player will be connected after it's started)
@@ -170,37 +167,24 @@ class ControlNode(Node):
         self.get_logger().info('Connected to VITA server')
 
     def _start_audio_components(self):
-        # List audio devices once
-        list_available_devices()
-        list_available_speakers()
-
-        # Setup recorder device
-        device_preference = 'blink500b2' if self.device_pref == 'blink500b2' else 'default'
-        if not self.recorder.find_and_setup_device(device_preference):
-            self.get_logger().error('Cannot setup audio input device. Node will continue without recording.')
-        else:
-            self.get_logger().info('Audio input device configured')
-
         # Start audio player with thread management
-        if AUDIO_PLAYBACK_AVAILABLE:
-            self.audio_player.start()
-            # Add audio player thread to manager
-            if hasattr(self.audio_player, 'thread') and self.audio_player.thread:
-                self.thread_manager.add_thread(
-                    self.audio_player.thread, 
-                    self.audio_player.thread_stop
-                )
-            # Wait a moment for the audio player to fully start
-            time.sleep(0.5)
-            # Connect audio player to client after it's started and running
-            if self.audio_player.is_running():
-                self.client.set_audio_player(self.audio_player)
-                self.get_logger().info('Audio player thread started, managed, and connected to client')
-            else:
-                self.get_logger().error('Audio player failed to start properly')
+        self.audio_player.start()
+        # Add audio player thread to manager
+        if hasattr(self.audio_player, 'thread') and self.audio_player.thread:
+            self.thread_manager.add_thread(
+                self.audio_player.thread, 
+                self.audio_player.thread_stop
+            )
+
+        self.client.set_audio_player(self.audio_player)
+        self.get_logger().info('Audio player thread started, managed, and connected to client')
 
         # Start recorder
-        if AUDIO_RECORDING_AVAILABLE:
+        try:
+            import pyaudio
+        except ImportError:
+            pass
+        else:
             if self.recorder.start_recording():
                 self.get_logger().info('Recording started successfully')
             else:
@@ -243,7 +227,7 @@ class ControlNode(Node):
                         # Read and send audio
                         audio_data = self.recorder.read_audio_chunk()
                         if audio_data and self.client.sio.connected:
-                            self.client.emit_audio_stream(audio_data, self.recorder.server_sample_rate)
+                            self.client.emit_audio_stream(audio_data, SAMPLE_RATE)
                         # Process tool commands
                         self._process_tool_commands()
                         time.sleep(0.1)
