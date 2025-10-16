@@ -83,6 +83,15 @@ class Go2ROS:
                 msg.rx = rx
                 msg.ry = ry
                 msg.keys = keys
+                if keys != 0:
+                    standup_msg =  WirelessController()
+                    standup_msg.lx = 0.0
+                    standup_msg.ly = 0.0
+                    standup_msg.rx = 0.0
+                    standup_msg.ry = 0.0
+                    standup_msg.keys = 1056
+                    self.wireless_controller_pub.publish(standup_msg)
+                    time.sleep(0.5)
 
             # Publish message
             self.wireless_controller_pub.publish(msg)
