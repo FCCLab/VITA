@@ -112,7 +112,7 @@ class Go2ROSSimple:
         return logger
     
     def publish_control(self, lx: float = 0.0, ly: float = 0.0, rx: float = 0.0, 
-                       ry: float = 0.0, keys: int = 0, rate: int = 20, times: int = 1) -> Tuple[bool, str]:
+                       ry: float = 0.0, keys: int = 0, rate: int = 20, duration: float = 1.0) -> Tuple[bool, str]:
         """Publish wireless controller command to ROS2 topic using rclpy publisher."""
         
         # Create a proper WirelessController message to validate parameters
@@ -139,22 +139,24 @@ class Go2ROSSimple:
             if is_movement:
                 # Publish once, wait, then send stop
                 self._publish_once(lx, ly, rx, ry, keys)
-                wait_duration = max(0.0, float(times) / float(rate)) if rate > 0 else 0.0
+                wait_duration = max(0.0, float(duration))
                 self.logger.info(f"⏳ Waiting {wait_duration:.2f} seconds before stopping...")
                 time.sleep(wait_duration)
                 self._publish_once(0.0, 0.0, 0.0, 0.0, 0)
                 self.logger.info("✅ Movement control completed successfully")
                 return True, "Movement control completed successfully"
             else:
-                # Keys-only: publish at rate for times
-                self.logger.info(f"🎮 Publishing non-movement control via rclpy: keys={keys}, rate={rate}, times={times}")
+                # Keys-only: publish at rate for duration
+                self.logger.info(f"🎮 Publishing non-movement control via rclpy: keys={keys}, rate={rate}, duration={duration}")
                 count = 0
                 period = 1.0 / rate if rate > 0 else 0
-                while count < max(1, int(times)):
+                total_time = 0.0
+                while total_time < duration:
                     self._publish_once(lx, ly, rx, ry, keys)
                     count += 1
                     if period > 0:
                         time.sleep(period)
+                        total_time += period
                 return True, "Keys command published"
         except Exception as e:
             self.logger.error(f"❌ rclpy publish failed: {e}")
@@ -191,13 +193,13 @@ class Go2ROSSimple:
             ry = command.get('ry', 0.0)
             keys = command.get('keys', 0)
             rate = command.get('rate', 20)
-            times = command.get('times', 1)
+            duration = command.get('duration', 1.0)
 
             # Special emergency stop: keys == -1000
             if keys == -1000:
                 self.logger.info("🛑 Emergency stop requested (keys = -1000). Stopping all actions now.")
                 # Force immediate stop: zero all axes and keys
-                stop_success, stop_output = self.publish_control(lx=0.0, ly=0.0, rx=0.0, ry=0.0, keys=0, rate=10, times=1)
+                stop_success, stop_output = self.publish_control(lx=0.0, ly=0.0, rx=0.0, ry=0.0, keys=0, rate=10, duration=1.0)
                 if stop_success:
                     self.logger.info("✅ Emergency stop command sent successfully")
                     return True, "Emergency stop executed"
@@ -206,10 +208,10 @@ class Go2ROSSimple:
                     return False, f"Emergency stop failed: {stop_output}"
             
             self.logger.info(f"🤖 Executing tool command: {tool_name}")
-            self.logger.info(f"   Parameters: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
+            self.logger.info(f"   Parameters: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, duration={duration}")
             
             # Execute the command
-            success, output = self.publish_control(lx, ly, rx, ry, keys, rate, times)
+            success, output = self.publish_control(lx, ly, rx, ry, keys, rate, duration)
             
             if success:
                 self.logger.info("✅ Tool command executed successfully")
@@ -226,52 +228,52 @@ class Go2ROSSimple:
     def stand_up(self) -> Tuple[bool, str]:
         """Make the robot stand up from a fall."""
         self.logger.info("🤖 Standing up from fall")
-        return self.publish_control(keys=1056, rate=10, times=5)
+        return self.publish_control(keys=1056, rate=10, duration=0.5)
     
     def sit_down(self) -> Tuple[bool, str]:
         """Make the robot sit down."""
         self.logger.info("🤖 Sitting down")
-        return self.publish_control(keys=513, rate=10, times=5)
+        return self.publish_control(keys=513, rate=10, duration=0.5)
     
     def stretch(self) -> Tuple[bool, str]:
         """Make the robot stretch."""
         self.logger.info("🤖 Stretching")
-        return self.publish_control(keys=272, rate=10, times=5)
+        return self.publish_control(keys=272, rate=10, duration=0.5)
     
     def shake_hands(self) -> Tuple[bool, str]:
         """Make the robot shake hands."""
         self.logger.info("🤖 Shaking hands")
-        return self.publish_control(keys=528, rate=10, times=5)
+        return self.publish_control(keys=528, rate=10, duration=0.5)
     
     def show_love(self) -> Tuple[bool, str]:
         """Make the robot show love."""
         self.logger.info("🤖 Showing love")
-        return self.publish_control(keys=2064, rate=10, times=5)
+        return self.publish_control(keys=2064, rate=10, duration=0.5)
     
     def pounce(self) -> Tuple[bool, str]:
         """Make the robot pounce."""
         self.logger.info("🤖 Pouncing")
-        return self.publish_control(keys=1025, rate=10, times=5)
+        return self.publish_control(keys=1025, rate=10, duration=0.5)
     
     def jump_forward(self) -> Tuple[bool, str]:
         """Make the robot jump forward."""
         self.logger.info("🤖 Jumping forward")
-        return self.publish_control(keys=257, rate=10, times=5)
+        return self.publish_control(keys=257, rate=10, duration=0.5)
     
     def greet(self) -> Tuple[bool, str]:
         """Make the robot greet."""
         self.logger.info("🤖 Greeting")
-        return self.publish_control(keys=258, rate=10, times=5)
+        return self.publish_control(keys=258, rate=10, duration=0.5)
     
     def dance(self) -> Tuple[bool, str]:
         """Make the robot dance."""
         self.logger.info("🤖 Dancing")
-        return self.publish_control(keys=514, rate=10, times=5)
+        return self.publish_control(keys=514, rate=10, duration=0.5)
     
     def stop(self) -> Tuple[bool, str]:
         """Stop the robot."""
         self.logger.info("🤖 Stopping")
-        return self.publish_control(keys=0, rate=10, times=3)
+        return self.publish_control(keys=0, rate=10, duration=0.3)
     
     def cleanup(self):
         """Clean up resources when the Go2ROS instance is no longer needed."""
@@ -300,7 +302,7 @@ if __name__ == '__main__':
         
         # Test basic functionality
         print("🧪 Testing basic control...")
-        success, message = go2_ros.publish_control(keys=0, rate=1, times=1)
+        success, message = go2_ros.publish_control(keys=0, rate=1, duration=1.0)
         print(f"Test result: {success}, {message}")
         
         print("✅ Go2ROSSimple test completed")

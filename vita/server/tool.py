@@ -130,9 +130,9 @@ class WirelessControllerTool(Tool):
             ry = kwargs.get("ry", 0.0)  # right stick y axis (-1.0 to 1.0)
             keys = kwargs.get("keys", 0)  # button state
             rate = kwargs.get("rate", 10)  # publish rate (Hz)
-            times = kwargs.get("times", 1)  # number of times to repeat
+            duration = kwargs.get("duration", 1.0)  # duration in seconds
             
-            self.logger.info(f"WirelessController: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, times={times}")
+            self.logger.info(f"WirelessController: lx={lx}, ly={ly}, rx={rx}, ry={ry}, keys={keys}, rate={rate}, duration={duration}")
             
             # Validate input ranges
             for axis, value in [("lx", lx), ("ly", ly), ("rx", rx), ("ry", ry)]:
@@ -153,9 +153,9 @@ class WirelessControllerTool(Tool):
                     "ry": ry,
                     "keys": keys,
                     "rate": rate,
-                    "times": times
+                    "duration": duration
                 },
-                "message": f"Robot control command: move({lx:.2f}, {ly:.2f}), rotate({rx:.2f}, {ry:.2f}), keys={keys}, rate={rate}Hz, repeat={times} times"
+                "message": f"Robot control command: move({lx:.2f}, {ly:.2f}), rotate({rx:.2f}, {ry:.2f}), keys={keys}, rate={rate}Hz, duration={duration}s"
             }
             
             # Send command to the tool queue

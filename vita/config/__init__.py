@@ -5,13 +5,15 @@ GO2SimpleMovementDatasets = [GO2SimpleMovementDataset]
 GO2SelfIdentificationDatasets = [GO2SelfIdentificationDataset]
 GO2PredefinedActionDatasets = [GO2PredefinedActionDataset]
 GO2CasualConversationDatasets = [GO2CasualConversationDataset]
+GO2NegativeActionsDatasets = [GO2NegativeActionsDataset]
 
 # Combined GO2 datasets for comprehensive training
 GO2AllDatasets = [
     GO2SimpleMovementDataset,
     GO2SelfIdentificationDataset,
     GO2PredefinedActionDataset,
-    GO2CasualConversationDataset
+    GO2CasualConversationDataset,
+    GO2NegativeActionsDataset
 ]
 
 DataConfig = {
@@ -19,7 +21,8 @@ DataConfig = {
     "go2_self_identification": GO2SelfIdentificationDatasets,
     "go2_predefined_action": GO2PredefinedActionDatasets,
     "go2_casual_conversation": GO2CasualConversationDatasets,
-    "go2_all": GO2AllDatasets,  # Combined training with all four datasets
+    "go2_negative_actions": GO2NegativeActionsDatasets,
+    "go2_all": GO2AllDatasets,  # Combined training with all five datasets
 }
 
 NoPatchSets = ["khair", "jester"]

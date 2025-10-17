@@ -1,19 +1,27 @@
 # GO2 Robot Training Datasets
 
-This directory contains three specialized datasets for training the GO2 quadruped robot with different capabilities.
+This directory contains five specialized datasets for training the GO2 quadruped robot with different capabilities.
 
 ## Dataset Overview
 
 ### 1. Simple Movement Dataset (`dataset.go2.simple-movement.json`)
-- **Purpose**: Parameterized robot movement commands with calculated rate and times
-- **Entries**: 132 training examples
+- **Purpose**: Parameterized robot movement commands with calculated rate and duration
+- **Entries**: 180 training examples (90 original + 90 with command variety)
 - **Content**: Forward, backward, left, right, turn movements with specific distances, durations, and degrees
-- **Tool Calls**: All entries include movement tool calls with calculated rate and times based on movement parameters
-- **Sample Commands**: 
-  - "Can you move forward for 2 meters?"
-  - "Please turn right 90 degrees"
-  - "Move backward 1 meter"
-  - "Circle clockwise for 1 circle"
+- **Tool Calls**: All entries include movement tool calls with calculated rate and duration based on movement parameters
+- **Command Variety**: Includes polite, impolite, and alternative expressions for natural language diversity
+- **Movement Types**: 
+  - **Linear Movements**: `moveforward`, `movebackward`, `totheleft`, `totheright` (0.5, 1.0, 2.0, 3.0, 5.0 meters)
+  - **Rotational Movements**: `turnleft`, `turnright` (30, 45, 90, 180, 270 degrees)
+- **Command Styles**:
+  - **Polite**: "Could you please move forward for 2 meters?", "Would you mind turning right 90 degrees?"
+  - **Impolite**: "Move forward 2 meters.", "Turn right 90 degrees."
+  - **Alternative**: "I need you to move forward 2 meters.", "Go ahead and turn right 90 degrees."
+- **Technical Features**:
+  - **Speed Calculations**: Forward/backward 2.0 m/s, lateral 0.5 m/s, rotation 20°/s
+  - **Timing Calculations**: Automatic duration and rate calculations
+  - **Thinking Process**: AI reasoning with `<thinking>` tags showing decision-making
+  - **Wait Patterns**: `<wait>X<wait>\nI have [completed action]`
 
 ### 2. Self-Identification Dataset (`dataset.go2.self-identification.json`)
 - **Purpose**: Robot identity and comprehensive self-description
@@ -67,7 +75,26 @@ This directory contains three specialized datasets for training the GO2 quadrupe
   - "Can you greet me and then dance?"
   - "No, you are not dancing, you are greeting, please try to dance again"
 
-### 4. Casual Conversation Dataset (`dataset.go2.casual-conversation.json`)
+### 4. Negative Actions Dataset (`dataset.go2.negative-actions.json`)
+- **Purpose**: Commands that the robot cannot understand or execute
+- **Entries**: 77 training examples
+- **Content**: 
+  - **Physical Impossibilities**: Fly, swim, climb walls, walk on ceiling, move through walls
+  - **Unsupported Actions**: Cook, drive car, write letters, pick up objects, open doors
+  - **Invalid Commands**: Extreme movements, invalid parameters, impossible combinations
+  - **Dangerous/Unsafe Actions**: Jump off buildings, walk into traffic, destroy property
+  - **Technical Limitations**: Access internet, hack systems, control other robots
+  - **Biological Impossibilities**: Feel emotions, eat food, breathe, reproduce, age
+- **Tool Calls**: No tool calls (refusal responses only)
+- **Sample Commands**:
+  - "Can you fly?"
+  - "Cook me dinner"
+  - "Jump 10 meters high"
+  - "Attack someone"
+  - "Feel emotions"
+  - "Pause"
+
+### 5. Casual Conversation Dataset (`dataset.go2.casual-conversation.json`)
 - **Purpose**: Friendly, casual conversations and small talk
 - **Entries**: 50 training examples
 - **Content**: Compliments, greetings, personal questions, robot feelings, friendly interactions
@@ -114,10 +141,27 @@ Movement and action commands include tool calls in this format:
     "ry": 0.0,    // Right stick Y-axis
     "keys": 514,  // Action key code
     "rate": 20,   // Movement rate
-    "times": 1    // Duration multiplier
+    "duration": 1    // Duration in seconds
   }
 }</tool_call>
 ```
+
+## Recent Updates
+
+### Simple Movement Dataset Enhancements (Latest)
+- **Command Variety**: Added 90 new entries with polite, impolite, and alternative command expressions
+- **Natural Language Diversity**: Multiple ways to express the same movement command
+- **Thinking Process**: Enhanced AI reasoning with detailed `<thinking>` tags
+- **Clean Formatting**: Removed unnecessary words ("now", "please", "...") from thinking content
+- **Proper Punctuation**: Fixed spacing and punctuation issues for better readability
+
+### Dataset Statistics
+- **Total Entries**: 599 across all five datasets
+- **Simple Movement**: 180 entries (doubled with command variety)
+- **Self-Identification**: 140 entries
+- **Predefined Actions**: 152 entries  
+- **Negative Actions**: 77 entries
+- **Casual Conversation**: 50 entries
 
 ## Usage in Training
 
@@ -126,6 +170,7 @@ These datasets can be used individually or combined:
 - **Individual Training**: Train specific capabilities (movement, identity, actions)
 - **Combined Training**: Use all datasets together for comprehensive robot training
 - **Progressive Training**: Start with simple movement, add identity, then actions
+- **Command Variety Training**: Use the enhanced simple movement dataset for natural language understanding
 
 ## Configuration
 
@@ -138,10 +183,12 @@ GO2PredefinedActionDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset
 ```
 
 Available dataset keys:
-- `go2_simple_movement`: Basic movement training (132 entries)
+- `go2_simple_movement`: Basic movement training (180 entries)
 - `go2_self_identification`: Identity and capability training (140 entries)
-- `go2_predefined_action`: Special action training (36 entries)
-- `go2_all`: Combined training (308 total entries from all three datasets)
+- `go2_predefined_action`: Special action training (152 entries)
+- `go2_negative_actions`: Negative action training (77 entries)
+- `go2_casual_conversation`: Casual conversation training (50 entries)
+- `go2_all`: Combined training (599 total entries from all five datasets)
 
 ## Usage in Training
 
@@ -190,15 +237,17 @@ cd /home/tuannv/vlaa/vita/datasets/go2
 python build_go2_datasets.py
 ```
 
-This will regenerate all three datasets with the latest content and variations.
+This will regenerate all five datasets with the latest content and variations.
 
 ## File Structure
 
 ```
 /home/tuannv/vlaa/vita/datasets/go2/
-├── dataset.go2.simple-movement.json      # 60 movement entries
-├── dataset.go2.self-identification.json  # 20 identity entries  
-├── dataset.go2.predefined-action.json    # 36 action entries
+├── dataset.go2.simple-movement.json      # 180 movement entries (with command variety)
+├── dataset.go2.self-identification.json  # 140 identity entries  
+├── dataset.go2.predefined-action.json    # 152 action entries
+├── dataset.go2.negative-actions.json     # 77 negative action entries
+├── dataset.go2.casual-conversation.json  # 50 casual conversation entries
 ├── build_go2_datasets.py                 # Dataset generation script
 ├── update_datasets.py                    # Validation and update script
 ├── test_datasets.py                      # Testing script

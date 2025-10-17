@@ -11,6 +11,7 @@ import time
 from go2_app.logging import get_class_logger
 from unitree_go.msg import WirelessController
 
+
 class Go2ROS:
     """Go2 robot control via ROS2."""
     
@@ -68,7 +69,7 @@ class Go2ROS:
             rx = command.get('rx', 0.0)
             ry = command.get('ry', 0.0)
             keys = command.get('keys', 0)
-            times = command.get('times', 1)
+            duration = command.get('duration', 1.0)
             rate = command.get('rate', 10)
 
             if keys == -1000:
@@ -83,22 +84,20 @@ class Go2ROS:
                 msg.rx = rx
                 msg.ry = ry
                 msg.keys = keys
-                if keys != 0:
-                    standup_msg =  WirelessController()
-                    standup_msg.lx = 0.0
-                    standup_msg.ly = 0.0
-                    standup_msg.rx = 0.0
-                    standup_msg.ry = 0.0
-                    standup_msg.keys = 1056
-                    self.wireless_controller_pub.publish(standup_msg)
-                    time.sleep(0.5)
 
-            # Publish message
+            pub_rate = rate if rate > 0 else 10
+            ros_rate = self.node.create_rate(pub_rate)
+
             self.wireless_controller_pub.publish(msg)
             self.logger.info(f"🤖 Sent robot msg: {msg}")
 
             if lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0:
-                time.sleep(max(0.0, float(times) / float(rate)))
+                start_time = time.time()
+                while time.time() - start_time < float(duration):
+                    self.wireless_controller_pub.publish(msg)
+                    ros_rate.sleep()
+
+                # After movement duration, send zeroed message to stop motion
                 msg.lx = 0.0
                 msg.ly = 0.0
                 msg.rx = 0.0

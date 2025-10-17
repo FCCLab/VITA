@@ -1,6 +1,6 @@
 [
   {
-    "id": "action_000",
+    "id": "action_dance_000",
     "conversations": [
       {
         "from": "human",
@@ -13,7 +13,7 @@
     ]
   },
   {
-    "id": "action_001",
+    "id": "action_dance_001",
     "conversations": [
       {
         "from": "human",
@@ -26,7 +26,7 @@
     ]
   },
   {
-    "id": "action_002",
+    "id": "action_dance_002",
     "conversations": [
       {
         "from": "human",
@@ -39,7 +39,7 @@
     ]
   },
   {
-    "id": "action_003",
+    "id": "action_dance_003",
     "conversations": [
       {
         "from": "human",
@@ -52,7 +52,7 @@
     ]
   },
   {
-    "id": "action_004",
+    "id": "action_greet_000",
     "conversations": [
       {
         "from": "human",
@@ -65,7 +65,7 @@
     ]
   },
   {
-    "id": "action_005",
+    "id": "action_greet_001",
     "conversations": [
       {
         "from": "human",
@@ -78,7 +78,7 @@
     ]
   },
   {
-    "id": "action_006",
+    "id": "action_greet_002",
     "conversations": [
       {
         "from": "human",
@@ -91,7 +91,7 @@
     ]
   },
   {
-    "id": "action_007",
+    "id": "action_greet_003",
     "conversations": [
       {
         "from": "human",
@@ -104,7 +104,7 @@
     ]
   },
   {
-    "id": "action_008",
+    "id": "action_stretch_000",
     "conversations": [
       {
         "from": "human",
@@ -117,7 +117,7 @@
     ]
   },
   {
-    "id": "action_009",
+    "id": "action_stretch_001",
     "conversations": [
       {
         "from": "human",
@@ -130,7 +130,7 @@
     ]
   },
   {
-    "id": "action_010",
+    "id": "action_stretch_002",
     "conversations": [
       {
         "from": "human",
@@ -143,7 +143,7 @@
     ]
   },
   {
-    "id": "action_011",
+    "id": "action_stretch_003",
     "conversations": [
       {
         "from": "human",
@@ -156,59 +156,280 @@
     ]
   },
   {
-    "id": "action_012",
+    "id": "action_showhand_000",
     "conversations": [
       {
         "from": "human",
-        "value": "Can you shake hands?"
+        "value": "Can you show hand?"
       },
       {
         "from": "gpt",
-        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+        "value": "I'd be happy to show hand with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
       }
     ]
   },
   {
-    "id": "action_013",
+    "id": "action_showhand_001",
     "conversations": [
       {
         "from": "human",
-        "value": "Please shake hands"
+        "value": "Please show hand"
       },
       {
         "from": "gpt",
-        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+        "value": "I'd be happy to show hand with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
       }
     ]
   },
   {
-    "id": "action_014",
+    "id": "action_showhand_002",
     "conversations": [
       {
         "from": "human",
-        "value": "shake hands please"
+        "value": "show hand please"
       },
       {
         "from": "gpt",
-        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+        "value": "I'd be happy to show hand with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
       }
     ]
   },
   {
-    "id": "action_015",
+    "id": "action_showhand_003",
     "conversations": [
       {
         "from": "human",
-        "value": "I want you to shake hands"
+        "value": "I want you to show hand"
       },
       {
         "from": "gpt",
-        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+        "value": "I'd be happy to show hand with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
       }
     ]
   },
   {
-    "id": "action_016",
+    "id": "action_showhand_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you extend your hand to me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to extend my hand to you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_005",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please give me your hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to give you my hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_006",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I'd like to see your hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you my hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_007",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you reach out to me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to reach out to you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_008",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please offer me your hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to offer you my hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_009",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you present your hand to me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to present my hand to you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_010",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want to see your paw"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you my paw!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_011",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you give me a high five?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_012",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please put your hand out"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to put my hand out!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_013",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you hold out your hand?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to hold out my hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_014",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I'd like to touch your hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you my hand so you can touch it!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_015",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you demonstrate your hand movement?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to demonstrate my hand movement!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_016",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please show me your hand gesture"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you my hand gesture!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_017",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you wave your hand at me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to wave my hand at you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_018",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want to see your hand up close"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you my hand up close!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_019",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you display your hand for me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to display my hand for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_020",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please reveal your hand to me"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to reveal my hand to you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_show_love_000",
     "conversations": [
       {
         "from": "human",
@@ -221,7 +442,7 @@
     ]
   },
   {
-    "id": "action_017",
+    "id": "action_show_love_001",
     "conversations": [
       {
         "from": "human",
@@ -234,7 +455,7 @@
     ]
   },
   {
-    "id": "action_018",
+    "id": "action_show_love_002",
     "conversations": [
       {
         "from": "human",
@@ -247,7 +468,7 @@
     ]
   },
   {
-    "id": "action_019",
+    "id": "action_show_love_003",
     "conversations": [
       {
         "from": "human",
@@ -260,7 +481,7 @@
     ]
   },
   {
-    "id": "action_020",
+    "id": "action_pounce_000",
     "conversations": [
       {
         "from": "human",
@@ -273,7 +494,7 @@
     ]
   },
   {
-    "id": "action_021",
+    "id": "action_pounce_001",
     "conversations": [
       {
         "from": "human",
@@ -286,7 +507,7 @@
     ]
   },
   {
-    "id": "action_022",
+    "id": "action_pounce_002",
     "conversations": [
       {
         "from": "human",
@@ -299,7 +520,7 @@
     ]
   },
   {
-    "id": "action_023",
+    "id": "action_pounce_003",
     "conversations": [
       {
         "from": "human",
@@ -312,7 +533,7 @@
     ]
   },
   {
-    "id": "action_024",
+    "id": "action_jump_forward_000",
     "conversations": [
       {
         "from": "human",
@@ -325,7 +546,7 @@
     ]
   },
   {
-    "id": "action_025",
+    "id": "action_jump_forward_001",
     "conversations": [
       {
         "from": "human",
@@ -338,7 +559,7 @@
     ]
   },
   {
-    "id": "action_026",
+    "id": "action_jump_forward_002",
     "conversations": [
       {
         "from": "human",
@@ -351,7 +572,7 @@
     ]
   },
   {
-    "id": "action_027",
+    "id": "action_jump_forward_003",
     "conversations": [
       {
         "from": "human",
@@ -364,7 +585,7 @@
     ]
   },
   {
-    "id": "action_028",
+    "id": "action_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -372,12 +593,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested."
+        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now."
       }
     ]
   },
   {
-    "id": "action_029",
+    "id": "action_sit_down_001",
     "conversations": [
       {
         "from": "human",
@@ -385,12 +606,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested."
+        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now."
       }
     ]
   },
   {
-    "id": "action_030",
+    "id": "action_sit_down_002",
     "conversations": [
       {
         "from": "human",
@@ -398,12 +619,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested."
+        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now."
       }
     ]
   },
   {
-    "id": "action_031",
+    "id": "action_sit_down_003",
     "conversations": [
       {
         "from": "human",
@@ -411,12 +632,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested."
+        "value": "I'll sit down for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now."
       }
     ]
   },
   {
-    "id": "action_032",
+    "id": "action_stand_up_000",
     "conversations": [
       {
         "from": "human",
@@ -429,7 +650,7 @@
     ]
   },
   {
-    "id": "action_033",
+    "id": "action_stand_up_001",
     "conversations": [
       {
         "from": "human",
@@ -442,7 +663,7 @@
     ]
   },
   {
-    "id": "action_034",
+    "id": "action_stand_up_002",
     "conversations": [
       {
         "from": "human",
@@ -455,7 +676,7 @@
     ]
   },
   {
-    "id": "action_035",
+    "id": "action_stand_up_003",
     "conversations": [
       {
         "from": "human",
@@ -468,7 +689,7 @@
     ]
   },
   {
-    "id": "action_036",
+    "id": "action_dance_004",
     "conversations": [
       {
         "from": "human",
@@ -481,7 +702,7 @@
     ]
   },
   {
-    "id": "action_037",
+    "id": "action_sit_down_004",
     "conversations": [
       {
         "from": "human",
@@ -494,7 +715,7 @@
     ]
   },
   {
-    "id": "action_038",
+    "id": "action_stretch_004",
     "conversations": [
       {
         "from": "human",
@@ -507,7 +728,7 @@
     ]
   },
   {
-    "id": "action_039",
+    "id": "action_greet_004",
     "conversations": [
       {
         "from": "human",
@@ -520,7 +741,7 @@
     ]
   },
   {
-    "id": "action_040",
+    "id": "action_show_love_004",
     "conversations": [
       {
         "from": "human",
@@ -533,7 +754,7 @@
     ]
   },
   {
-    "id": "action_041",
+    "id": "action_pounce_004",
     "conversations": [
       {
         "from": "human",
@@ -546,7 +767,7 @@
     ]
   },
   {
-    "id": "action_042",
+    "id": "action_jump_forward_004",
     "conversations": [
       {
         "from": "human",
@@ -559,7 +780,7 @@
     ]
   },
   {
-    "id": "action_043",
+    "id": "action_sit_down_005",
     "conversations": [
       {
         "from": "human",
@@ -567,12 +788,12 @@
       },
       {
         "from": "gpt",
-        "value": "You definitely deserve some rest after such a busy day! Let me sit down with you so we can both take a break.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested. Sometimes the best thing we can do is just take a moment to rest and recharge. You've earned this break!"
+        "value": "You definitely deserve some rest after such a busy day! Let me sit down with you so we can both take a break.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. Sometimes the best thing we can do is just take a moment to rest and recharge. You've earned this break!"
       }
     ]
   },
   {
-    "id": "action_044",
+    "id": "action_greet_005",
     "conversations": [
       {
         "from": "human",
@@ -585,7 +806,7 @@
     ]
   },
   {
-    "id": "action_045",
+    "id": "action_dance_005",
     "conversations": [
       {
         "from": "human",
@@ -598,7 +819,7 @@
     ]
   },
   {
-    "id": "action_046",
+    "id": "action_greet_006",
     "conversations": [
       {
         "from": "human",
@@ -611,7 +832,7 @@
     ]
   },
   {
-    "id": "action_047",
+    "id": "action_sit_down_006",
     "conversations": [
       {
         "from": "human",
@@ -624,7 +845,7 @@
     ]
   },
   {
-    "id": "action_048",
+    "id": "action_showhand_021",
     "conversations": [
       {
         "from": "human",
@@ -637,7 +858,7 @@
     ]
   },
   {
-    "id": "action_049",
+    "id": "action_show_love_005",
     "conversations": [
       {
         "from": "human",
@@ -650,7 +871,7 @@
     ]
   },
   {
-    "id": "action_050",
+    "id": "action_stand_up_004",
     "conversations": [
       {
         "from": "human",
@@ -663,7 +884,7 @@
     ]
   },
   {
-    "id": "action_051",
+    "id": "action_jump_forward_005",
     "conversations": [
       {
         "from": "human",
@@ -676,7 +897,7 @@
     ]
   },
   {
-    "id": "action_052",
+    "id": "action_sit_down_007",
     "conversations": [
       {
         "from": "human",
@@ -684,12 +905,12 @@
       },
       {
         "from": "gpt",
-        "value": "You absolutely deserve a rest after being on your feet all day! Let me sit down with you so we can both take a well-deserved break.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested. Rest is so important when you've been standing all day. Your legs will thank you for this break!"
+        "value": "You absolutely deserve a rest after being on your feet all day! Let me sit down with you so we can both take a well-deserved break.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. Rest is so important when you've been standing all day. Your legs will thank you for this break!"
       }
     ]
   },
   {
-    "id": "action_053",
+    "id": "action_greet_007",
     "conversations": [
       {
         "from": "human",
@@ -702,7 +923,7 @@
     ]
   },
   {
-    "id": "action_054",
+    "id": "action_dance_006",
     "conversations": [
       {
         "from": "human",
@@ -715,7 +936,7 @@
     ]
   },
   {
-    "id": "action_055",
+    "id": "action_greet_008",
     "conversations": [
       {
         "from": "human",
@@ -728,7 +949,7 @@
     ]
   },
   {
-    "id": "action_056",
+    "id": "action_stretch_005",
     "conversations": [
       {
         "from": "human",
@@ -741,7 +962,7 @@
     ]
   },
   {
-    "id": "action_057",
+    "id": "action_showhand_022",
     "conversations": [
       {
         "from": "human",
@@ -754,7 +975,7 @@
     ]
   },
   {
-    "id": "action_058",
+    "id": "action_sit_down_008",
     "conversations": [
       {
         "from": "human",
@@ -767,7 +988,7 @@
     ]
   },
   {
-    "id": "action_059",
+    "id": "action_pounce_005",
     "conversations": [
       {
         "from": "human",
@@ -780,7 +1001,7 @@
     ]
   },
   {
-    "id": "action_060",
+    "id": "action_jump_forward_006",
     "conversations": [
       {
         "from": "human",
@@ -793,7 +1014,7 @@
     ]
   },
   {
-    "id": "action_061",
+    "id": "action_stand_up_005",
     "conversations": [
       {
         "from": "human",
@@ -801,12 +1022,12 @@
       },
       {
         "from": "gpt",
-        "value": "You definitely need a break after standing for so long! Let me sit down with you so we can both rest our tired feet.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call>\n\nI'm now sitting down as requested. Standing for hours is so tiring! This break will help your feet recover and give you the energy to continue."
+        "value": "You definitely need a break after standing for so long! Let me sit down with you so we can both rest our tired feet.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. Standing for hours is so tiring! This break will help your feet recover and give you the energy to continue."
       }
     ]
   },
   {
-    "id": "action_062",
+    "id": "action_greet_009",
     "conversations": [
       {
         "from": "human",
@@ -819,7 +1040,7 @@
     ]
   },
   {
-    "id": "action_063",
+    "id": "action_show_love_006",
     "conversations": [
       {
         "from": "human",
@@ -832,7 +1053,7 @@
     ]
   },
   {
-    "id": "action_064",
+    "id": "action_greet_010",
     "conversations": [
       {
         "from": "human",
@@ -845,7 +1066,7 @@
     ]
   },
   {
-    "id": "action_065",
+    "id": "action_showhand_023",
     "conversations": [
       {
         "from": "human",
@@ -858,7 +1079,7 @@
     ]
   },
   {
-    "id": "action_066",
+    "id": "action_greet_011",
     "conversations": [
       {
         "from": "human",
@@ -871,7 +1092,7 @@
     ]
   },
   {
-    "id": "action_067",
+    "id": "action_show_love_007",
     "conversations": [
       {
         "from": "human",
@@ -884,7 +1105,7 @@
     ]
   },
   {
-    "id": "action_068",
+    "id": "action_jump_forward_007",
     "conversations": [
       {
         "from": "human",
@@ -897,7 +1118,7 @@
     ]
   },
   {
-    "id": "action_069",
+    "id": "action_jump_forward_008",
     "conversations": [
       {
         "from": "human",
@@ -910,7 +1131,7 @@
     ]
   },
   {
-    "id": "action_070",
+    "id": "action_sit_down_009",
     "conversations": [
       {
         "from": "human",
@@ -923,7 +1144,7 @@
     ]
   },
   {
-    "id": "action_071",
+    "id": "action_greet_012",
     "conversations": [
       {
         "from": "human",
@@ -936,7 +1157,7 @@
     ]
   },
   {
-    "id": "action_072",
+    "id": "action_show_love_008",
     "conversations": [
       {
         "from": "human",
@@ -949,7 +1170,7 @@
     ]
   },
   {
-    "id": "action_073",
+    "id": "action_stand_up_006",
     "conversations": [
       {
         "from": "human",
@@ -962,7 +1183,7 @@
     ]
   },
   {
-    "id": "action_074",
+    "id": "action_dance_007",
     "conversations": [
       {
         "from": "human",
@@ -975,7 +1196,7 @@
     ]
   },
   {
-    "id": "action_075",
+    "id": "action_sit_down_010",
     "conversations": [
       {
         "from": "human",
@@ -983,12 +1204,12 @@
       },
       {
         "from": "gpt",
-        "value": "You absolutely deserve a break after such long, demanding shifts! Let me sit down with you so we can both rest and recover from the physical demands of your important work.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested. Healthcare workers like you are heroes, and you need to take care of yourself too. This rest will help you recharge for your next shift."
+        "value": "You absolutely deserve a break after such long, demanding shifts! Let me sit down with you so we can both rest and recover from the physical demands of your important work.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. Healthcare workers like you are heroes, and you need to take care of yourself too. This rest will help you recharge for your next shift."
       }
     ]
   },
   {
-    "id": "action_076",
+    "id": "action_showhand_024",
     "conversations": [
       {
         "from": "human",
@@ -1001,7 +1222,7 @@
     ]
   },
   {
-    "id": "action_077",
+    "id": "action_sit_down_011",
     "conversations": [
       {
         "from": "human",
@@ -1014,7 +1235,7 @@
     ]
   },
   {
-    "id": "action_078",
+    "id": "action_jump_forward_009",
     "conversations": [
       {
         "from": "human",
@@ -1027,7 +1248,7 @@
     ]
   },
   {
-    "id": "action_079",
+    "id": "action_jump_forward_010",
     "conversations": [
       {
         "from": "human",
@@ -1040,7 +1261,7 @@
     ]
   },
   {
-    "id": "action_080",
+    "id": "action_stand_up_007",
     "conversations": [
       {
         "from": "human",
@@ -1053,7 +1274,7 @@
     ]
   },
   {
-    "id": "action_081",
+    "id": "action_stretch_006",
     "conversations": [
       {
         "from": "human",
@@ -1066,7 +1287,7 @@
     ]
   },
   {
-    "id": "action_082",
+    "id": "action_greet_013",
     "conversations": [
       {
         "from": "human",
@@ -1079,7 +1300,7 @@
     ]
   },
   {
-    "id": "action_083",
+    "id": "action_sit_down_012",
     "conversations": [
       {
         "from": "human",
@@ -1092,7 +1313,7 @@
     ]
   },
   {
-    "id": "action_084",
+    "id": "action_greet_014",
     "conversations": [
       {
         "from": "human",
@@ -1105,7 +1326,7 @@
     ]
   },
   {
-    "id": "action_085",
+    "id": "action_greet_015",
     "conversations": [
       {
         "from": "human",
@@ -1118,7 +1339,7 @@
     ]
   },
   {
-    "id": "action_086",
+    "id": "action_dance_008",
     "conversations": [
       {
         "from": "human",
@@ -1131,7 +1352,7 @@
     ]
   },
   {
-    "id": "action_087",
+    "id": "action_showhand_025",
     "conversations": [
       {
         "from": "human",
@@ -1144,7 +1365,7 @@
     ]
   },
   {
-    "id": "action_088",
+    "id": "action_dance_009",
     "conversations": [
       {
         "from": "human",
@@ -1157,7 +1378,7 @@
     ]
   },
   {
-    "id": "action_089",
+    "id": "action_show_love_009",
     "conversations": [
       {
         "from": "human",
@@ -1170,7 +1391,7 @@
     ]
   },
   {
-    "id": "action_090",
+    "id": "action_jump_forward_011",
     "conversations": [
       {
         "from": "human",
@@ -1183,7 +1404,7 @@
     ]
   },
   {
-    "id": "action_091",
+    "id": "action_jump_forward_012",
     "conversations": [
       {
         "from": "human",
@@ -1196,7 +1417,7 @@
     ]
   },
   {
-    "id": "action_092",
+    "id": "action_stand_up_008",
     "conversations": [
       {
         "from": "human",
@@ -1204,12 +1425,12 @@
       },
       {
         "from": "gpt",
-        "value": "Trade shows can be exhausting! You definitely need a break after standing all day. Let me sit down with you so we can both rest our tired feet.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call>\n\nI'm now sitting down as requested. Standing all day at trade shows is so tiring! This break will help your feet recover and give you the energy to finish strong."
+        "value": "Trade shows can be exhausting! You definitely need a break after standing all day. Let me sit down with you so we can both rest our tired feet.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. Standing all day at trade shows is so tiring! This break will help your feet recover and give you the energy to finish strong."
       }
     ]
   },
   {
-    "id": "action_093",
+    "id": "action_greet_016",
     "conversations": [
       {
         "from": "human",
@@ -1222,7 +1443,7 @@
     ]
   },
   {
-    "id": "action_094",
+    "id": "action_showhand_026",
     "conversations": [
       {
         "from": "human",
@@ -1235,7 +1456,7 @@
     ]
   },
   {
-    "id": "action_095",
+    "id": "action_show_love_010",
     "conversations": [
       {
         "from": "human",
@@ -1248,7 +1469,7 @@
     ]
   },
   {
-    "id": "action_096",
+    "id": "action_stand_up_009",
     "conversations": [
       {
         "from": "human",
@@ -1261,7 +1482,7 @@
     ]
   },
   {
-    "id": "action_097",
+    "id": "action_stretch_007",
     "conversations": [
       {
         "from": "human",
@@ -1274,7 +1495,7 @@
     ]
   },
   {
-    "id": "action_098",
+    "id": "action_dance_010",
     "conversations": [
       {
         "from": "human",
@@ -1287,7 +1508,7 @@
     ]
   },
   {
-    "id": "action_099",
+    "id": "action_sit_down_013",
     "conversations": [
       {
         "from": "human",
@@ -1295,12 +1516,12 @@
       },
       {
         "from": "gpt",
-        "value": "You're so thoughtful to notice! I am feeling a bit tense. Let me sit down and take a moment to relax and unwind.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested. You're absolutely right - sometimes we all need to take a moment to sit down and relax. Thank you for being so caring and observant!"
+        "value": "You're so thoughtful to notice! I am feeling a bit tense. Let me sit down and take a moment to relax and unwind.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. You're absolutely right - sometimes we all need to take a moment to sit down and relax. Thank you for being so caring and observant!"
       }
     ]
   },
   {
-    "id": "action_100",
+    "id": "action_show_love_011",
     "conversations": [
       {
         "from": "human",
@@ -1313,7 +1534,7 @@
     ]
   },
   {
-    "id": "action_101",
+    "id": "action_jump_forward_013",
     "conversations": [
       {
         "from": "human",
@@ -1326,7 +1547,7 @@
     ]
   },
   {
-    "id": "action_102",
+    "id": "action_stretch_008",
     "conversations": [
       {
         "from": "human",
@@ -1339,7 +1560,7 @@
     ]
   },
   {
-    "id": "action_103",
+    "id": "action_stand_up_010",
     "conversations": [
       {
         "from": "human",
@@ -1352,7 +1573,7 @@
     ]
   },
   {
-    "id": "action_104",
+    "id": "action_greet_017",
     "conversations": [
       {
         "from": "human",
@@ -1365,7 +1586,7 @@
     ]
   },
   {
-    "id": "action_105",
+    "id": "action_jump_forward_014",
     "conversations": [
       {
         "from": "human",
@@ -1378,7 +1599,7 @@
     ]
   },
   {
-    "id": "action_106",
+    "id": "action_showhand_027",
     "conversations": [
       {
         "from": "human",
@@ -1386,12 +1607,12 @@
       },
       {
         "from": "gpt",
-        "value": "You're so perceptive! I am feeling a bit distant and formal. You're right that making a more personal connection helps. Let me shake hands - that's a great way to be more approachable and friendly.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake. You're absolutely right - a handshake helps me feel more approachable and friendly. Thank you for the great advice!"
+        "value": "You're so perceptive! I am feeling a bit distant and formal. You're right that making a more personal connection helps. Let me show hand - that's a great way to be more approachable and friendly.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake. You're absolutely right - a handshake helps me feel more approachable and friendly. Thank you for the great advice!"
       }
     ]
   },
   {
-    "id": "action_107",
+    "id": "action_show_love_012",
     "conversations": [
       {
         "from": "human",
@@ -1404,7 +1625,7 @@
     ]
   },
   {
-    "id": "action_108",
+    "id": "action_jump_forward_015",
     "conversations": [
       {
         "from": "human",
@@ -1417,7 +1638,7 @@
     ]
   },
   {
-    "id": "action_109",
+    "id": "action_greet_018",
     "conversations": [
       {
         "from": "human",
@@ -1430,7 +1651,7 @@
     ]
   },
   {
-    "id": "action_110",
+    "id": "action_sit_down_014",
     "conversations": [
       {
         "from": "human",
@@ -1438,12 +1659,12 @@
       },
       {
         "from": "gpt",
-        "value": "You're so caring and perceptive! I am feeling a bit overwhelmed and stressed. You're absolutely right that taking a step back and resting helps. Let me sit down and take a moment to calm down.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI'm now sitting down as requested. You're so right - taking a moment to sit down and rest really does help me feel more calm and centered. Thank you for being so understanding and caring!"
+        "value": "You're so caring and perceptive! I am feeling a bit overwhelmed and stressed. You're absolutely right that taking a step back and resting helps. Let me sit down and take a moment to calm down.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call>\n\nI am sitting down, I cannot move around as freely now. You're so right - taking a moment to sit down and rest really does help me feel more calm and centered. Thank you for being so understanding and caring!"
       }
     ]
   },
   {
-    "id": "multi_action_000",
+    "id": "action_greet_dance_000",
     "conversations": [
       {
         "from": "human",
@@ -1451,12 +1672,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
       }
     ]
   },
   {
-    "id": "multi_action_001",
+    "id": "action_greet_dance_001",
     "conversations": [
       {
         "from": "human",
@@ -1464,12 +1685,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
       }
     ]
   },
   {
-    "id": "multi_action_002",
+    "id": "action_greet_dance_002",
     "conversations": [
       {
         "from": "human",
@@ -1477,12 +1698,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
       }
     ]
   },
   {
-    "id": "multi_action_003",
+    "id": "action_stretch_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1490,12 +1711,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait 3s> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
       }
     ]
   },
   {
-    "id": "multi_action_004",
+    "id": "action_stretch_sit_down_001",
     "conversations": [
       {
         "from": "human",
@@ -1503,12 +1724,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait 3s> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
       }
     ]
   },
   {
-    "id": "multi_action_005",
+    "id": "action_dance_show_love_000",
     "conversations": [
       {
         "from": "human",
@@ -1516,12 +1737,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait 5s> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
+        "value": "I'll dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
       }
     ]
   },
   {
-    "id": "multi_action_006",
+    "id": "action_dance_show_love_001",
     "conversations": [
       {
         "from": "human",
@@ -1529,38 +1750,38 @@
       },
       {
         "from": "gpt",
-        "value": "I'll dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait 5s> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
+        "value": "I'll dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
       }
     ]
   },
   {
-    "id": "multi_action_007",
+    "id": "action_greet_showhand_000",
     "conversations": [
       {
         "from": "human",
-        "value": "Can you greet me and shake hands?"
+        "value": "Can you greet me and show hand?"
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now shake hands. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now show hand. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands."
       }
     ]
   },
   {
-    "id": "multi_action_008",
+    "id": "action_greet_showhand_001",
     "conversations": [
       {
         "from": "human",
-        "value": "Please greet me first, then let's shake hands"
+        "value": "Please greet me first, then let's show hand"
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now shake hands. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now show hand. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands."
       }
     ]
   },
   {
-    "id": "multi_action_009",
+    "id": "action_jump_forward_pounce_000",
     "conversations": [
       {
         "from": "human",
@@ -1568,12 +1789,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait 1s> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
+        "value": "I'll jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
       }
     ]
   },
   {
-    "id": "multi_action_010",
+    "id": "action_jump_forward_pounce_001",
     "conversations": [
       {
         "from": "human",
@@ -1581,12 +1802,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait 1s> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
+        "value": "I'll jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
       }
     ]
   },
   {
-    "id": "multi_action_011",
+    "id": "action_stand_up_stretch_000",
     "conversations": [
       {
         "from": "human",
@@ -1594,12 +1815,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait 2s> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching."
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching."
       }
     ]
   },
   {
-    "id": "multi_action_012",
+    "id": "action_stand_up_stretch_001",
     "conversations": [
       {
         "from": "human",
@@ -1607,12 +1828,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait 2s> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching."
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching."
       }
     ]
   },
   {
-    "id": "multi_action_013",
+    "id": "action_greet_dance_show_love_000",
     "conversations": [
       {
         "from": "human",
@@ -1620,12 +1841,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait 5s> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
       }
     ]
   },
   {
-    "id": "multi_action_014",
+    "id": "action_greet_dance_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1633,12 +1854,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait 5s> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
       }
     ]
   },
   {
-    "id": "multi_action_015",
+    "id": "action_stretch_jump_forward_pounce_000",
     "conversations": [
       {
         "from": "human",
@@ -1646,12 +1867,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait 3s> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait 1s> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
+        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing."
       }
     ]
   },
   {
-    "id": "multi_action_016",
+    "id": "action_greet_dance_show_love_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1659,12 +1880,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait 2s> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait 5s> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love. <wait 3s> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love. <wait>3</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
       }
     ]
   },
   {
-    "id": "multi_action_017",
+    "id": "action_stand_up_stretch_jump_forward_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1672,12 +1893,168 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait 2s> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait 3s> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait 1s> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
       }
     ]
   },
   {
-    "id": "complex_000",
+    "id": "action_stand_up_greet_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you stand up and then greet me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting."
+      }
+    ]
+  },
+  {
+    "id": "action_stand_up_show_love_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please stand up first, then show me some love"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
+      }
+    ]
+  },
+  {
+    "id": "action_stand_up_dance_sit_down_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to stand up, dance, and then sit down"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+      }
+    ]
+  },
+  {
+    "id": "action_stretch_stand_up_jump_forward_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you stretch, stand up, and then jump forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward."
+      }
+    ]
+  },
+  {
+    "id": "action_greet_stand_up_showhand_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please greet me, stand up, and then show hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now show hand. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands."
+      }
+    ]
+  },
+  {
+    "id": "action_pounce_stand_up_dance_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you pounce, stand up, and then dance?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing. <wait>1</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
+      }
+    ]
+  },
+  {
+    "id": "action_show_love_stand_up_stretch_sit_down_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to show love, stand up, stretch, and then sit down"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love. <wait>3</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+      }
+    ]
+  },
+  {
+    "id": "action_jump_forward_pounce_stand_up_greet_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you jump forward, pounce, stand up, and then greet me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing. <wait>1</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting."
+      }
+    ]
+  },
+  {
+    "id": "action_stretch_stand_up_jump_forward_pounce_sit_down_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please do a full exercise routine: stretch, stand up, jump, pounce, and then sit down"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I am jumping forward. <wait>1</wait> I will now pounce. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am pouncing. <wait>1</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+      }
+    ]
+  },
+  {
+    "id": "action_greet_show_love_stand_up_dance_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you greet me, show love, stand up, and then dance?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love. <wait>3</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing."
+      }
+    ]
+  },
+  {
+    "id": "action_showhand_stand_up_stretch_show_love_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to show hand, stand up, stretch, and then show me love"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show hand. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am shaking hands. <wait>2</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now stretch. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am stretching. <wait>3</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love."
+      }
+    ]
+  },
+  {
+    "id": "action_greet_stand_up_dance_show_love_sit_down_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you do a performance routine: greet, stand up, dance, show love, and then sit down?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll greet. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am greeting. <wait>2</wait> I will now stand up. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am standing up. <wait>2</wait> I will now dance. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am dancing. <wait>5</wait> I will now show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am showing love. <wait>3</wait> I will now sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am sitting down."
+      }
+    ]
+  },
+  {
+    "id": "action_complex_dance_000",
     "conversations": [
       {
         "from": "human",
@@ -1685,12 +2062,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. I was greeting when you wanted me to dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing correctly."
+        "value": "I understand the correction. I was greeting when you wanted me to dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing correctly."
       }
     ]
   },
   {
-    "id": "complex_001",
+    "id": "action_complex_stretch_000",
     "conversations": [
       {
         "from": "human",
@@ -1698,12 +2075,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. I was sit downing when you wanted me to stretch. Let me stretch now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am now stretching correctly."
+        "value": "I understand the correction. I was sit downing when you wanted me to stretch. Let me stretch now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am now stretching correctly."
       }
     ]
   },
   {
-    "id": "complex_002",
+    "id": "action_complex_dance_001",
     "conversations": [
       {
         "from": "human",
@@ -1711,12 +2088,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. I was show loveing when you wanted me to dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing correctly."
+        "value": "I understand the correction. I was show loveing when you wanted me to dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <wait>3</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing correctly."
       }
     ]
   },
   {
-    "id": "complex_003",
+    "id": "action_complex_pounce_000",
     "conversations": [
       {
         "from": "human",
@@ -1724,25 +2101,25 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. I was jump forwarding when you wanted me to pounce. Let me pounce now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing correctly."
+        "value": "I understand the correction. I was jump forwarding when you wanted me to pounce. Let me pounce now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing correctly."
       }
     ]
   },
   {
-    "id": "complex_004",
+    "id": "action_complex_showhand_000",
     "conversations": [
       {
         "from": "human",
-        "value": "You're greeting when I asked you to shake hands. Try again"
+        "value": "You're greeting when I asked you to show hand. Try again"
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. I was greeting when you wanted me to shake hands. Let me shake hands now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now shake handsing correctly."
+        "value": "I understand the correction. I was greeting when you wanted me to show hand. Let me show hand now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now show handing correctly."
       }
     ]
   },
   {
-    "id": "complex_005",
+    "id": "action_complex_greet_000",
     "conversations": [
       {
         "from": "human",
@@ -1750,12 +2127,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop dancing and greet instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting as requested."
+        "value": "I'll stop dancing and greet instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting as requested."
       }
     ]
   },
   {
-    "id": "complex_006",
+    "id": "action_complex_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1763,12 +2140,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop stretching and sit down instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am now sit downing as requested."
+        "value": "I'll stop stretching and sit down instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am now sit downing as requested."
       }
     ]
   },
   {
-    "id": "complex_007",
+    "id": "action_complex_dance_002",
     "conversations": [
       {
         "from": "human",
@@ -1776,12 +2153,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop show loveing and dance instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing as requested."
+        "value": "I'll stop show loveing and dance instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing as requested."
       }
     ]
   },
   {
-    "id": "complex_008",
+    "id": "action_complex_stand_up_000",
     "conversations": [
       {
         "from": "human",
@@ -1789,12 +2166,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop jump forwarding and stand up instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am now stand uping as requested."
+        "value": "I'll stop jump forwarding and stand up instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1056}}</tool_call> I am now stand uping as requested."
       }
     ]
   },
   {
-    "id": "complex_009",
+    "id": "action_complex_greet_001",
     "conversations": [
       {
         "from": "human",
@@ -1802,12 +2179,12 @@
       },
       {
         "from": "gpt",
-        "value": "I'll stop pouncing and greet instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting as requested."
+        "value": "I'll stop pouncing and greet instead. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting as requested."
       }
     ]
   },
   {
-    "id": "complex_010",
+    "id": "action_complex_dance_003",
     "conversations": [
       {
         "from": "human",
@@ -1815,12 +2192,12 @@
       },
       {
         "from": "gpt",
-        "value": "I see the confusion. I was greeting when you meant dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing as you intended."
+        "value": "I see the confusion. I was greeting when you meant dance. Let me dance now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing as you intended."
       }
     ]
   },
   {
-    "id": "complex_011",
+    "id": "action_complex_stretch_001",
     "conversations": [
       {
         "from": "human",
@@ -1828,12 +2205,12 @@
       },
       {
         "from": "gpt",
-        "value": "I see the confusion. I was sit downing when you meant stretch. Let me stretch now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am now stretching as you intended."
+        "value": "I see the confusion. I was sit downing when you meant stretch. Let me stretch now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> I am now stretching as you intended."
       }
     ]
   },
   {
-    "id": "complex_012",
+    "id": "action_complex_show_love_000",
     "conversations": [
       {
         "from": "human",
@@ -1841,12 +2218,12 @@
       },
       {
         "from": "gpt",
-        "value": "I see the confusion. I was dancing when you meant show love. Let me show love now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am now show loveing as you intended."
+        "value": "I see the confusion. I was dancing when you meant show love. Let me show love now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I am now show loveing as you intended."
       }
     ]
   },
   {
-    "id": "complex_013",
+    "id": "action_complex_pounce_001",
     "conversations": [
       {
         "from": "human",
@@ -1854,12 +2231,12 @@
       },
       {
         "from": "gpt",
-        "value": "I see the confusion. I was jump forwarding when you meant pounce. Let me pounce now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing as you intended."
+        "value": "I see the confusion. I was jump forwarding when you meant pounce. Let me pounce now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing as you intended."
       }
     ]
   },
   {
-    "id": "complex_014",
+    "id": "action_complex_showhand_001",
     "conversations": [
       {
         "from": "human",
@@ -1867,12 +2244,12 @@
       },
       {
         "from": "gpt",
-        "value": "I see the confusion. I was greeting when you meant shake hands. Let me shake hands now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now shake handsing as you intended."
+        "value": "I see the confusion. I was greeting when you meant show hand. Let me show hand now. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now show handing as you intended."
       }
     ]
   },
   {
-    "id": "complex_015",
+    "id": "action_complex_dance_004",
     "conversations": [
       {
         "from": "human",
@@ -1880,12 +2257,12 @@
       },
       {
         "from": "gpt",
-        "value": "No problem! I was dancing correctly. Now I'll greet as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting."
+        "value": "No problem! I was dancing correctly. Now I'll greet as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> I am now greeting."
       }
     ]
   },
   {
-    "id": "complex_016",
+    "id": "action_complex_sit_down_001",
     "conversations": [
       {
         "from": "human",
@@ -1893,12 +2270,12 @@
       },
       {
         "from": "gpt",
-        "value": "No problem! I was stretching correctly. Now I'll sit down as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am now sit downing."
+        "value": "No problem! I was stretching correctly. Now I'll sit down as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I am now sit downing."
       }
     ]
   },
   {
-    "id": "complex_017",
+    "id": "action_complex_show_love_001",
     "conversations": [
       {
         "from": "human",
@@ -1906,12 +2283,12 @@
       },
       {
         "from": "gpt",
-        "value": "No problem! I was show loveing correctly. Now I'll dance as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing."
+        "value": "No problem! I was show loveing correctly. Now I'll dance as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> I am now dancing."
       }
     ]
   },
   {
-    "id": "complex_018",
+    "id": "action_complex_jump_forward_000",
     "conversations": [
       {
         "from": "human",
@@ -1919,25 +2296,25 @@
       },
       {
         "from": "gpt",
-        "value": "No problem! I was jump forwarding correctly. Now I'll pounce as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing."
+        "value": "No problem! I was jump forwarding correctly. Now I'll pounce as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1025}}</tool_call> I am now pouncing."
       }
     ]
   },
   {
-    "id": "complex_019",
+    "id": "action_complex_showhand_002",
     "conversations": [
       {
         "from": "human",
-        "value": "You were greeting correctly. Now shake hands with me"
+        "value": "You were greeting correctly. Now show hand with me"
       },
       {
         "from": "gpt",
-        "value": "No problem! I was greeting correctly. Now I'll shake hands as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now shake handsing."
+        "value": "No problem! I was greeting correctly. Now I'll show hand as you requested. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 528}}</tool_call> I am now show handing."
       }
     ]
   },
   {
-    "id": "complex_020",
+    "id": "action_complex_greet_dance_show_love_000",
     "conversations": [
       {
         "from": "human",
@@ -1945,12 +2322,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. Let me do the proper sequence: greet, dance, show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I've completed the corrected sequence."
+        "value": "I understand the correction. Let me do the proper sequence: greet, dance, show love. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>5</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2064}}</tool_call> I've completed the corrected sequence."
       }
     ]
   },
   {
-    "id": "complex_021",
+    "id": "action_complex_jump_forward_stretch_jump_forward_000",
     "conversations": [
       {
         "from": "human",
@@ -1958,12 +2335,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. Let me do the proper sequence: jump forward, stretch, jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I've completed the corrected sequence."
+        "value": "I understand the correction. Let me do the proper sequence: jump forward, stretch, jump forward. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> <wait>1</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 272}}</tool_call> <wait>3</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 257}}</tool_call> I've completed the corrected sequence."
       }
     ]
   },
   {
-    "id": "complex_022",
+    "id": "action_complex_dance_greet_dance_sit_down_000",
     "conversations": [
       {
         "from": "human",
@@ -1971,12 +2348,12 @@
       },
       {
         "from": "gpt",
-        "value": "I understand the correction. Let me do the proper sequence: dance, greet, dance, sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I've completed the corrected sequence."
+        "value": "I understand the correction. Let me do the proper sequence: dance, greet, dance, sit down. <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>5</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 258}}</tool_call> <wait>2</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 514}}</tool_call> <wait>5</wait> <tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 513}}</tool_call> I've completed the corrected sequence."
       }
     ]
   },
   {
-    "id": "action_111",
+    "id": "action_stop_000",
     "conversations": [
       {
         "from": "human",
@@ -1989,7 +2366,7 @@
     ]
   },
   {
-    "id": "action_112",
+    "id": "action_stop_001",
     "conversations": [
       {
         "from": "human",
@@ -2002,7 +2379,7 @@
     ]
   },
   {
-    "id": "action_113",
+    "id": "action_stop_002",
     "conversations": [
       {
         "from": "human",
@@ -2015,7 +2392,7 @@
     ]
   },
   {
-    "id": "action_114",
+    "id": "action_stop_003",
     "conversations": [
       {
         "from": "human",
@@ -2028,7 +2405,7 @@
     ]
   },
   {
-    "id": "action_115",
+    "id": "action_stop_004",
     "conversations": [
       {
         "from": "human",
