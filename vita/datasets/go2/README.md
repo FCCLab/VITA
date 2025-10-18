@@ -1,6 +1,6 @@
-# GO2 Robot Training Datasets
+# GO 2 Robot Training Datasets
 
-This directory contains five specialized datasets for training the GO2 quadruped robot with different capabilities.
+This directory contains five specialized datasets for training the GO 2 quadruped robot with different capabilities.
 
 ## Dataset Overview
 
@@ -26,7 +26,7 @@ This directory contains five specialized datasets for training the GO2 quadruped
 ### 2. Self-Identification Dataset (`dataset.go2.self-identification.json`)
 - **Purpose**: Robot identity and comprehensive self-description
 - **Entries**: 140 training examples
-- **Content**: Questions about robot identity, capabilities, technical specifications, and Unitree GO2 EDU information
+- **Content**: Questions about robot identity, capabilities, technical specifications, and Unitree GO 2 EDU information
 - **Tool Calls**: No tool calls (conversational only)
 - **Sample Questions**:
   - "Who are you?"
@@ -177,9 +177,9 @@ These datasets can be used individually or combined:
 The datasets are configured in `/home/tuannv/vlaa/vita/config/dataset_config.py`:
 
 ```python
-GO2SimpleMovementDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.simple-movement.json"}
-GO2SelfIdentificationDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.self-identification.json"}
-GO2PredefinedActionDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.predefined-action.json"}
+GO 2SimpleMovementDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.simple-movement.json"}
+GO 2SelfIdentificationDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.self-identification.json"}
+GO 2PredefinedActionDataset = {"chat_path": "/workspace/vita/datasets/go2/dataset.go2.predefined-action.json"}
 ```
 
 Available dataset keys:
@@ -198,13 +198,13 @@ To use these datasets in your training script, set the `dataset_use` parameter:
 # For individual dataset training
 data_args = DataArguments(
     dataset_use="go2_simple_movement",  # or "go2_self_identification", "go2_predefined_action"
-    system_prompt_path="/workspace/vita/datasets/go2/GO2_POLICY.txt",
+    system_prompt_path="/workspace/vita/datasets/go2/GO 2_POLICY.txt",
 )
 
 # For combined training with all datasets
 data_args = DataArguments(
     dataset_use="go2_all",
-    system_prompt_path="/workspace/vita/datasets/go2/GO2_POLICY.txt",
+    system_prompt_path="/workspace/vita/datasets/go2/GO 2_POLICY.txt",
 )
 ```
 

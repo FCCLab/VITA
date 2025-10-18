@@ -1,0 +1,3915 @@
+[
+  {
+    "id": "unclear_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm not sure what you'd like me to do. Could you please be more specific about what action you want me to perform? For example, you could ask me to move forward, turn left, sit down, or perform a specific movement."
+      }
+    ]
+  },
+  {
+    "id": "unclear_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go there"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information to understand where you want me to go. Could you please specify the direction (forward, backward, left, right) or give me more details about the destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need more specific instructions. Please tell me which direction you'd like me to move (forward, backward, left, right) and how far or for how long."
+      }
+    ]
+  },
+  {
+    "id": "unclear_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Do it"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm not sure what 'it' refers to. Could you please clarify what specific action you want me to perform? I can help with various movements and actions once I understand what you need."
+      }
+    ]
+  },
+  {
+    "id": "unclear_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information to understand where or how you want me to go. Please specify the direction, distance, or destination you have in mind."
+      }
+    ]
+  },
+  {
+    "id": "unclear_005",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction. Please specify whether you want me to turn left or right, and optionally how many degrees."
+      }
+    ]
+  },
+  {
+    "id": "unclear_006",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk, but I need more specific instructions. Please tell me which direction you'd like me to walk (forward, backward, left, right) and for how long or how far."
+      }
+    ]
+  },
+  {
+    "id": "unclear_007",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run, but I need more details. Please specify which direction you'd like me to run and for how long or how far."
+      }
+    ]
+  },
+  {
+    "id": "unclear_008",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Jump"
+      },
+      {
+        "from": "gpt",
+        "value": "I can jump, but I need more information. Please specify how high you'd like me to jump or if you want me to jump in a particular direction."
+      }
+    ]
+  },
+  {
+    "id": "unclear_009",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stop"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm already stopped. If you meant something else, could you please clarify what action you'd like me to perform?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_010",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Come here"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to come to you, but I need to know where you are or which direction to move. Could you please give me more specific directions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_011",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go back"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information to understand where you want me to go back to. Could you please specify the direction or destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_012",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move around"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move around, but I need more specific instructions. Could you please tell me which direction to move, how far, or what pattern you'd like me to follow?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_013",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Do that again"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm not sure what action you're referring to. Could you please specify what you'd like me to do again?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_014",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Try it"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information to understand what you'd like me to try. Could you please specify the action or movement you want me to attempt?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_015",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Make it happen"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what you'd like me to make happen. Could you please provide more specific instructions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_016",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go faster"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm currently stopped, so I can't go faster. If you'd like me to move, please specify which direction and I can move at an appropriate speed."
+      }
+    ]
+  },
+  {
+    "id": "unclear_017",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Slow down"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm currently stopped, so I'm already at the slowest speed. If you'd like me to move, please specify the direction and I can move at a comfortable pace."
+      }
+    ]
+  },
+  {
+    "id": "unclear_018",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn around"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn around, but I need to know which direction you'd like me to turn. Should I turn left or right to face the opposite direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_019",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go straight"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go straight, but I need more information. Please specify how far you'd like me to go straight or for how long."
+      }
+    ]
+  },
+  {
+    "id": "unclear_020",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward a bit"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but 'a bit' is not specific enough for me to execute safely. Could you please specify the exact distance, such as 'move forward 0.5 meters' or 'move forward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_021",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn a little"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn, but 'a little' is not specific enough. Could you please specify which direction (left or right) and how many degrees, such as 'turn left 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_022",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go over there"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more specific information about where 'over there' is. Could you please point in a direction or give me more detailed instructions about the destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_023",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move closer"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move closer, but I need to know what you want me to move closer to. Could you please specify the object or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_024",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go away"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more specific instructions about where you'd like me to go. Could you please specify the direction or destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_025",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Do your thing"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm not sure what 'my thing' refers to in this context. Could you please specify what action or behavior you'd like me to perform?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_026",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Activate"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm already active and ready to help. Could you please specify what you'd like me to do or which system you'd like me to activate?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_027",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Execute"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to execute commands, but I need to know what specific action you'd like me to execute. Could you please provide the details?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_028",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Perform"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to perform actions, but I need to know what specific task or movement you'd like me to perform. Could you please provide more details?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_029",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Start"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to start, but I need to know what you'd like me to start doing. Could you please specify the action or movement?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_030",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Begin"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to begin, but I need to know what you'd like me to begin doing. Could you please specify the task or movement?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_031",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Continue"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm currently stopped, so there's nothing to continue. If you'd like me to perform an action, could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_032",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Keep going"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm currently stopped, so there's nothing to keep going with. If you'd like me to move or perform an action, could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_033",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Proceed"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to proceed, but I need to know what you'd like me to proceed with. Could you please specify the action or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_034",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Advance"
+      },
+      {
+        "from": "gpt",
+        "value": "I can advance, but I need to know in which direction. Could you please specify whether you want me to advance forward, backward, left, or right?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_035",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Retreat"
+      },
+      {
+        "from": "gpt",
+        "value": "I can retreat, but I need to know in which direction. Could you please specify whether you want me to move backward or in another direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_036",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Approach"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to approach something, but I need to know what you want me to approach. Could you please specify the object or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_037",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Navigate"
+      },
+      {
+        "from": "gpt",
+        "value": "I can navigate, but I need to know where you'd like me to navigate to. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_038",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Travel"
+      },
+      {
+        "from": "gpt",
+        "value": "I can travel, but I need to know where you'd like me to travel to. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_039",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Head"
+      },
+      {
+        "from": "gpt",
+        "value": "I can head in a direction, but I need to know which direction you'd like me to head. Could you please specify the direction or destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_040",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Make a move"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to make a move, but I need to know what specific movement you'd like me to make. Could you please specify the direction or type of movement?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_041",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Take action"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to take action, but I need to know what specific action you'd like me to take. Could you please provide more details?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_042",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Get moving"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to get moving, but I need to know which direction you'd like me to move. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_043",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Get going"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to get going, but I need to know where or in which direction you'd like me to go. Could you please provide more specific instructions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_044",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move, but I need to know what you'd like me to move and in which direction. Could you please provide more specific instructions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_045",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Shift"
+      },
+      {
+        "from": "gpt",
+        "value": "I can shift position, but I need to know which direction you'd like me to shift. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_046",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Relocate"
+      },
+      {
+        "from": "gpt",
+        "value": "I can relocate, but I need to know where you'd like me to relocate to. Could you please specify the new location or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_047",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Reposition"
+      },
+      {
+        "from": "gpt",
+        "value": "I can reposition myself, but I need to know where you'd like me to reposition to. Could you please specify the new position or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_048",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Adjust"
+      },
+      {
+        "from": "gpt",
+        "value": "I can adjust my position, but I need to know what kind of adjustment you'd like me to make. Could you please specify the direction or type of adjustment?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_049",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Change position"
+      },
+      {
+        "from": "gpt",
+        "value": "I can change my position, but I need to know what new position you'd like me to move to. Could you please specify the direction or destination?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_050",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where that somewhere is. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_051",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move somewhere, but I need to know where you'd like me to move to. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_052",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk somewhere, but I need to know where you'd like me to walk to. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_053",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run somewhere, but I need to know where you'd like me to run to. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_054",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to that place"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which place you're referring to. Could you please specify the location or give me more detailed directions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_055",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to that spot"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which spot you're referring to. Could you please specify the location or give me more detailed directions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_056",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the thing"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about what 'the thing' refers to. Could you please specify what object or location you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_057",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to it"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know what 'it' refers to. Could you please specify what object or location you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_058",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to them"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know what 'them' refers to. Could you please specify what objects or location you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_059",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to that"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know what 'that' refers to. Could you please specify what object or location you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_060",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to this"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know what 'this' refers to. Could you please specify what object or location you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_061",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to here"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know where 'here' is. Could you please specify the location or give me more detailed directions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_062",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to there"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know where 'there' is. Could you please specify the location or give me more detailed directions?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_063",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to where I am"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move to where you are, but I need to know your location. Could you please tell me where you are or give me directions to find you?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_064",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to where you were"
+      },
+      {
+        "from": "gpt",
+        "value": "I need to know which previous location you're referring to. Could you please specify where you'd like me to go back to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_065",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the other side"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about what 'the other side' refers to. Could you please specify what object or area you'd like me to move to the other side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_066",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the other end"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about what 'the other end' refers to. Could you please specify what object or area you'd like me to go to the other end of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_067",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the corner"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which corner you're referring to. Could you please specify which corner of what area or object you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_068",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the edge"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which edge you're referring to. Could you please specify which edge of what area or object you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_069",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the center"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which center you're referring to. Could you please specify the center of what area or object you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_070",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the middle"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which middle you're referring to. Could you please specify the middle of what area or object you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_071",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the front"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the front of what you're referring to. Could you please specify what object or area you'd like me to move to the front of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_072",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the back"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the back of what you're referring to. Could you please specify what object or area you'd like me to go to the back of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_073",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the left side"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the left side of what you're referring to. Could you please specify what object or area you'd like me to move to the left side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_074",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the right side"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the right side of what you're referring to. Could you please specify what object or area you'd like me to go to the right side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_075",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the top"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the top of what you're referring to. Could you please specify what object or area you'd like me to move to the top of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_076",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the bottom"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the bottom of what you're referring to. Could you please specify what object or area you'd like me to go to the bottom of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_077",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the inside"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the inside of what you're referring to. Could you please specify what object or area you'd like me to move to the inside of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_078",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the outside"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about the outside of what you're referring to. Could you please specify what object or area you'd like me to go to the outside of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_079",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the entrance"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which entrance you're referring to. Could you please specify what building, room, or area you'd like me to move to the entrance of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_080",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the exit"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which exit you're referring to. Could you please specify what building, room, or area you'd like me to go to the exit of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_081",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the door"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which door you're referring to. Could you please specify which door you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_082",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the window"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which window you're referring to. Could you please specify which window you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_083",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the table"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which table you're referring to. Could you please specify which table you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_084",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the chair"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which chair you're referring to. Could you please specify which chair you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_085",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the wall"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which wall you're referring to. Could you please specify which wall you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_086",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the floor"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm already on the floor. If you meant something else, could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_087",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the ceiling"
+      },
+      {
+        "from": "gpt",
+        "value": "I cannot reach the ceiling as I'm a ground-based robot. Could you please specify a different location that's within my reach?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_088",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the sky"
+      },
+      {
+        "from": "gpt",
+        "value": "I cannot go to the sky as I'm a ground-based robot. Could you please specify a location that's within my physical capabilities?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_089",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the ground"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm already on the ground. If you meant something else, could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_090",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the surface"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which surface you're referring to. Could you please specify what surface you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_091",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the area"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which area you're referring to. Could you please specify what area you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_092",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the place"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which place you're referring to. Could you please specify what place you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_093",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the location"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which location you're referring to. Could you please specify what location you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_094",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the position"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which position you're referring to. Could you please specify what position you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_095",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the spot"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which spot you're referring to. Could you please specify what spot you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_096",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the point"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which point you're referring to. Could you please specify what point you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_097",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the destination"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which destination you're referring to. Could you please specify what destination you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_098",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the target"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which target you're referring to. Could you please specify what target you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_099",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the goal"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which goal you're referring to. Could you please specify what goal or location you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_100",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_101",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move backward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move backward 0.5 meters' or 'move backward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_102",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn left, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn left 90 degrees' or 'turn left 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_103",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn right, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn right 90 degrees' or 'turn right 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_104",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk forward, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk forward 2 meters' or 'walk forward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_105",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk backward, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk backward 1 meter' or 'walk backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_106",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run forward, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run forward 3 meters' or 'run forward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_107",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run backward, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run backward 2 meters' or 'run backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_108",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Jump"
+      },
+      {
+        "from": "gpt",
+        "value": "I can jump, but I need to know how high you'd like me to jump. Could you please specify the height, such as 'jump 0.3 meters high' or 'jump 0.5 meters high'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_109",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you do something for me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_110",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I need you to do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need more details about what you'd like me to do. Could you please specify the action or task?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_111",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please do that"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm not sure what 'that' refers to. Could you please clarify what specific action you'd like me to perform?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_112",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go somewhere?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_113",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to go somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where that somewhere is. Could you please specify the location or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_114",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to that location"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which location you're referring to. Could you please specify what location you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_115",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to that area"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which area you're referring to. Could you please specify what area you'd like me to move to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_116",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Head to that place"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which place you're referring to. Could you please specify what place you'd like me to head to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_117",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Travel to that spot"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which spot you're referring to. Could you please specify what spot you'd like me to travel to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_118",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Navigate to that point"
+      },
+      {
+        "from": "gpt",
+        "value": "I need more information about which point you're referring to. Could you please specify what point you'd like me to navigate to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_119",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward some distance"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but 'some distance' is not specific enough for me to execute safely. Could you please specify the exact distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_120",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk forward a little bit"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk forward, but 'a little bit' is not specific enough for me to execute safely. Could you please specify the exact distance, such as 'walk forward 0.5 meters' or 'walk forward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_121",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run forward a short distance"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run forward, but 'a short distance' is not specific enough for me to execute safely. Could you please specify the exact distance, such as 'run forward 2 meters' or 'run forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_122",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn left slightly"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn left, but 'slightly' is not specific enough. Could you please specify the exact angle, such as 'turn left 15 degrees' or 'turn left 30 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_123",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Turn right a bit"
+      },
+      {
+        "from": "gpt",
+        "value": "I can turn right, but 'a bit' is not specific enough. Could you please specify the exact angle, such as 'turn right 20 degrees' or 'turn right 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_124",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Jump up a little"
+      },
+      {
+        "from": "gpt",
+        "value": "I can jump, but 'a little' is not specific enough for me to execute safely. Could you please specify the exact height, such as 'jump 0.2 meters high' or 'jump 0.4 meters high'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_125",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Jump up some height"
+      },
+      {
+        "from": "gpt",
+        "value": "I can jump, but 'some height' is not specific enough for me to execute safely. Could you please specify the exact height, such as 'jump 0.3 meters high' or 'jump 0.5 meters high'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_126",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move closer to that"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move closer, but I need to know what 'that' refers to. Could you please specify what object or location you'd like me to move closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_127",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go closer to this"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go closer, but I need to know what 'this' refers to. Could you please specify what object or location you'd like me to go closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_128",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Approach that thing"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to approach something, but I need to know what 'that thing' refers to. Could you please specify what object or location you'd like me to approach?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_129",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Get closer to it"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to get closer, but I need to know what 'it' refers to. Could you please specify what object or location you'd like me to get closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_130",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move away from that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move away, but I need to know what 'that' refers to. Could you please specify what object or location you'd like me to move away from?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_131",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go away from this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go away, but I need to know what 'this' refers to. Could you please specify what object or location you'd like me to go away from?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_132",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Retreat from it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can retreat, but I need to know what 'it' refers to. Could you please specify what object or location you'd like me to retreat from?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_133",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the other side of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the other side, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to move to the other side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_134",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the other side of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the other side, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to go to the other side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_135",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the other end of it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the other end, but I need to know what 'it' refers to. Could you please specify what object or area you'd like me to move to the other end of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_136",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the other end of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the other end, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to go to the other end of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_137",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the corner of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the corner, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to move to the corner of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_138",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the edge of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the edge, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to go to the edge of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_139",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the center of it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the center, but I need to know what 'it' refers to. Could you please specify what object or area you'd like me to move to the center of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_140",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the middle of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the middle, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to go to the middle of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_141",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the front of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the front, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to move to the front of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_142",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the back of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the back, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to go to the back of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_143",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the left side of it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the left side, but I need to know what 'it' refers to. Could you please specify what object or area you'd like me to move to the left side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_144",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the right side of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the right side, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to go to the right side of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_145",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the top of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the top, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to move to the top of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_146",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the bottom of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the bottom, but I need to know what 'that' refers to. Could you please specify what object or area you'd like me to go to the bottom of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_147",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the inside of it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the inside, but I need to know what 'it' refers to. Could you please specify what object or area you'd like me to move to the inside of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_148",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the outside of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the outside, but I need to know what 'this' refers to. Could you please specify what object or area you'd like me to go to the outside of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_149",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move to the entrance of that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move to the entrance, but I need to know what 'that' refers to. Could you please specify what building, room, or area you'd like me to move to the entrance of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_150",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Go to the exit of this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can go to the exit, but I need to know what 'this' refers to. Could you please specify what building, room, or area you'd like me to go to the exit of?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_151",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move left, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move left 1 meter' or 'move left for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_152",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move right, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move right 1 meter' or 'move right for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_153",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk left, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk left 1.5 meters' or 'walk left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_154",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Walk right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can walk right, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk right 1.5 meters' or 'walk right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_155",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run left, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run left 2 meters' or 'run left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_156",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Run right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can run right, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run right 2 meters' or 'run right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_157",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Step forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can step forward, but I need to know how many steps you'd like me to take. Could you please specify, such as 'step forward 3 steps' or 'step forward 5 steps'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_158",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Step backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can step backward, but I need to know how many steps you'd like me to take. Could you please specify, such as 'step backward 2 steps' or 'step backward 4 steps'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_159",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Step left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can step left, but I need to know how many steps you'd like me to take. Could you please specify, such as 'step left 2 steps' or 'step left 3 steps'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_160",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Step right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can step right, but I need to know how many steps you'd like me to take. Could you please specify, such as 'step right 2 steps' or 'step right 3 steps'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_161",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stride forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can stride forward, but I need to know how far you'd like me to stride. Could you please specify the distance, such as 'stride forward 2 meters' or 'stride forward 3 meters'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_162",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stride backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can stride backward, but I need to know how far you'd like me to stride. Could you please specify the distance, such as 'stride backward 1.5 meters' or 'stride backward 2.5 meters'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_163",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stride left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can stride left, but I need to know how far you'd like me to stride. Could you please specify the distance, such as 'stride left 1.8 meters' or 'stride left 2.2 meters'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_164",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stride right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can stride right, but I need to know how far you'd like me to stride. Could you please specify the distance, such as 'stride right 1.8 meters' or 'stride right 2.2 meters'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_165",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Pace forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can pace forward, but I need to know how far you'd like me to pace. Could you please specify the distance, such as 'pace forward 2.5 meters' or 'pace forward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_166",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Pace backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can pace backward, but I need to know how far you'd like me to pace. Could you please specify the distance, such as 'pace backward 2 meters' or 'pace backward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_167",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Pace left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can pace left, but I need to know how far you'd like me to pace. Could you please specify the distance, such as 'pace left 1.5 meters' or 'pace left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_168",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Pace right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can pace right, but I need to know how far you'd like me to pace. Could you please specify the distance, such as 'pace right 1.5 meters' or 'pace right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_169",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Trot forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can trot forward, but I need to know how far you'd like me to trot. Could you please specify the distance, such as 'trot forward 3 meters' or 'trot forward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_170",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Trot backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can trot backward, but I need to know how far you'd like me to trot. Could you please specify the distance, such as 'trot backward 2.5 meters' or 'trot backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_171",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Trot left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can trot left, but I need to know how far you'd like me to trot. Could you please specify the distance, such as 'trot left 2 meters' or 'trot left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_172",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Trot right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can trot right, but I need to know how far you'd like me to trot. Could you please specify the distance, such as 'trot right 2 meters' or 'trot right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_173",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Gallop forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can gallop forward, but I need to know how far you'd like me to gallop. Could you please specify the distance, such as 'gallop forward 4 meters' or 'gallop forward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_174",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Gallop backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can gallop backward, but I need to know how far you'd like me to gallop. Could you please specify the distance, such as 'gallop backward 3 meters' or 'gallop backward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_175",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Gallop left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can gallop left, but I need to know how far you'd like me to gallop. Could you please specify the distance, such as 'gallop left 3 meters' or 'gallop left for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_176",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Gallop right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can gallop right, but I need to know how far you'd like me to gallop. Could you please specify the distance, such as 'gallop right 3 meters' or 'gallop right for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_177",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "March forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can march forward, but I need to know how far you'd like me to march. Could you please specify the distance, such as 'march forward 2 meters' or 'march forward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_178",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "March backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can march backward, but I need to know how far you'd like me to march. Could you please specify the distance, such as 'march backward 1.5 meters' or 'march backward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_179",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "March left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can march left, but I need to know how far you'd like me to march. Could you please specify the distance, such as 'march left 1.8 meters' or 'march left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_180",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "March right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can march right, but I need to know how far you'd like me to march. Could you please specify the distance, such as 'march right 1.8 meters' or 'march right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_181",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Crawl forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can crawl forward, but I need to know how far you'd like me to crawl. Could you please specify the distance, such as 'crawl forward 1 meter' or 'crawl forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_182",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Crawl backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can crawl backward, but I need to know how far you'd like me to crawl. Could you please specify the distance, such as 'crawl backward 0.8 meters' or 'crawl backward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_183",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Crawl left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can crawl left, but I need to know how far you'd like me to crawl. Could you please specify the distance, such as 'crawl left 0.5 meters' or 'crawl left for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_184",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Crawl right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can crawl right, but I need to know how far you'd like me to crawl. Could you please specify the distance, such as 'crawl right 0.5 meters' or 'crawl right for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_185",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Creep forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can creep forward, but I need to know how far you'd like me to creep. Could you please specify the distance, such as 'creep forward 0.8 meters' or 'creep forward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_186",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Creep backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can creep backward, but I need to know how far you'd like me to creep. Could you please specify the distance, such as 'creep backward 0.6 meters' or 'creep backward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_187",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Creep left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can creep left, but I need to know how far you'd like me to creep. Could you please specify the distance, such as 'creep left 0.3 meters' or 'creep left for 1 second'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_188",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Creep right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can creep right, but I need to know how far you'd like me to creep. Could you please specify the distance, such as 'creep right 0.3 meters' or 'creep right for 1 second'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_189",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sneak forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sneak forward, but I need to know how far you'd like me to sneak. Could you please specify the distance, such as 'sneak forward 1.2 meters' or 'sneak forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_190",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sneak backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sneak backward, but I need to know how far you'd like me to sneak. Could you please specify the distance, such as 'sneak backward 1 meter' or 'sneak backward for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_191",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sneak left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sneak left, but I need to know how far you'd like me to sneak. Could you please specify the distance, such as 'sneak left 0.6 meters' or 'sneak left for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_192",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sneak right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sneak right, but I need to know how far you'd like me to sneak. Could you please specify the distance, such as 'sneak right 0.6 meters' or 'sneak right for 2 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_193",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sprint forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sprint forward, but I need to know how far you'd like me to sprint. Could you please specify the distance, such as 'sprint forward 5 meters' or 'sprint forward for 6 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_194",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sprint backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sprint backward, but I need to know how far you'd like me to sprint. Could you please specify the distance, such as 'sprint backward 4 meters' or 'sprint backward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_195",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sprint left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sprint left, but I need to know how far you'd like me to sprint. Could you please specify the distance, such as 'sprint left 3 meters' or 'sprint left for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_196",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Sprint right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can sprint right, but I need to know how far you'd like me to sprint. Could you please specify the distance, such as 'sprint right 3 meters' or 'sprint right for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_197",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Dash forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can dash forward, but I need to know how far you'd like me to dash. Could you please specify the distance, such as 'dash forward 4 meters' or 'dash forward for 5 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_198",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Dash backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I can dash backward, but I need to know how far you'd like me to dash. Could you please specify the distance, such as 'dash backward 3.5 meters' or 'dash backward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_199",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Dash left"
+      },
+      {
+        "from": "gpt",
+        "value": "I can dash left, but I need to know how far you'd like me to dash. Could you please specify the distance, such as 'dash left 2.5 meters' or 'dash left for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_200",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Dash right"
+      },
+      {
+        "from": "gpt",
+        "value": "I can dash right, but I need to know how far you'd like me to dash. Could you please specify the distance, such as 'dash right 2.5 meters' or 'dash right for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_201",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you kindly do something for me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_202",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you please be so kind as to do something?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be delighted to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_203",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I would be most grateful if you could do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_204",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Do something now!"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_205",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Just do it already!"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_206",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Stop wasting time and do something!"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_207",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Hey, do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_208",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Yo, do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_209",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Dude, do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_210",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Buddy, do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_211",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I formally request that you do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_212",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I hereby command you to do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_213",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I demand that you do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_214",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I order you to do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_215",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I insist that you do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'm ready to help, but I need to know what specific action you'd like me to perform. Could you please specify what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_216",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_217",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you don't mind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_218",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so kind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_219",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, would you?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_220",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, will you?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_221",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, can you?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_222",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, could you?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_223",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, would you mind?"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_224",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_225",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_226",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you could"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_227",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you don't mind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_228",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you wouldn't mind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_229",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you could be so kind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_230",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so kind"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_231",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_232",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_233",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do so"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_234",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_235",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_236",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do it"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_237",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that for me"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_238",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this for me"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_239",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do it for me"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_240",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that for me, please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_241",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this for me, please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_242",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do it for me, please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_243",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that for me, if you please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_244",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this for me, if you please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_245",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do it for me, if you please"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_246",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that for me, if you would"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_247",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this for me, if you would"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_248",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do it for me, if you would"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_249",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do that for me, if you could"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_250",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Move forward, if you would be so good as to do this for me, if you could"
+      },
+      {
+        "from": "gpt",
+        "value": "I can move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_251",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind doing something?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_252",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind moving?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need to know which direction and how far you'd like me to go. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_253",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind going somewhere?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_254",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind turning?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction and how much you'd like me to turn. Could you please specify the direction and angle?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_255",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind jumping?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to jump, but I need to know how high you'd like me to jump. Could you please specify the height?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_256",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you do something?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_257",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you move?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need to know which direction and how far you'd like me to go. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_258",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you go somewhere?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_259",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you turn?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction and how much you'd like me to turn. Could you please specify the direction and angle?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_260",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you jump?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to jump, but I need to know how high you'd like me to jump. Could you please specify the height?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_261",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to show you something, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_262",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you move"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need to know which direction and how far you'd like me to go. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_263",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you go somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_264",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you turn"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction and how much you'd like me to turn. Could you please specify the direction and angle?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_265",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you jump"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to jump, but I need to know how high you'd like me to jump. Could you please specify the height?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_266",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you do something?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_267",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need to know which direction and how far you'd like me to go. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_268",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go somewhere?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_269",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction and how much you'd like me to turn. Could you please specify the direction and angle?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_270",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you jump?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to jump, but I need to know how high you'd like me to jump. Could you please specify the height?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_271",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please do something"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to help, but I need to know what specific action you'd like me to perform. Could you please tell me what you'd like me to do?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_272",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move, but I need to know which direction and how far you'd like me to go. Could you please specify the direction and distance?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_273",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please go somewhere"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know where you'd like me to go. Could you please specify the destination or direction?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_274",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn, but I need to know which direction and how much you'd like me to turn. Could you please specify the direction and angle?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_275",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please jump"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to jump, but I need to know how high you'd like me to jump. Could you please specify the height?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_276",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind moving forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_277",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind turning left?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn left, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn left 90 degrees' or 'turn left 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_278",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind walking backward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to walk backward, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk backward 1 meter' or 'walk backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_279",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you move forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_280",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you turn right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn right, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn right 90 degrees' or 'turn right 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_281",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you run forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to run forward, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run forward 3 meters' or 'run forward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_282",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you move forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_283",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you turn left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn left, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn left 90 degrees' or 'turn left 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_284",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you walk backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to walk backward, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk backward 1 meter' or 'walk backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_285",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_286",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn right, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn right 90 degrees' or 'turn right 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_287",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you run forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to run forward, but I need to know how far you'd like me to run. Could you please specify the distance, such as 'run forward 3 meters' or 'run forward for 4 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_288",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move forward, but I need to know how far you'd like me to go. Could you please specify the distance, such as 'move forward 1 meter' or 'move forward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_289",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to turn left, but I need to know how much you'd like me to turn. Could you please specify the angle, such as 'turn left 90 degrees' or 'turn left 45 degrees'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_290",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please walk backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to walk backward, but I need to know how far you'd like me to walk. Could you please specify the distance, such as 'walk backward 1 meter' or 'walk backward for 3 seconds'?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_291",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind going to that place?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know which place you're referring to. Could you please specify what place you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_292",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you go to that location?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know which location you're referring to. Could you please specify what location you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_293",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you go to that spot"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know which spot you're referring to. Could you please specify what spot you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_294",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go to that area?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know which area you're referring to. Could you please specify what area you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_295",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please go to that destination"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go somewhere, but I need to know which destination you're referring to. Could you please specify what destination you'd like me to go to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_296",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Would you mind moving closer to that?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move closer, but I need to know what 'that' refers to. Could you please specify what object or location you'd like me to move closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_297",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Could you go closer to this?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to go closer, but I need to know what 'this' refers to. Could you please specify what object or location you'd like me to go closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_298",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Let me see you approach that thing"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to approach something, but I need to know what 'that thing' refers to. Could you please specify what object or location you'd like me to approach?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_299",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you get closer to it?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to get closer, but I need to know what 'it' refers to. Could you please specify what object or location you'd like me to get closer to?"
+      }
+    ]
+  },
+  {
+    "id": "unclear_300",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move closer to that"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to move closer, but I need to know what 'that' refers to. Could you please specify what object or location you'd like me to move closer to?"
+      }
+    ]
+  }
+]

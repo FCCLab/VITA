@@ -17,6 +17,8 @@ from queue import Empty
 from transformers import TextStreamer
 from enum import Enum
 
+from sentence_utils import extract_all_sentences
+
 # Ensure the VITA repo is on PYTHONPATH
 sys.path.insert(0, "/workspace/3thrdparties/VITA")
 
@@ -33,9 +35,11 @@ from tts import StreamingTTS
 from tool import get_tool_by_name
 
 class TextMode(Enum):
-    """Enum for tool call mode."""
-    TOOL_CALL = "tool_call"
+    """Enum for text processing modes."""
     SENTENCE = "sentence"
+    TOOL_CALL = "<tool_call>"
+    THINKING = "<thinking>"
+    WAIT = "<wait>"
 
 
 class VITATextStreamer(TextStreamer):
@@ -63,7 +67,41 @@ class VITATextStreamer(TextStreamer):
         self.text_mode = TextMode.SENTENCE
         self.tool_call_mode_start = "<tool_call>"
         self.tool_call_mode_end = "</tool_call>"
+        self.thinking_mode_start = "<thinking>"
+        self.thinking_mode_end = "</thinking>"
+        self.wait_mode_start = "<wait>"
+        self.wait_mode_end = "</wait>"
+
+        self.reset()
+
+    def reset(self):
+        self.accumulated_text = ""
+        self.text_mode = TextMode.SENTENCE
+        self.sentence_buffer = ""
+        self.tool_call_buffer = ""
+        self.thinking_buffer = ""
+        self.wait_buffer = ""
     
+    def get_text_mode(self, buffer):
+        prev_mode = self.text_mode
+        
+        if buffer[-len(self.tool_call_mode_start):] == self.tool_call_mode_start:
+            self.text_mode = TextMode.TOOL_CALL
+        elif buffer[-len(self.thinking_mode_start):] == self.thinking_mode_start:
+            prev_mode = self.text_mode
+            self.text_mode = TextMode.THINKING
+        elif buffer[-len(self.wait_mode_start):] == self.wait_mode_start:
+            self.text_mode = TextMode.WAIT
+        
+        if self.text_mode == TextMode.TOOL_CALL and buffer[-len(self.tool_call_mode_end):] == self.tool_call_mode_end:
+            self.text_mode = TextMode.SENTENCE
+        elif self.text_mode == TextMode.THINKING and buffer[-len(self.thinking_mode_end):] == self.thinking_mode_end:
+            self.text_mode = TextMode.SENTENCE
+        elif self.text_mode == TextMode.WAIT and buffer[-len(self.wait_mode_end):] == self.wait_mode_end:
+            self.text_mode = TextMode.SENTENCE
+
+        return self.text_mode, prev_mode
+
     def put(self, value):
         """
         Override put method to handle streaming text and audio generation.
@@ -103,49 +141,65 @@ class VITATextStreamer(TextStreamer):
             self.accumulated_text += c
 
             if self.text_mode == TextMode.SENTENCE:
-                # Add character to sentence buffer for sentence extraction
                 self.sentence_buffer += c
-
-                # Check if we're entering tool call mode (detect <tool_call> marker)
-                if self.accumulated_text[-len(self.tool_call_mode_start):] == self.tool_call_mode_start:
-                    # Process any remaining sentence before switching to tool call mode
-                    self.sentence_buffer = self.sentence_buffer.replace(self.tool_call_mode_start, "")
-                    if self.sentence_buffer.strip():
-                        self._process_sentence_for_tts(self.sentence_buffer)
-                    # Clear buffers and switch to tool call mode
-                    self.tool_call_buffer = ""
-                    self.sentence_buffer = ""
-                    self.logger.info(f"******** Switch to tool call mode")
-                    self.text_mode = TextMode.TOOL_CALL
-                    continue
-
-                # Extract complete sentences from the buffer
-                sentences, remaining = self._extract_all_sentences(self.sentence_buffer)
-                if len(sentences) == 0:
-                    continue  # No complete sentences yet, continue accumulating
-                
-                # Update buffer with remaining characters (incomplete sentence)
-                self.sentence_buffer = remaining
-                
-                # Process each complete sentence for TTS
-                for sentence in sentences:
-                    self._process_sentence_for_tts(sentence)
                     
             elif self.text_mode == TextMode.TOOL_CALL:
-                # Accumulate characters for tool call JSON
                 self.tool_call_buffer += c
+            
+            elif self.text_mode == TextMode.THINKING:
+                self.thinking_buffer += c
 
-                # Check if we're exiting tool call mode (detect </tool_call> marker)
-                if self.accumulated_text[-len(self.tool_call_mode_end):] == self.tool_call_mode_end:
-                    self.logger.info(f"******** Tool call buffer:\n=====\n{self.tool_call_buffer}\n======")
-                    # Remove the end marker from the buffer
+            elif self.text_mode == TextMode.WAIT:
+                self.wait_buffer += c
+
+            self.text_mode, prev_mode = self.get_text_mode(self.accumulated_text)
+
+            if self.text_mode != prev_mode:
+                self.logger.info(f"******** Switch from {prev_mode} to {self.text_mode} mode")
+                if prev_mode == TextMode.SENTENCE:
+                    self.logger.info(f"******** Sentence buffer:\n=====\n{self.sentence_buffer}\n======")
+                    self.sentence_buffer = self.sentence_buffer.replace(self.tool_call_mode_start, "")
+                    self.sentence_buffer = self.sentence_buffer.replace(self.thinking_mode_start, "")
+                    self.sentence_buffer = self.sentence_buffer.replace(self.wait_mode_start, "")
+                    self.logger.info(f"******** Sentence buffer after replacement:\n=====\n{self.sentence_buffer}\n======")
+                    if self.sentence_buffer.strip():
+                        self._process_sentence_for_tts(self.sentence_buffer)
+                    if self.text_mode == TextMode.THINKING:
+                        self._process_sentence_for_tts("Thinking")
+                elif prev_mode == TextMode.TOOL_CALL:
                     self.tool_call_buffer = self.tool_call_buffer.replace(self.tool_call_mode_end, "")
-                    # Process the tool call
                     self._process_tool_call(self.tool_call_buffer)
-                    # Clear buffer and switch back to sentence mode
                     self.tool_call_buffer = ""
-                    self.logger.info(f"******** Switch to sentence mode")
-                    self.text_mode = TextMode.SENTENCE
+                elif prev_mode == TextMode.THINKING:
+                    self.thinking_buffer = self.thinking_buffer.replace(self.thinking_mode_end, "")
+                    self._process_sentence_for_tts("Thinking is done")
+                    self.thinking_buffer = ""
+                elif prev_mode == TextMode.WAIT:
+                    self.wait_buffer = self.wait_buffer.replace(self.wait_mode_end, "")
+                    self._process_wait(self.wait_buffer)
+                    self.wait_buffer = ""
+                self.sentence_buffer = ""
+                self.tool_call_buffer = ""
+                self.thinking_buffer = ""
+                self.wait_buffer = ""
+
+        if self.text_mode == TextMode.SENTENCE:
+            # Extract complete sentences from the buffer
+            sentences, remaining = self._extract_all_sentences(self.sentence_buffer)
+            if len(sentences) > 0:
+                self.sentence_buffer = remaining
+                for sentence in sentences:
+                    self._process_sentence_for_tts(sentence)
+
+    def _process_wait(self, wait_buffer):
+        self.logger.info(f"******** Wait buffer:\n=====\n{wait_buffer}\n======")
+        try:
+            time_to_sleep = float(wait_buffer)
+            time.sleep(time_to_sleep)
+        except Exception as e:
+            self.logger.error(f"❌ Error parsing wait JSON: {e}\n-----\n{wait_buffer}\n-----")
+            return
+        self.wait_buffer = ""
 
     def end(self):
         super().end()
@@ -166,7 +220,9 @@ class VITATextStreamer(TextStreamer):
 
         self.logger.info(f"\n✅ Accumulated text:\n=====\n{self.accumulated_text}\n======")
         text = self.accumulated_text 
-        self.accumulated_text = ""
+        
+        self.reset()
+
         return text
 
     def _process_sentence_for_tts(self, sentence: str):
@@ -192,15 +248,8 @@ class VITATextStreamer(TextStreamer):
     
     def _extract_all_sentences(self, text):
         """Extract all complete sentences from text, return sentences list and remaining text."""
-        sentences = []
-        remaining = text
-        start = 0
-        for i, c in enumerate(text):
-            if c in '.!?\n':
-                sentences.append(text[start:i+1])
-                start = i+1
-                remaining = text[start:]
-        return sentences, remaining
+        return extract_all_sentences(text, debug=False)
+
 
     def _process_tool_call(self, tool_call_buffer):
         """Process the tool call buffer and execute tool with queue access."""
