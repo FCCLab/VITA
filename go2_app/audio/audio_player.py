@@ -515,7 +515,7 @@ class AudioPlayer:
                     self._play_audio_chunk(buffer_data)
             else:
                 # Sleep briefly if buffer is empty
-                self.thread_stop.wait(0.01)
+                self.thread_stop.wait(0.001)
     
     def _play_audio_chunk(self, audio_data):
         """Play a chunk of audio data."""

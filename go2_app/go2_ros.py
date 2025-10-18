@@ -85,18 +85,26 @@ class Go2ROS:
                 msg.ry = ry
                 msg.keys = keys
 
-            pub_rate = rate if rate > 0 else 10
-            ros_rate = self.node.create_rate(pub_rate)
+            if msg.keys != 0:
+                standup_msg =  WirelessController()
+                standup_msg.lx = 0.0
+                standup_msg.ly = 0.0
+                standup_msg.rx = 0.0
+                standup_msg.ry = 0.0
+                standup_msg.keys = 1056
+                self.wireless_controller_pub.publish(standup_msg)
+                time.sleep(1)
 
             self.wireless_controller_pub.publish(msg)
             self.logger.info(f"🤖 Sent robot msg: {msg}")
 
             if lx != 0.0 or ly != 0.0 or rx != 0.0 or ry != 0.0:
                 start_time = time.time()
+                self.logger.info(f"🤖 Sending robot msg for {duration} seconds at {rate} Hz")
                 while time.time() - start_time < float(duration):
                     self.wireless_controller_pub.publish(msg)
-                    ros_rate.sleep()
-
+                    time.sleep(max(0.0, float(duration)) / float(rate))
+                
                 # After movement duration, send zeroed message to stop motion
                 msg.lx = 0.0
                 msg.ly = 0.0
@@ -105,6 +113,7 @@ class Go2ROS:
                 msg.keys = 0
                 self.wireless_controller_pub.publish(msg)
                 self.logger.info(f"🤖 Sent robot msg: {msg}")
+
             return True
             
         except Exception as e:
