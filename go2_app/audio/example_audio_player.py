@@ -15,6 +15,7 @@ import time
 import numpy as np
 import wave
 import argparse
+import random
 
 # Add the parent directory to Python path to import from audio module
 sys.path.append('/home/unitree/vlaa')
@@ -122,19 +123,28 @@ def test_case_2_audioplayer_wav_file():
             print("🔊 Playing WAV file with AudioPlayer...")
             player = AudioPlayer()
             
-            # Play audio in 10 chunks
-            chunk_size = len(audio_data) // 10
-            for i in range(10):
+            estimated_duration = len(audio_data) / SAMPLE_RATE
+
+            start_time = time.time()
+            number_of_chunks = 100
+            # Play audio in number_of_chunks chunks
+            chunk_size = len(audio_data) // number_of_chunks
+            for i in range(number_of_chunks):
                 start_idx = i * chunk_size
-                end_idx = start_idx + chunk_size if i < 9 else len(audio_data)
+                end_idx = start_idx + chunk_size if i < number_of_chunks - 1 else len(audio_data)
                 chunk = audio_data[start_idx:end_idx]
-                print(f"🔊 Playing chunk {i+1}/10 ({len(chunk)} samples)...")
+                print(f"🔊 Playing chunk {i+1}/{number_of_chunks} ({len(chunk)} samples)...")
                 player.play_audio(chunk)
-                time.sleep(2)
+                random_sleep = random.uniform(0.1, 0.5)
+                time.sleep(random_sleep)
+
+            end_time = time.time()
+            print(f"🔊 Playback time: {end_time - start_time:.2f} seconds")
             
             # Wait for playback to complete
-            print("⏳ Waiting for playback to complete...")
-            time.sleep(20.0)  # Wait for audio buffer to clear
+            time_to_wait = estimated_duration - (end_time - start_time) + 2
+            print(f"⏳ Waiting for playback to complete... {time_to_wait:.2f} seconds")
+            time.sleep(time_to_wait)  # Wait for audio buffer to clear
             
             # Clean up
             player.close()

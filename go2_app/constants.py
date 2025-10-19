@@ -13,7 +13,7 @@ import time
 
 # Audio constants
 SAMPLE_RATE = 16000
-CHUNK_DURATION = 1.0  # seconds
+CHUNK_DURATION = 0.5  # seconds
 CHUNK_SIZE = int(SAMPLE_RATE * CHUNK_DURATION)
 
 # Device selection

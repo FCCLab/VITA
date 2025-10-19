@@ -36,16 +36,10 @@ import sys
 sys.path.insert(0, '/home/unitree/vlaa')
 
 # Import common functions and constants
-from go2_app import (
-    # Classes
-    VITASocketIOClient, Go2ROS,
-    
-    # Constants
-    INPUT_GAIN,
-    
-    # Functions
-    get_class_logger
-)
+from go2_app.socketio_client import VITASocketIOClient
+from go2_app.go2_ros import Go2ROS
+from go2_app.constants import INPUT_GAIN
+from go2_app.logging import get_class_logger
 from go2_app.audio import (
     # Classes
     AudioRecorder, RingBufferAudioPlayer,

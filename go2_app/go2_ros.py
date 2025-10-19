@@ -9,7 +9,21 @@ through ROS2 communication.
 import time
 
 from go2_app.logging import get_class_logger
-from unitree_go.msg import WirelessController
+
+# Conditional import for ROS2 components
+try:
+    from unitree_go.msg import WirelessController
+    ROS2_AVAILABLE = True
+except ImportError:
+    ROS2_AVAILABLE = False
+    # Create a dummy class for when ROS2 is not available
+    class WirelessController:
+        def __init__(self):
+            self.lx = 0.0
+            self.ly = 0.0
+            self.rx = 0.0
+            self.ry = 0.0
+            self.keys = 0
 
 
 class Go2ROS:
@@ -24,10 +38,14 @@ class Go2ROS:
     
     def _initialize_ros2(self):
         """Initialize ROS2 components."""
+        if not ROS2_AVAILABLE:
+            self.logger.warning("⚠️ ROS2 components not available - unitree_go module not found")
+            self.is_initialized = False
+            return
+            
         try:
             # Import ROS2 components
             import rclpy
-            from unitree_go.msg import WirelessController
             
             # Initialize ROS2 if not already done
             if not rclpy.ok():

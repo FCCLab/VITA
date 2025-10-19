@@ -22,12 +22,10 @@ try:
 except Exception:
     pass
 
-from go2_app import (  # noqa: E402
-    VITASocketIOClient,
-    Go2ROS,
-    INPUT_GAIN,
-    get_class_logger
-)
+from go2_app.socketio_client import VITASocketIOClient  # noqa: E402
+from go2_app.go2_ros import Go2ROS  # noqa: E402
+from go2_app.constants import INPUT_GAIN  # noqa: E402
+from go2_app.logging import get_class_logger  # noqa: E402
 from go2_app.audio import (  # noqa: E402
     AudioRecorder,
     AudioPlayer,

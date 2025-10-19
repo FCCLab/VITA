@@ -358,21 +358,33 @@ class RingBuffer:
         self.lock = threading.Lock()
     
     def write(self, data):
-        """Write data to the ring buffer."""
+        """Write data to the ring buffer. Ignores new data if buffer is full."""
         with self.lock:
+            # If buffer is full, ignore new data
+            if self.count >= self.size:
+                return
+            
             for sample in data:
+                # Stop writing if buffer becomes full
+                if self.count >= self.size:
+                    break
+                    
                 self.buffer[self.head] = sample
                 self.head = (self.head + 1) % self.size
-                if self.count < self.size:
-                    self.count += 1
+                self.count += 1
     
-    def read(self, size):
-        """Read data from the ring buffer."""
+    def read(self, size=None):
+        """Read data from the ring buffer. If size is None, read all available data."""
         with self.lock:
             if self.count == 0:
                 return []
             
-            read_size = min(size, self.count)
+            # If size is None, read all available data
+            if size is None:
+                read_size = self.count
+            else:
+                read_size = min(size, self.count)
+            
             start = (self.head - self.count) % self.size
             
             if start + read_size <= self.size:
@@ -415,28 +427,138 @@ class RingBuffer:
 # ============================================================================
 
 class AudioPlayer:
-    """Unified audio player that uses RingBuffer internally for seamless playback."""
+    """Unified audio player that uses RingBuffer internally for seamless playback with callback mode."""
     
     def __init__(self, buffer_size_seconds=180):
         """
-        Initialize the AudioPlayer with internal ring buffer.
+        Initialize the AudioPlayer with internal ring buffer and thread-based playback.
         
         Args:
             buffer_size_seconds (int): Size of the internal ring buffer in seconds
         """
-        self.thread = None
-        self.thread_stop = threading.Event()
-        
         # Initialize internal ring buffer
         self.ring_buffer = RingBuffer(size=SAMPLE_RATE * buffer_size_seconds)
         
         # Initialize PyAudio
         self.p = pyaudio.PyAudio()
         self.logger = get_class_logger('AudioPlayer')
-        self.logger.info(f"🔊 AudioPlayer initialized with {buffer_size_seconds}s buffer")
+        self.logger.info(f"🔊 AudioPlayer initialized with {buffer_size_seconds}s buffer (thread mode)")
         
-        # Initialize audio stream
+        # Thread-based playback state
+        self.stream = None
+        self.device_sample_rate = None
+        self.is_stream_active = False
+        
+        # Intermediate buffer for consistent playback
+        self.intermediate_buffer_size = 1024  # Fixed size buffer
+        self.intermediate_buffer = []
+        self.intermediate_buffer_lock = threading.Lock()
+        
+        # Buffer filling thread
+        self.buffer_thread = None
+        self.buffer_thread_stop = threading.Event()
+        
+        # Audio playback thread
+        self.playback_thread = None
+        self.playback_thread_stop = threading.Event()
+        
+        # Initialize audio stream (no callback)
         self._init_audio_stream()
+    
+    def _buffer_filling_worker(self):
+        """Worker thread that continuously fills the intermediate buffer from the ring buffer."""
+        self.logger.info("🔊 Buffer filling thread started")
+        
+        while not self.buffer_thread_stop.is_set():
+            try:
+                with self.intermediate_buffer_lock:
+                    current_size = len(self.intermediate_buffer)
+                
+                # Only fill if intermediate buffer has space
+                if current_size < self.intermediate_buffer_size:
+                    # Calculate how many samples to read
+                    samples_needed = self.intermediate_buffer_size - current_size
+                    
+                    # Read from ring buffer
+                    new_data = self.ring_buffer.read(samples_needed)
+                    
+                    if new_data:
+                        with self.intermediate_buffer_lock:
+                            self.intermediate_buffer.extend(new_data)
+                            # Log buffer status occasionally
+                            if len(self.intermediate_buffer) % 1000 == 0:
+                                self.logger.info(f"🔊 Intermediate buffer: {len(self.intermediate_buffer)}/{self.intermediate_buffer_size} samples")
+                
+                # Small sleep to prevent busy waiting
+                self.buffer_thread_stop.wait(0.001)
+                
+            except Exception as e:
+                self.logger.error(f"❌ Buffer filling thread error: {e}")
+                self.buffer_thread_stop.wait(0.01)  # Wait longer on error
+        
+        self.logger.info("🔊 Buffer filling thread stopped")
+    
+    def _playback_worker(self):
+        """Worker thread that continuously plays audio from the intermediate buffer."""
+        self.logger.info("🔊 Playback thread started")
+        
+        while not self.playback_thread_stop.is_set():
+            try:
+                with self.intermediate_buffer_lock:
+                    buffer_size = len(self.intermediate_buffer)
+                
+                # Play if intermediate buffer has data available
+                if buffer_size > 0:
+                    # Copy the entire intermediate buffer
+                    with self.intermediate_buffer_lock:
+                        if self.intermediate_buffer:
+                            # Copy the whole buffer
+                            audio_data = self.intermediate_buffer.copy()
+                            # Clear the intermediate buffer after copying
+                            self.intermediate_buffer.clear()
+                        else:
+                            audio_data = []
+                    
+                    if audio_data and len(audio_data) > 0:
+                        # Convert to numpy array
+                        audio_array = np.array(audio_data, dtype=np.float32)
+                        
+                        # Resample audio if needed (from 16kHz to device's native rate)
+                        if hasattr(self, 'device_sample_rate') and self.device_sample_rate != SAMPLE_RATE:
+                            audio_array = resample_audio(audio_array, SAMPLE_RATE, self.device_sample_rate)
+                        
+                        # Apply volume control
+                        audio_array = audio_array * OUTPUT_VOLUME
+                        
+                        # Convert to 16-bit integer format
+                        audio_int16 = (audio_array * 32767).astype(np.int16)
+                        
+                        # Play audio using stream.write
+                        if self.stream and self.stream.is_active():
+                            try:
+                                self.stream.write(audio_int16.tobytes())
+                                
+                                # Log playback activity (but limit frequency to avoid spam)
+                                if not hasattr(self, '_playback_count'):
+                                    self._playback_count = 0
+                                self._playback_count += 1
+                                
+                                if self._playback_count % 100 == 0:  # Log every 100th playback
+                                    self.logger.info(f"🔊 Playback: played entire buffer ({len(audio_data)} samples), intermediate buffer now empty")
+                                    
+                            except Exception as write_error:
+                                self.logger.warning(f"⚠️ Audio write error: {write_error}")
+                        else:
+                            self.logger.warning("⚠️ Audio stream is not active, skipping playback")
+                
+                # Small sleep to prevent busy waiting
+                self.playback_thread_stop.wait(0.001)
+                
+            except Exception as e:
+                self.logger.error(f"❌ Playback thread error: {e}")
+                self.playback_thread_stop.wait(0.01)  # Wait longer on error
+        
+        self.logger.info("🔊 Playback thread stopped")
     
     def _init_audio_stream(self):
         """Initialize the audio stream using only OUTPUT_DEVICE_NAME."""
@@ -470,6 +592,7 @@ class AudioPlayer:
                         rate=self.device_sample_rate,
                         output=True,
                         output_device_index=i,
+                        frames_per_buffer=CHUNK_SIZE  # Set buffer size
                     )
                     self.logger.info(f"🔊 Using configured PyAudio device: {device_info['name']} (index: {i}) at {self.device_sample_rate}Hz")
                     device_found = True
@@ -488,73 +611,49 @@ class AudioPlayer:
             raise RuntimeError(f"No audio device found matching '{OUTPUT_DEVICE_NAME}'")
 
     def start(self):
-        """Start the audio playback thread."""
-        if self.thread is None or not self.thread.is_alive():
-            self.thread_stop.clear()
-            self.thread = threading.Thread(target=self._worker, daemon=True)
-            self.thread.start()
-            self.logger.info("🔊 AudioPlayer thread started")
+        """Start the audio stream and threads (thread mode)."""
+        if self.stream and not self.is_stream_active:
+            # Start buffer filling thread
+            if self.buffer_thread is None or not self.buffer_thread.is_alive():
+                self.buffer_thread_stop.clear()
+                self.buffer_thread = threading.Thread(target=self._buffer_filling_worker, daemon=True)
+                self.buffer_thread.start()
+                self.logger.info("🔊 Buffer filling thread started")
+            
+            # Start playback thread
+            if self.playback_thread is None or not self.playback_thread.is_alive():
+                self.playback_thread_stop.clear()
+                self.playback_thread = threading.Thread(target=self._playback_worker, daemon=True)
+                self.playback_thread.start()
+                self.logger.info("🔊 Playback thread started")
+            
+            # Start audio stream
+            self.stream.start_stream()
+            self.is_stream_active = True
+            self.logger.info("🔊 AudioPlayer stream started (thread mode)")
     
     def stop(self):
-        """Stop the audio playback thread."""
-        if self.thread is not None and self.thread.is_alive():
-            self.thread_stop.set()
-            self.thread.join(timeout=5.0)
-            self.thread = None
-            self.logger.info("🔊 AudioPlayer thread stopped")
+        """Stop the audio stream and all threads."""
+        if self.stream and self.is_stream_active:
+            self.stream.stop_stream()
+            self.is_stream_active = False
+            self.logger.info("🔊 AudioPlayer stream stopped")
+        
+        # Stop playback thread
+        if self.playback_thread and self.playback_thread.is_alive():
+            self.playback_thread_stop.set()
+            self.playback_thread.join(timeout=2.0)
+            self.playback_thread = None
+            self.logger.info("🔊 Playback thread stopped")
+        
+        # Stop buffer filling thread
+        if self.buffer_thread and self.buffer_thread.is_alive():
+            self.buffer_thread_stop.set()
+            self.buffer_thread.join(timeout=2.0)
+            self.buffer_thread = None
+            self.logger.info("🔊 Buffer filling thread stopped")
     
-    def _worker(self):
-        """Ring buffer-based audio playback worker."""
-        while not self.thread_stop.is_set():
-            if not self.ring_buffer.is_empty():
-                # Read a chunk from the ring buffer
-                buffer_data = self.ring_buffer.read(CHUNK_SIZE)
-                if buffer_data:
-                    self.logger.info(f"🔊 Playing {len(buffer_data)} samples, remaining: {self.ring_buffer.get_count()}/{self.ring_buffer.size}")
-
-                    self._play_audio_chunk(buffer_data)
-            else:
-                # Sleep briefly if buffer is empty
-                self.thread_stop.wait(0.001)
     
-    def _play_audio_chunk(self, audio_data):
-        """Play a chunk of audio data."""
-        self.logger.info(f"🔊 Playing {len(audio_data)} samples")
-        try:
-            audio_array = np.array(audio_data, dtype=np.float32)
-            
-            # Resample audio if needed (from 16kHz to device's native rate)
-            if hasattr(self, 'device_sample_rate') and self.device_sample_rate != SAMPLE_RATE:
-                audio_array = resample_audio(audio_array, SAMPLE_RATE, self.device_sample_rate)
-                self.logger.info(f"🔊 Resampled audio from {SAMPLE_RATE}Hz to {self.device_sample_rate}Hz")
-            
-            # Apply volume control
-            audio_array = audio_array * OUTPUT_VOLUME
-            if OUTPUT_VOLUME != 1.0:
-                self.logger.info(f"🔊 Applied volume: {OUTPUT_VOLUME*100:.0f}%")
-            
-            # Convert to 16-bit integer format
-            audio_int16 = (audio_array * 32767).astype(np.int16)
-
-            # Play audio with timeout to prevent hanging
-            if self.stream and self.stream.is_active():
-                try:
-                    self.stream.write(audio_int16.tobytes())
-                except Exception as write_error:
-                    self.logger.warning(f"⚠️ Audio write error: {write_error}")
-                    # Try to recover by stopping and restarting the stream
-                    try:
-                        self.stream.stop_stream()
-                        self.stream.close()
-                        self._init_audio_stream()
-                    except Exception as recovery_error:
-                        self.logger.error(f"❌ Failed to recover audio stream: {recovery_error}")
-            else:
-                self.logger.warning("⚠️ Audio stream is not active, skipping playback")
-                
-            self.logger.info(f"🔊 Played {len(audio_data)} samples")
-        except Exception as e:
-            self.logger.error(f"⚠️ Error playing audio: {e}")
     
     def play_audio(self, audio_data):
         """
@@ -565,11 +664,11 @@ class AudioPlayer:
         """
         self.logger.info(f"play_audio called with {len(audio_data)} samples")
         
-        # Start the playback thread if not already running
-        if self.thread is None or not self.thread.is_alive():
+        # Start the stream if not already running
+        if not self.is_stream_active:
             self.start()
         
-        # Write audio data to the ring buffer
+        # Write audio data to the ring buffer (callback will handle playback)
         self.ring_buffer.write(audio_data)
     
     def write_audio(self, audio_data):
@@ -582,13 +681,18 @@ class AudioPlayer:
         self.play_audio(audio_data)
     
     def clear_buffer(self):
-        """Clear the audio buffer."""
+        """Clear the audio buffers."""
         self.ring_buffer.clear()
-        self.logger.info("🔊 Audio buffer cleared")
+        with self.intermediate_buffer_lock:
+            self.intermediate_buffer.clear()
+        self.logger.info("🔊 Audio buffers cleared")
     
     def is_playing(self):
-        """Check if audio is currently playing (buffer has data)."""
-        return not self.ring_buffer.is_empty()
+        """Check if audio is currently playing (stream is active and buffers have data)."""
+        with self.intermediate_buffer_lock:
+            intermediate_has_data = len(self.intermediate_buffer) > 0
+        ring_has_data = not self.ring_buffer.is_empty()
+        return self.is_stream_active and (intermediate_has_data or ring_has_data)
     
     def set_volume(self, volume):
         """
@@ -608,8 +712,10 @@ class AudioPlayer:
     def close(self):
         """Close the audio player and clean up resources."""
         self.stop()
-        if hasattr(self, 'stream') and self.stream:
+        if self.stream:
             self.stream.close()
-        if hasattr(self, 'p') and self.p:
+            self.stream = None
+        if self.p:
             self.p.terminate()
+            self.p = None
         self.logger.info("🔊 AudioPlayer closed")
