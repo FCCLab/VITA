@@ -51,7 +51,7 @@ class VITATextStreamer(TextStreamer):
         self.sentence_buffer = ""  # Buffer for accumulating sentences
         self.tool_call_buffer = ""  # Buffer for accumulating tool calls
         self.session_id = session_id
-        self.logger = get_logger('streamer')
+        self.logger = get_logger(self.__class__.__name__)
         self.text_queue = text_queue
         self.audio_queue = audio_queue
         self.tool_queue = tool_queue
@@ -228,7 +228,9 @@ class VITATextStreamer(TextStreamer):
     def _process_sentence_for_tts(self, sentence: str):
         """Process a sentence for TTS: clean it and send to TTS manager."""
         # Remove all instances of "</s>" from the sentence and keep TTS-readable characters only
+        sentence = sentence.replace("<s>", "")
         sentence = sentence.replace("</s>", "")
+        # sentence = sentence.replace(",", "")
         # Keep only characters that TTS can read: letters, numbers, basic punctuation, and spaces
         sentence = ''.join(c for c in sentence if c.isalnum() or c in ".!? ,;:-'\"()$")
         # Clean up multiple spaces and trim
@@ -295,7 +297,7 @@ class VITAModelManager:
         self.stop_event = stop_event
         self.log_dir = log_dir or './logs'
         self.debug = debug
-        self.logger = get_logger('model')
+        self.logger = get_logger(self.__class__.__name__)
         # External TTS text input queue so server can clear it on VAD
         self.external_tts_text_input_queue = tts_text_input_queue
         

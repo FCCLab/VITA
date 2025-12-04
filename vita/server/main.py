@@ -21,6 +21,7 @@ sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from server import server_process
 from model import model_process
+from logger import get_logger
 
 
 def get_args():
@@ -72,7 +73,7 @@ class ProcessMonitor:
     """Monitors and manages process lifecycle with auto-restart capability."""
     
     def __init__(self, logger):
-        self.logger = logger
+        self.logger = get_logger(self.__class__.__name__)
         self.processes = {}
         self.stop_events = {}
         self.restart_counts = {}

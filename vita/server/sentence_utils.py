@@ -237,7 +237,7 @@ def test_sentence_extraction():
         "The meeting is at 3 p.m. today.",
         
         # Sentence boundaries
-        "My name is GO 2. I'm a quadruped robot designed for mobility and human interaction.",
+        "My name is go 2. I'm a quadruped robot designed for mobility and human interaction.",
         "I cannot make something 1 meter tall. I'm a small quadruped robot and cannot grow or change my size. I can only perform actions within my physical capabilities.",
         
         # Complex cases

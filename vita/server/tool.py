@@ -20,7 +20,7 @@ class Tool(ABC):
     def __init__(self, name: str, description: str):
         self.name = name
         self.description = description
-        self.logger = TOOL_LOGGER
+        self.logger = get_logger(self.__class__.__name__)
     
     @abstractmethod
     def execute(self, server: str, session_id: str, tool_queue, **kwargs) -> Any:

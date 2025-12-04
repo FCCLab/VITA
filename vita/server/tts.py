@@ -25,7 +25,7 @@ class StreamingTTS:
         self.session_id = session_id
         
         # Setup logging
-        self.logger = get_logger('tts')
+        self.logger = get_logger(self.__class__.__name__)
         self.logger.info("-" * 20)
         self.logger.info("🎵 StreamingTTS starting...")
         self.logger.info(f"📊 Model will be loaded in worker process: {self.model_name}")
@@ -36,8 +36,8 @@ class StreamingTTS:
         self.audio_output_queue = audio_output_queue  # External audio output queue
         
         # Reference voice for consistent speech across all sentences
-        self.reference_audio_path = "asset/LJ018-0288.wav"
-        self.reference_text = "After this the other conspirators traveled to obtain genuine bills and master the system of the leading houses at home and abroad."  # Very short reference text to minimize repetition
+        self.reference_audio_path = "asset/tts-Luna-p15-F-spechify.wav"
+        self.reference_text = "After this, the other conspirators traveled to obtain genuine bills and master the system of the leading houses at home and abroad."  # Very short reference text to minimize repetition
         
         # Control flags
         self.is_streaming = False
@@ -218,4 +218,4 @@ class StreamingTTS:
 # Factory function for creating TTS instances
 def create_tts(model_name: str = "openbmb/VoxCPM-0.5B", logger=None):
     """Factory function to create streaming TTS instances."""
-    return StreamingTTS(model_name, logger)
+    return StreamingTTS(model_name)

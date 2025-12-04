@@ -22,7 +22,7 @@ class VADProcessor:
     """Voice Activity Detection processor using Silero VAD."""
     
     def __init__(self):
-        self.logger = get_logger('vad')
+        self.logger = get_logger(self.__class__.__name__)
         self.model = None
         self.utils = None
         self._load_vad()
@@ -121,7 +121,7 @@ class VITAServer:
         self.stop_event = stop_event
         self.app = None
         self.socketio = None
-        self.logger = get_logger('server')
+        self.logger = get_logger(self.__class__.__name__)
         
         # Session collections for saving to files
         self.text_sessions = {}  # session_id -> accumulated text
@@ -284,7 +284,7 @@ class VITAServer:
             self.logger.error(f"❌ Error clearing queues for session {session_id}: {e}")
             self.logger.error(f"📋 Queue clearing traceback: {traceback.format_exc()}")
 
-    def _clear_all_queues(self) -> None:
+    def _clear_current_work(self) -> None:
         """Clear all queues only, preserving all in-memory buffers."""
         try:
             removed_input = self._drain_queue_all(self.model_input_queue, "model_input_queue")
@@ -1215,9 +1215,9 @@ class VITAServer:
                         # Detect start of a new speech segment (transition to active)
                         if not self._speech_states[session_id]['speech_active']:
                             self._speech_states[session_id]['speech_active'] = True
-                            self.logger.info(f"🎙️ New VAD speech detected for {session_id} – clearing all queues globally")
+                            self.logger.info(f"🎙️ New VAD speech detected for {session_id} – clearing current work")
                             # Best-effort: clear all queues globally to cancel prior work
-                            self._clear_all_queues()
+                            self._clear_current_work()
                             emit("audio_stream_received", {"status": "speech_started", "session_id": session_id})
                             # Signal client to clear its audio buffer
                             emit("clear_audio_buffer", {"session_id": session_id})
