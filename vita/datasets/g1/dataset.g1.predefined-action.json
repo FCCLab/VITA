@@ -1,0 +1,1290 @@
+[
+  {
+    "id": "action_release_arm_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you release arm?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll release my arm for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 0}}</tool_call>\n\nI'm now releasing my arm."
+      }
+    ]
+  },
+  {
+    "id": "action_release_arm_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please release arm"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll release my arm for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 0}}</tool_call>\n\nI'm now releasing my arm."
+      }
+    ]
+  },
+  {
+    "id": "action_release_arm_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "release arm please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll release my arm for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 0}}</tool_call>\n\nI'm now releasing my arm."
+      }
+    ]
+  },
+  {
+    "id": "action_release_arm_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to release arm"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll release my arm for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 0}}</tool_call>\n\nI'm now releasing my arm."
+      }
+    ]
+  },
+  {
+    "id": "action_shake_hand_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you shake hand?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_shake_hand_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please shake hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_shake_hand_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "shake hand please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_shake_hand_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to shake hand"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_shake_hand_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you shake hands with me?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd be happy to shake hands with you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 1}}</tool_call>\n\nNice to meet you! I'm extending my hand for a handshake."
+      }
+    ]
+  },
+  {
+    "id": "action_high_five_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you high five?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2}}</tool_call>\n\nHigh five! Great to see you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_five_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please high five"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2}}</tool_call>\n\nHigh five! Great to see you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_five_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "high five please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2}}</tool_call>\n\nHigh five! Great to see you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_five_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to high five"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2}}</tool_call>\n\nHigh five! Great to see you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_five_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you give me a high five?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a high five!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 2}}</tool_call>\n\nHigh five! Great to see you!"
+      }
+    ]
+  },
+  {
+    "id": "action_hug_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you hug?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a hug!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 3}}</tool_call>\n\nHere's a warm hug for you!"
+      }
+    ]
+  },
+  {
+    "id": "action_hug_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please hug"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a hug!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 3}}</tool_call>\n\nHere's a warm hug for you!"
+      }
+    ]
+  },
+  {
+    "id": "action_hug_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "hug please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a hug!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 3}}</tool_call>\n\nHere's a warm hug for you!"
+      }
+    ]
+  },
+  {
+    "id": "action_hug_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to hug"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a hug!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 3}}</tool_call>\n\nHere's a warm hug for you!"
+      }
+    ]
+  },
+  {
+    "id": "action_hug_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you give me a hug?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'd love to give you a hug!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 3}}</tool_call>\n\nHere's a warm hug for you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_wave_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you high wave?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave high for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 4}}</tool_call>\n\nI'm waving high to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_wave_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please high wave"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave high for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 4}}</tool_call>\n\nI'm waving high to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_wave_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "high wave please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave high for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 4}}</tool_call>\n\nI'm waving high to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_high_wave_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to high wave"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave high for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 4}}</tool_call>\n\nI'm waving high to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_clap_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you clap?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll clap for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 5}}</tool_call>\n\nI'm clapping my hands together!"
+      }
+    ]
+  },
+  {
+    "id": "action_clap_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please clap"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll clap for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 5}}</tool_call>\n\nI'm clapping my hands together!"
+      }
+    ]
+  },
+  {
+    "id": "action_clap_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "clap please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll clap for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 5}}</tool_call>\n\nI'm clapping my hands together!"
+      }
+    ]
+  },
+  {
+    "id": "action_clap_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to clap"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll clap for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 5}}</tool_call>\n\nI'm clapping my hands together!"
+      }
+    ]
+  },
+  {
+    "id": "action_face_wave_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you face wave?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave near my face for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 6}}</tool_call>\n\nI'm waving near my face to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_face_wave_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please face wave"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave near my face for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 6}}</tool_call>\n\nI'm waving near my face to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_face_wave_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "face wave please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave near my face for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 6}}</tool_call>\n\nI'm waving near my face to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_face_wave_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to face wave"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll wave near my face for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 6}}</tool_call>\n\nI'm waving near my face to greet you!"
+      }
+    ]
+  },
+  {
+    "id": "action_left_kiss_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you left kiss?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my left hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 7}}</tool_call>\n\nSending you a kiss from my left side!"
+      }
+    ]
+  },
+  {
+    "id": "action_left_kiss_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please left kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my left hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 7}}</tool_call>\n\nSending you a kiss from my left side!"
+      }
+    ]
+  },
+  {
+    "id": "action_left_kiss_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "left kiss please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my left hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 7}}</tool_call>\n\nSending you a kiss from my left side!"
+      }
+    ]
+  },
+  {
+    "id": "action_left_kiss_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to left kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my left hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 7}}</tool_call>\n\nSending you a kiss from my left side!"
+      }
+    ]
+  },
+  {
+    "id": "action_heart_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you heart?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 8}}</tool_call>\n\nI'm making a heart shape with my hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_heart_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please heart"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 8}}</tool_call>\n\nI'm making a heart shape with my hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_heart_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "heart please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 8}}</tool_call>\n\nI'm making a heart shape with my hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_heart_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to heart"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 8}}</tool_call>\n\nI'm making a heart shape with my hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_heart_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you make a heart?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 8}}</tool_call>\n\nI'm making a heart shape with my hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_heart_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you right heart?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 9}}</tool_call>\n\nI'm making a heart shape with my right hand!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_heart_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please right heart"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 9}}</tool_call>\n\nI'm making a heart shape with my right hand!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_heart_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "right heart please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 9}}</tool_call>\n\nI'm making a heart shape with my right hand!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_heart_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to right heart"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll make a heart shape with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 9}}</tool_call>\n\nI'm making a heart shape with my right hand!"
+      }
+    ]
+  },
+  {
+    "id": "action_hands_up_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you hands up?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll put my hands up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 10}}</tool_call>\n\nI'm raising my hands up!"
+      }
+    ]
+  },
+  {
+    "id": "action_hands_up_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please hands up"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll put my hands up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 10}}</tool_call>\n\nI'm raising my hands up!"
+      }
+    ]
+  },
+  {
+    "id": "action_hands_up_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "hands up please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll put my hands up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 10}}</tool_call>\n\nI'm raising my hands up!"
+      }
+    ]
+  },
+  {
+    "id": "action_hands_up_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to hands up"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll put my hands up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 10}}</tool_call>\n\nI'm raising my hands up!"
+      }
+    ]
+  },
+  {
+    "id": "action_hands_up_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you raise your hands?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll put my hands up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 10}}</tool_call>\n\nI'm raising my hands up!"
+      }
+    ]
+  },
+  {
+    "id": "action_x_ray_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you x-ray?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll perform an x-ray gesture for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 11}}</tool_call>\n\nI'm doing an x-ray gesture!"
+      }
+    ]
+  },
+  {
+    "id": "action_x_ray_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please x-ray"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll perform an x-ray gesture for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 11}}</tool_call>\n\nI'm doing an x-ray gesture!"
+      }
+    ]
+  },
+  {
+    "id": "action_x_ray_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "x-ray please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll perform an x-ray gesture for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 11}}</tool_call>\n\nI'm doing an x-ray gesture!"
+      }
+    ]
+  },
+  {
+    "id": "action_x_ray_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to x-ray"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll perform an x-ray gesture for you!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 11}}</tool_call>\n\nI'm doing an x-ray gesture!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_hand_up_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you right hand up?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll raise my right hand up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 12}}</tool_call>\n\nI'm raising my right hand up!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_hand_up_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please right hand up"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll raise my right hand up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 12}}</tool_call>\n\nI'm raising my right hand up!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_hand_up_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "right hand up please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll raise my right hand up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 12}}</tool_call>\n\nI'm raising my right hand up!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_hand_up_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to right hand up"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll raise my right hand up!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 12}}</tool_call>\n\nI'm raising my right hand up!"
+      }
+    ]
+  },
+  {
+    "id": "action_reject_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you reject?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show a reject gesture.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 13}}</tool_call>\n\nI'm showing a reject gesture."
+      }
+    ]
+  },
+  {
+    "id": "action_reject_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please reject"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show a reject gesture.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 13}}</tool_call>\n\nI'm showing a reject gesture."
+      }
+    ]
+  },
+  {
+    "id": "action_reject_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "reject please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show a reject gesture.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 13}}</tool_call>\n\nI'm showing a reject gesture."
+      }
+    ]
+  },
+  {
+    "id": "action_reject_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to reject"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll show a reject gesture.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 13}}</tool_call>\n\nI'm showing a reject gesture."
+      }
+    ]
+  },
+  {
+    "id": "action_right_kiss_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you right kiss?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 14}}</tool_call>\n\nSending you a kiss from my right side!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_kiss_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please right kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 14}}</tool_call>\n\nSending you a kiss from my right side!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_kiss_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "right kiss please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 14}}</tool_call>\n\nSending you a kiss from my right side!"
+      }
+    ]
+  },
+  {
+    "id": "action_right_kiss_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to right kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with my right hand!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 14}}</tool_call>\n\nSending you a kiss from my right side!"
+      }
+    ]
+  },
+  {
+    "id": "action_two_hand_kiss_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you two-hand kiss?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with both hands!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 15}}</tool_call>\n\nSending you a big kiss with both hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_two_hand_kiss_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please two-hand kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with both hands!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 15}}</tool_call>\n\nSending you a big kiss with both hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_two_hand_kiss_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "two-hand kiss please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with both hands!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 15}}</tool_call>\n\nSending you a big kiss with both hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_two_hand_kiss_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to two-hand kiss"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll blow a kiss with both hands!\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 15}}</tool_call>\n\nSending you a big kiss with both hands!"
+      }
+    ]
+  },
+  {
+    "id": "action_move_left_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move left?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 16}}</tool_call>\n\nI'm moving to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_move_left_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 16}}</tool_call>\n\nI'm moving to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_move_left_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "move left please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 16}}</tool_call>\n\nI'm moving to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_move_left_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to move left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 16}}</tool_call>\n\nI'm moving to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_move_left_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go left?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 16}}</tool_call>\n\nI'm moving to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_move_right_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 17}}</tool_call>\n\nI'm moving to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_move_right_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move right"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 17}}</tool_call>\n\nI'm moving to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_move_right_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "move right please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 17}}</tool_call>\n\nI'm moving to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_move_right_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to move right"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 17}}</tool_call>\n\nI'm moving to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_move_right_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 17}}</tool_call>\n\nI'm moving to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_move_forward_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 18}}</tool_call>\n\nI'm moving forward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_forward_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 18}}</tool_call>\n\nI'm moving forward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_forward_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "move forward please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 18}}</tool_call>\n\nI'm moving forward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_forward_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to move forward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 18}}</tool_call>\n\nI'm moving forward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_forward_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go forward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move forward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 18}}</tool_call>\n\nI'm moving forward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_backward_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you move backward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 19}}</tool_call>\n\nI'm moving backward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_backward_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please move backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 19}}</tool_call>\n\nI'm moving backward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_backward_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "move backward please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 19}}</tool_call>\n\nI'm moving backward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_backward_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to move backward"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 19}}</tool_call>\n\nI'm moving backward."
+      }
+    ]
+  },
+  {
+    "id": "action_move_backward_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you go backward?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll move backward for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 19}}</tool_call>\n\nI'm moving backward."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_left_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn left?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 20}}</tool_call>\n\nI'm turning to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_left_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 20}}</tool_call>\n\nI'm turning to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_left_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "turn left please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 20}}</tool_call>\n\nI'm turning to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_left_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to turn left"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 20}}</tool_call>\n\nI'm turning to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_left_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you rotate left?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn left for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 20}}</tool_call>\n\nI'm turning to the left."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_right_000",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you turn right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 21}}</tool_call>\n\nI'm turning to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_right_001",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Please turn right"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 21}}</tool_call>\n\nI'm turning to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_right_002",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "turn right please"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 21}}</tool_call>\n\nI'm turning to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_right_003",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "I want you to turn right"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 21}}</tool_call>\n\nI'm turning to the right."
+      }
+    ]
+  },
+  {
+    "id": "action_turn_right_004",
+    "conversations": [
+      {
+        "from": "human",
+        "value": "Can you rotate right?"
+      },
+      {
+        "from": "gpt",
+        "value": "I'll turn right for you.\n<tool_call>{\"name\": \"wirelesscontroller\", \"arguments\": {\"keys\": 21}}</tool_call>\n\nI'm turning to the right."
+      }
+    ]
+  }
+]
+
